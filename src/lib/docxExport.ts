@@ -4,6 +4,7 @@ import {
   AlignmentType,
   BorderStyle,
   Document,
+  ImageRun,
   Packer,
   Paragraph,
   Table,
@@ -13,6 +14,7 @@ import {
   WidthType,
   convertMillimetersToTwip,
 } from 'docx';
+import QRCode from 'qrcode';
 
 export interface DocxDraftInput {
   docNumber: string;
@@ -25,6 +27,78 @@ export interface DocxDraftInput {
   signerTitle: string;
   signerName: string;
   formatStyle: 'doan' | 'hanhchinh';
+  includeQr?: boolean;
+  qrUrl?: string;
+}
+
+const DOC_TYPE_CODE_MAP: Record<string, string> = {
+  'Thông báo': 'TB/ĐTN',
+  'Công văn': 'CV/ĐTN',
+  'Kế hoạch': 'KH/ĐTN',
+  'Quyết định': 'QĐ/ĐTN',
+  'Hướng dẫn': 'HD/ĐTN',
+  'Báo cáo': 'BC/ĐTN',
+  'Chương trình': 'CTr/ĐTN',
+};
+
+export function suggestNextDocNumber(
+  docType: string,
+  existingNumbers: string[]
+): string {
+  const suffix = DOC_TYPE_CODE_MAP[docType] || 'CV/ĐTN';
+  const shortPrefix = suffix.split('/')[0].toUpperCase();
+  let maxNum = 0;
+
+  for (const raw of existingNumbers) {
+    const match = raw.trim().match(/^(\d+)-([A-Za-zĐđ]+)/);
+    if (!match) continue;
+    const num = Number(match[1]);
+    const code = match[2].toUpperCase();
+    if (code.startsWith(shortPrefix) && !Number.isNaN(num) && num > maxNum) {
+      maxNum = num;
+    }
+  }
+
+  return `${String(maxNum + 1).padStart(2, '0')}-${suffix}`;
+}
+
+export function toGoogleDrivePreviewUrl(url?: string): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (fileMatch) {
+    return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+  }
+  const sheetMatch = trimmed.match(/docs\.google\.com\/spreadsheets\/d\/([^/]+)/);
+  if (sheetMatch) {
+    return `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/preview`;
+  }
+  const docMatch = trimmed.match(/docs\.google\.com\/document\/d\/([^/]+)/);
+  if (docMatch) {
+    return `https://docs.google.com/document/d/${docMatch[1]}/preview`;
+  }
+  return null;
+}
+
+export function buildDocumentShareText(input: {
+  docNumber: string;
+  docType: string;
+  date: string;
+  title: string;
+  driveUrl?: string;
+}): string {
+  const lines = [
+    `[ĐOÀN PHƯỜNG TÂN THỚI HIỆP] TRIỂN KHAI VĂN BẢN`,
+    `• ${input.docType} số: ${input.docNumber} (ngày ${input.date})`,
+    `• Nội dung: ${input.title}`,
+  ];
+  if (input.driveUrl) {
+    lines.push(`• File đính kèm: ${input.driveUrl}`);
+  } else {
+    lines.push(`• Tra cứu trên Cổng số: ${typeof window !== 'undefined' ? window.location.origin : ''}/documents`);
+  }
+  lines.push(`Đề nghị các đ/c Bí thư cơ sở Đoàn nghiên cứu, triển khai thực hiện nghiêm túc.`);
+  return lines.join('\n');
 }
 
 const NO_BORDERS = {
@@ -66,6 +140,16 @@ function makeRun(
   });
 }
 
+function dataUrlToUint8Array(dataUrl: string): Uint8Array {
+  const base64 = dataUrl.split(',')[1] || '';
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return bytes;
+}
+
 export function buildSafeDocxFileName(docNumber: string, docType: string): string {
   const clean = `${docNumber || docType || 'van-ban-doan'}`
     .normalize('NFD')
@@ -80,6 +164,19 @@ export async function generateDecree30DocxBlob(input: DocxDraftInput): Promise<B
   const { day, month, year } = formatVietnameseDateParts(input.date);
   const dateLine = `Tân Thới Hiệp, ngày ${day} tháng ${month} năm ${year}`;
   const isCongVan = input.docType.toLowerCase().includes('công văn');
+
+  let qrBytes: Uint8Array | null = null;
+  if (input.includeQr) {
+    const targetPayload =
+      input.qrUrl ||
+      `Doan Phuong Tan Thoi Hiep | ${input.docNumber} | ${input.date} | ${input.title}`;
+    const qrDataUrl = await QRCode.toDataURL(targetPayload, {
+      width: 140,
+      margin: 1,
+      color: { dark: '#0056A3', light: '#FFFFFF' },
+    });
+    qrBytes = dataUrlToUint8Array(qrDataUrl);
+  }
 
   const leftOrgTop =
     input.formatStyle === 'hanhchinh'
@@ -96,6 +193,45 @@ export async function generateDecree30DocxBlob(input: DocxDraftInput): Promise<B
   const rightMottoSub =
     input.formatStyle === 'hanhchinh' ? 'Độc lập - Tự do - Hạnh phúc' : '';
 
+  const leftCellParagraphs: Paragraph[] = [
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 40 },
+      children: [makeRun(leftOrgTop, { sizePt: 11.5 })],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 40 },
+      children: [makeRun(leftOrgMain, { bold: true, sizePt: 12 })],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 100 },
+      children: [makeRun('──────────', { sizePt: 10 })],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 60 },
+      children: [makeRun(`Số: ${input.docNumber || '.../CV-ĐTN'}`, { sizePt: 13 })],
+    }),
+  ];
+
+  if (qrBytes) {
+    leftCellParagraphs.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 40, after: 40 },
+        children: [
+          new ImageRun({
+            type: 'png',
+            data: qrBytes,
+            transformation: { width: 54, height: 54 },
+          }),
+        ],
+      })
+    );
+  }
+
   const headerTable = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     borders: NO_BORDERS,
@@ -105,30 +241,7 @@ export async function generateDecree30DocxBlob(input: DocxDraftInput): Promise<B
           new TableCell({
             width: { size: 43, type: WidthType.PERCENTAGE },
             borders: NO_BORDERS,
-            children: [
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { after: 40 },
-                children: [makeRun(leftOrgTop, { sizePt: 11.5 })],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { after: 40 },
-                children: [makeRun(leftOrgMain, { bold: true, sizePt: 12 })],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { after: 100 },
-                children: [makeRun('──────────', { sizePt: 10 })],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { after: 60 },
-                children: [
-                  makeRun(`Số: ${input.docNumber || '.../CV-ĐTN'}`, { sizePt: 13 }),
-                ],
-              }),
-            ],
+            children: leftCellParagraphs,
           }),
           new TableCell({
             width: { size: 57, type: WidthType.PERCENTAGE },

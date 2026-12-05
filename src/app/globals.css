@@ -31,15 +31,18 @@ body {
     visibility: hidden !important;
   }
   #qr-printable-poster,
-  #qr-printable-poster * {
+  #qr-printable-poster *,
+  #nd30-print-sheet,
+  #nd30-print-sheet * {
     visibility: visible !important;
   }
-  #qr-printable-poster {
+  #qr-printable-poster,
+  #nd30-print-sheet {
     position: fixed !important;
     inset: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    border-radius: 16px !important;
+    border: none !important;
     box-shadow: none !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
