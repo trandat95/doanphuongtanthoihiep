@@ -96,7 +96,7 @@ export function resolveAccountByIdentifier(rawInput: string): AuthUser | null {
   // 3. Chi đoàn Trường học (16 units: TTH.CD.*)
   const schoolMatch = db.units.school_youth_unions.find((s) => s.code.toUpperCase() === upper);
   if (schoolMatch) {
-    const secretaryName = schoolMatch.secretary.split('(')[0].trim();
+    const secretaryName = (schoolMatch.secretary ?? '').split('(')[0].trim();
     return buildUser(
       schoolMatch.code,
       schoolMatch.code,

@@ -26,8 +26,17 @@ import {
   Phone,
   Mail,
   RefreshCw,
+  Search,
+  Wallet,
+  CheckCircle2,
+  AlertTriangle,
+  Info,
+  GitFork,
 } from 'lucide-react';
+import CommandPalette from '@/components/layout/CommandPalette';
 import { useAuthStore } from '@/store/authStore';
+import { useUnitsStore } from '@/store/unitsStore';
+import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
 import type { RoleCode } from '@/types/database';
 
@@ -76,10 +85,18 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: 'units',
     label: 'Tổ chức & Đơn vị',
-    href: '#units-phase2',
+    href: '/units',
     icon: Users,
     roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'phase2',
+    phase: 'ready',
+  },
+  {
+    id: 'orgchart',
+    label: 'Sơ đồ Bộ máy & Avatar',
+    href: '/units?tab=leadership',
+    icon: GitFork,
+    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
   },
   {
     id: 'reports',
@@ -142,15 +159,27 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const pathname = usePathname();
   const router = useRouter();
   const { user, login, loginAsGuest, logout } = useAuthStore();
+  const { paidUnitDues } = useUnitsStore();
+  const { toasts, dismissToast } = useToastStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const [phase2Toast, setPhase2Toast] = useState<string | null>(null);
   const [nowText, setNowText] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [activeMobileTab, setActiveMobileTab] = useState('top');
 
   const currentRole: RoleCode = user?.role ?? 'GUEST';
+
+  const unpaidDuesCount = useMemo(() => {
+    const allCodes = [
+      ...db.units.khu_pho_branches.map((u) => u.code),
+      ...db.units.school_youth_unions.map((u) => u.code),
+      ...db.units.hcsn_llvt_dn_units.map((u) => u.code),
+    ];
+    return allCodes.filter((c) => !paidUnitDues[c]).length;
+  }, [paidUnitDues]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -176,10 +205,15 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
       if (e.key === 'Escape') {
         setNotifOpen(false);
         setProfileOpen(false);
         setSidebarOpen(false);
+        setCmdOpen(false);
       }
     };
     document.addEventListener('fullscreenchange', onFsChange);
@@ -281,7 +315,9 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
         {visibleNavItems.map((item) => {
           const Icon = item.icon;
-          const isActive = item.href === '/dashboard' && pathname === '/dashboard';
+          const isActive =
+            (item.href === '/dashboard' && pathname === '/dashboard') ||
+            (item.id === 'units' && pathname.startsWith('/units'));
           return (
             <Link
               key={item.id}
@@ -380,12 +416,12 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
       {/* Main Column */}
       <div className="flex flex-1 flex-col lg:pl-64 min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-gray-200 bg-white/95 px-3 backdrop-blur sm:px-6">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-gray-200 bg-white/95 px-2.5 backdrop-blur sm:px-6">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-gray-600 hover:bg-gray-100 lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-gray-600 hover:bg-gray-100 lg:hidden"
               aria-label="Mở menu"
             >
               <Menu className="h-5 w-5" />
@@ -393,10 +429,10 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             <img
               src="/images/logo-tth.webp"
               alt="Logo Tân Thới Hiệp"
-              className="h-8 w-8 shrink-0 rounded-full border border-gray-200 bg-white p-0.5 object-contain lg:hidden"
+              className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 rounded-full border border-gray-200 bg-white p-0.5 object-contain lg:hidden"
             />
             <div className="min-w-0">
-              <h1 className="truncate text-sm font-bold text-gray-900 sm:text-lg">
+              <h1 className="truncate text-[13px] font-bold text-gray-900 sm:text-lg">
                 {pageTitle}
               </h1>
               <p className="hidden truncate text-xs text-gray-500 sm:block">
@@ -405,11 +441,25 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+            {/* Quick Search (Ctrl+K) */}
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              className="flex h-9 w-9 md:w-auto md:h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-gray-50 md:px-3 text-xs font-medium text-gray-500 transition-colors hover:border-[#0056A3]/40 hover:bg-sky-50/50 hover:text-[#0056A3]"
+              aria-label="Tìm kiếm nhanh"
+            >
+              <Search className="h-4 w-4 shrink-0 text-[#0056A3]" />
+              <span className="hidden md:inline whitespace-nowrap">Tìm nhanh...</span>
+              <kbd className="hidden lg:inline-block whitespace-nowrap rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-gray-400 border border-gray-200">
+                Ctrl K
+              </kbd>
+            </button>
+
             {/* Live Clock (Desktop) */}
             {nowText && (
-              <div className="hidden xl:flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600">
-                <Clock className="h-3.5 w-3.5 text-[#0056A3]" />
+              <div className="hidden xl:flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#0056A3]" />
                 <span>{nowText}</span>
               </div>
             )}
@@ -456,6 +506,20 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                     </button>
                   </div>
                   <div className="space-y-2 max-h-64 overflow-y-auto">
+                    {(currentRole === 'TT' || currentRole === 'BTV') && unpaidDuesCount > 0 && (
+                      <Link
+                        href="/units?tab=members&subtab=dues"
+                        onClick={() => setNotifOpen(false)}
+                        className="block rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-xs hover:bg-amber-100/70 transition-colors"
+                      >
+                        <p className="font-bold text-amber-900">
+                          Cần đôn đốc: {unpaidDuesCount}/48 đơn vị chưa đối soát đoàn phí
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-semibold text-[#0056A3]">
+                          Mở Sổ Đoàn phí để xác nhận →
+                        </p>
+                      </Link>
+                    )}
                     {db.events_schedule.map((evt) => (
                       <div
                         key={evt.id}
@@ -613,6 +677,43 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
           </div>
         )}
 
+        {/* Global Action Toasts */}
+        {toasts.length > 0 && (
+          <div className="fixed bottom-20 right-4 left-4 sm:left-auto lg:bottom-6 lg:right-6 z-[70] flex flex-col gap-2 sm:max-w-sm pointer-events-none">
+            {toasts.map((t) => (
+              <div
+                key={t.id}
+                className={`pointer-events-auto flex items-center justify-between gap-2.5 rounded-xl px-4 py-3 text-xs font-semibold text-white shadow-xl backdrop-blur-xs transition-all ${
+                  t.type === 'warning'
+                    ? 'bg-amber-600'
+                    : t.type === 'info'
+                    ? 'bg-[#0056A3]'
+                    : 'bg-emerald-600'
+                }`}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  {t.type === 'warning' ? (
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
+                  ) : t.type === 'info' ? (
+                    <Info className="h-4 w-4 shrink-0" />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  )}
+                  <span className="leading-snug">{t.message}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => dismissToast(t.id)}
+                  className="shrink-0 rounded-md p-0.5 text-white/80 hover:bg-white/15 hover:text-white"
+                  aria-label="Đóng thông báo"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Main Content (Extra bottom padding on mobile for bottom nav bar) */}
         <main className="flex-1 p-3.5 pb-24 sm:p-6 lg:p-8 lg:pb-8 flex flex-col">
           <div className="flex-1">{children}</div>
@@ -649,29 +750,103 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
           aria-label="Điều hướng nhanh trên di động"
           className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 backdrop-blur lg:hidden"
         >
-          <div className="grid grid-cols-5">
-            {MOBILE_QUICK_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeMobileTab === tab.id;
-              return (
-                <a
-                  key={tab.id}
-                  href={tab.href}
-                  onClick={() => setActiveMobileTab(tab.id)}
-                  className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors ${
-                    active ? 'text-[#0056A3] font-semibold' : 'text-gray-500'
-                  }`}
-                >
-                  <Icon
-                    className={`h-5 w-5 ${active ? 'text-[#0056A3]' : 'text-gray-400'}`}
-                  />
-                  <span className="truncate max-w-full">{tab.label}</span>
-                </a>
-              );
-            })}
-          </div>
+          {currentRole === 'GUEST' ? (
+            <div className="grid grid-cols-5">
+              {MOBILE_QUICK_TABS.map((tab) => {
+                const Icon = tab.icon;
+                const active = pathname === '/dashboard' && activeMobileTab === tab.id;
+                return (
+                  <Link
+                    key={tab.id}
+                    href={tab.href}
+                    onClick={() => setActiveMobileTab(tab.id)}
+                    className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors ${
+                      active ? 'text-[#0056A3] font-semibold' : 'text-gray-500'
+                    }`}
+                  >
+                    <Icon
+                      className={`h-5 w-5 ${active ? 'text-[#0056A3]' : 'text-gray-400'}`}
+                    />
+                    <span className="truncate max-w-full">{tab.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="grid grid-cols-5">
+              <Link
+                href="/dashboard#top"
+                onClick={() => setActiveMobileTab('top')}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  pathname === '/dashboard' && activeMobileTab !== 'events'
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <LayoutDashboard className="h-5 w-5" />
+                <span>Tổng quan</span>
+              </Link>
+              <Link
+                href="/units"
+                onClick={() => setActiveMobileTab('units')}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  pathname.startsWith('/units') && activeMobileTab !== 'dues'
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <Users className="h-5 w-5" />
+                <span>Đơn vị</span>
+              </Link>
+              <Link
+                href="/units?tab=members&subtab=dues"
+                onClick={() => setActiveMobileTab('dues')}
+                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  activeMobileTab === 'dues'
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <div className="relative">
+                  <Wallet className="h-5 w-5" />
+                  {(currentRole === 'TT' || currentRole === 'BTV') && unpaidDuesCount > 0 && (
+                    <span className="absolute -right-2 -top-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">
+                      {unpaidDuesCount}
+                    </span>
+                  )}
+                </div>
+                <span>Đoàn phí</span>
+              </Link>
+              <Link
+                href="/dashboard#events"
+                onClick={() => setActiveMobileTab('events')}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  pathname === '/dashboard' && activeMobileTab === 'events'
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <Calendar className="h-5 w-5" />
+                <span>Sự kiện</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setCmdOpen(true)}
+                className="flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium text-gray-500 hover:text-[#0056A3]"
+              >
+                <Search className="h-5 w-5" />
+                <span>Tìm nhanh</span>
+              </button>
+            </div>
+          )}
         </nav>
       </div>
+
+      <CommandPalette
+        isOpen={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        role={currentRole}
+      />
     </div>
   );
 }

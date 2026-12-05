@@ -30,28 +30,22 @@ Tài liệu này chia nhỏ lộ trình trong [ROADMAP.md](file:///d:/doanphuong
 
 ---
 
-## Milestone 2: Nâng Cấp UX Core, Tổ Chức Đa Khối & Nhân Sự (`/units`)
-- **Mục tiêu:** Hoàn thiện khung điều hướng chuyên nghiệp (Desktop + Mobile) và số hóa toàn bộ cơ cấu 5 khối tổ chức + nhân sự cán bộ + đoàn viên.
-- **Step-by-step:**
-  - **Step 2.1 — Header & UX Core (`AppLayout.tsx` & High-level Dashboard `TT`/`BTV`):**
-    - Thêm đồng hồ thời gian thực, nút **Fullscreen Presentation Mode** (phục vụ trình chiếu hội trường).
-    - Xây dựng **Command Palette (`Ctrl + K`)** tìm kiếm tức thời đơn vị, Bí thư, văn bản, chỉ tiêu.
-    - Thêm **Mobile Bottom Navigation Bar** (4 nút chạm tối thiểu `44x44px`: Tổng quan, Đơn vị, Nhiệm vụ, Văn bản).
-    - Chuyển font sang `Be Vietnam Pro` tối ưu hiển thị tiếng Việt.
-    - Nâng cấp góc nhìn **High-level cho Bí thư / PBT Thường trực (`TT`/`BTV`)** trên `/dashboard`: thêm thẻ tổng hợp tỷ lệ hoàn thành Đại hội, tình trạng nộp đoàn phí toàn phường và cảnh báo đơn vị cần đôn đốc.
-  - **Step 2.2 — Trang Tổ chức & Đơn vị (`/units`):**
-    - 5 Tabs phân khối: `Thường trực · BTV · BCH`, `Cơ sở Đoàn (26 KP + 16 Trường + 6 HCSN & Ngoài nhà nước)`, `7 Liên đội & Công tác Đội`, `Hội LHTN & 7 CLB`, `Hội đồng Đội & 7 Đơn vị kết nghĩa (KHLT)`.
-    - Hiển thị badge cấp tổ chức (`Đoàn cơ sở` / `Chi đoàn cơ sở` / `Chi đoàn trực thuộc`, có con dấu riêng hay không) và quy mô BCH theo Điều lệ (`< 9 ĐV` chỉ Bí thư vs `>= 9 ĐV` BCH 3–5 đ/c).
-    - Data Table hỗ trợ tìm kiếm, lọc theo khối (có bộ lọc riêng Khối Ngoài nhà nước/Doanh nghiệp), cột cố định trên Mobile.
-    - **Slide-over Detail Drawer** hiển thị hồ sơ chi tiết: 1-tap Call (`tel:`), Copy SĐT/STK, thông tin Đại hội 2026–2027, tiến độ cam kết KHLT (với 7 đơn vị kết nghĩa) và sinh hoạt CLB (CLB Sức sống mới, Mùa hè số...).
-    - Phân quyền che/hiện dữ liệu nhạy cảm (CCCD, ngày vào Đoàn/Đảng, STK chỉ `TT`/`BTV` thấy).
-  - **Step 2.3 — Phân hệ Quản lý Đoàn viên & Đoàn phí (`/units/[code]` hoặc tab Đoàn viên):**
-    - Bảng danh sách đoàn viên (`union_members`) gắn theo `unit_id`: số thẻ Đoàn, ĐV ưu tú, trạng thái sinh hoạt, Sổ Đoàn viên giấy, định mức & tình trạng nộp đoàn phí (`dues_6m_vnd`).
-    - Phân quyền chặt: `CD` chỉ xem/cập nhật đoàn viên của Chi đoàn mình; `TT`/`BTV`/`UBKT` xem toàn phường.
-    - Thêm tab **Theo dõi Đoàn phí & Vốn vay NHCSXH** cho `TT`/`BTV`.
-  - **Step 2.4 — Xuất Excel (`.xlsx`):**
-    - Tích hợp `xlsx` (SheetJS) xuất danh sách Chi đoàn, nhân sự BCH và bảng Đoàn viên ra file `.xlsx`.
-- **Definition of Done (DoD):** `npm run build` pass 0 lỗi; `GUEST` bị chặn truy cập thông tin nhân sự nhạy cảm; Mobile drawer & Bottom bar thao tác mượt.
+## Milestone 2: Nâng Cấp UX Core, Tổ Chức Đa Khối, Sơ Đồ Bộ Máy & Thẻ QR (`/units`, `/unit-card`) (✅ Đã hoàn thành)
+- **Trạng thái:** `DONE` (Đã build & kiểm thử toàn diện Desktop + Mobile tại `http://localhost:3000`).
+- **Mục tiêu:** Hoàn thiện khung điều hướng chuyên nghiệp (Desktop + Mobile), số hóa toàn bộ cơ cấu 5 khối tổ chức + 55 đơn vị + nhân sự + đoàn viên + trích xuất sâu hồ sơ & ảnh chân dung từ Google Drive.
+- **Step-by-step đã triển khai:**
+  - **Step 2.1 — Header, Tìm kiếm không dấu & Điều hành High-level (`AppLayout.tsx`, `CommandPalette.tsx`, `/dashboard`):**
+    - Đồng hồ thời gian thực, **Fullscreen Presentation Mode**, hệ thống **Toast phản hồi nổi**, và **Mobile Bottom Navigation Bar** 5 nút (`Tổng quan`, `Đơn vị`, `Đoàn phí` kèm badge đôn đốc, `Sự kiện`, `Tìm nhanh`).
+    - **Command Palette (`Ctrl + K`)** hỗ trợ tìm **không dấu tiếng Việt** và điều hướng bằng phím mũi tên (`↑` `↓` `Enter`).
+    - **Bảng "Cần đôn đốc ngay" (`TT`/`BTV`)** tự động tổng hợp: 38/48 đơn vị chưa đối soát đoàn phí, danh sách đơn vị còn thiếu Bí thư, hạn nộp 03 bài tham luận 27/12/2026 và nút **Copy tin nhắn Zalo đôn đốc**.
+    - Khai thác sâu Google Drive trên `/dashboard`: Modal **Thi đua & Nhà giáo trẻ tiêu biểu 2026** (kèm ảnh chân dung từ Drive), thẻ **Phường Tân Thới Hiệp sau sáp nhập 01/07/2026**, tab **Lịch Tuần 48/2026** và link mở file gốc trên Drive.
+  - **Step 2.2 — Trang Tổ chức, Sơ đồ Bộ máy & Thẻ QR (`/units`, `/unit-card`):**
+    - **Sơ đồ Bộ máy (`OrgChartSection.tsx`):** Sơ đồ phân tầng *Bí thư → 2 Phó Bí thư → BTV & HĐĐ → 4 Khối cơ sở*, kèm bộ **40 ảnh chân dung `.webp` thật từ Google Drive** (26/26 Bí thư KP01–KP26, BTV, BCH, UBKT, NGTTB) và **Danh bạ ảnh 26 Bí thư Khu phố**.
+    - **6 Tabs quản lý (`/units`):** `Cơ sở Đoàn (48)` (4 thẻ Khối, lọc trạng thái nhanh, sắp xếp, chuyển đổi Bảng / Thẻ lưới, chỉnh sửa & **Upload Avatar** trong `UnitDetailDrawer` kèm duyệt Trước/Sau), `Thường trực · BTV · BCH`, `7 Liên đội & Đội`, `Hội LHTN & 7 CLB`, `7 Kết nghĩa (KHLT)` (sửa ghi chú tiến độ + xuất Excel), `Đoàn viên & Đoàn phí`.
+    - **Thẻ QR Chi đoàn & Trang công khai `/unit-card`:** Sinh mã QR tải `.png`, **Mẫu In Poster A5** dán Văn phòng Khu phố, và trang `/unit-card?code=...` không cần đăng nhập cho thanh niên chuyển sinh hoạt gọi ngay Bí thư (`tel:`).
+  - **Step 2.3 — Phân hệ Đoàn viên, Sổ Đoàn phí & Xuất/Nhập Excel (`MembersDuesSection.tsx`):**
+    - Quản lý danh sách đoàn viên, theo dõi **Sổ Đoàn viên giấy**, Import/Export `.xlsx`/`.csv`, 4 thẻ **Tiến độ Đoàn phí theo Khối**, nút **Copy nhắc nợ Zalo**, và **Bulk Actions** (tick chọn nhiều đơn vị/đoàn viên cùng lúc).
+- **Definition of Done (DoD):** `tsc --noEmit` & `npm run build` pass `0` lỗi; `0` lỗi console/HTTP trên Chromium Desktop & Mobile.
 
 ---
 

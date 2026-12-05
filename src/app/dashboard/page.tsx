@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   Users,
@@ -27,11 +28,27 @@ import {
   Images,
   X,
   ZoomIn,
+  AlertTriangle,
+  ArrowRight,
+  Landmark,
+  QrCode,
+  Copy,
+  Check,
+  GitFork,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import KpiChart from '@/components/dashboard/KpiChart';
+import AwardsModal from '@/components/dashboard/AwardsModal';
 import { useAuthStore } from '@/store/authStore';
+import { useUnitsStore } from '@/store/unitsStore';
+import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
+import {
+  DRIVE_WEEKLY_SCHEDULE,
+  DOCUMENT_DRIVE_LINKS,
+  LICH_TUAN_SHEET_URL,
+  WINTER_FESTIVAL_PLAN_DRIVE_URL,
+} from '@/lib/driveExtras';
 
 const INITIATIVE_IMAGES: Record<number, string> = {
   0: '/images/act-tthc.webp',
@@ -76,12 +93,21 @@ const GALLERY_PHOTOS = [
 export default function DashboardPage() {
   const router = useRouter();
   const { user, isAuthenticated, hasHydrated } = useAuthStore();
+  const { paidUnitDues, unitOverrides } = useUnitsStore();
+  const { showToast } = useToastStore();
   const [selectedMapCategory, setSelectedMapCategory] = useState<string>('Tất cả');
   const [expandedEvents, setExpandedEvents] = useState<Record<string, boolean>>({});
   const [docSearch, setDocSearch] = useState('');
   const [docScopeFilter, setDocScopeFilter] = useState<'Tất cả' | 'Công khai' | 'Nội bộ'>('Tất cả');
   const [eventScopeFilter, setEventScopeFilter] = useState<'Tất cả' | 'Công khai' | 'Nội bộ'>('Tất cả');
+  const [eventTab, setEventTab] = useState<'events' | 'weekly'>('events');
   const [showAllDocs, setShowAllDocs] = useState(false);
+  const [showMissingUnits, setShowMissingUnits] = useState(false);
+  const [copiedZalo, setCopiedZalo] = useState(false);
+  const [awardsModal, setAwardsModal] = useState<{
+    open: boolean;
+    tab: 'thanh_doan' | 'ngttb';
+  }>({ open: false, tab: 'thanh_doan' });
   const [lightboxPhoto, setLightboxPhoto] = useState<{
     src: string;
     title: string;
@@ -182,6 +208,76 @@ export default function DashboardPage() {
     };
   }, []);
 
+  const followUpMetrics = useMemo(() => {
+    const allUnits = [
+      ...db.units.khu_pho_branches.map((u) => ({
+        code: u.code,
+        name: u.name,
+        group: 'Khu phố',
+        baseSecretary: u.secretary?.name || '',
+      })),
+      ...db.units.school_youth_unions.map((u) => ({
+        code: u.code,
+        name: u.name,
+        group: 'Trường học',
+        baseSecretary: (u.secretary ?? '').split('(')[0].trim(),
+      })),
+      ...db.units.hcsn_llvt_dn_units.map((u) => ({
+        code: u.code,
+        name: u.name,
+        group: 'HCSN - LLVT',
+        baseSecretary: u.secretary ?? '',
+      })),
+    ];
+
+    const unpaidCount = allUnits.filter((u) => !paidUnitDues[u.code]).length;
+    const missingSecUnits = allUnits.filter((u) => {
+      const effectiveSec = (unitOverrides[u.code]?.secretaryName ?? u.baseSecretary).trim();
+      return !effectiveSec;
+    });
+
+    const speechEvent = db.events_schedule.find((e) => e.id === 'evt_02');
+    const speechDaysLeft = speechEvent
+      ? Math.ceil((new Date(speechEvent.start_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
+      : null;
+
+    const speechUnits = [
+      { code: 'TTH.CD.KP24', shortName: 'KP24', topic: 'Chuyển đổi số & Dịch vụ công' },
+      { code: 'TTH.CD.TTCUDVC', shortName: 'Trung tâm DVC', topic: 'Liên kết CĐ ngoài địa bàn' },
+      { code: 'TTH.CD.KP03', shortName: 'KP3', topic: 'Mô hình Đội hình Mùa xuân' },
+    ];
+
+    return {
+      totalUnits: allUnits.length,
+      unpaidCount,
+      missingSecUnits,
+      speechDaysLeft,
+      speechUnits,
+    };
+  }, [paidUnitDues, unitOverrides]);
+
+  const handleCopyZaloReminder = async () => {
+    const missingNames = followUpMetrics.missingSecUnits
+      .map((u) => `${u.code} (${u.name})`)
+      .join(', ');
+    const lines = [
+      `[ĐOÀN PHƯỜNG TÂN THỚI HIỆP - ĐÔN ĐỐC CÔNG TÁC]`,
+      `1. Đối soát Đoàn phí 6 tháng: Hiện còn ${followUpMetrics.unpaidCount}/${followUpMetrics.totalUnits} Chi đoàn chưa xác nhận nộp. Đề nghị các cơ sở sớm hoàn tất đối soát.`,
+      followUpMetrics.missingSecUnits.length > 0
+        ? `2. Bổ sung thông tin Bí thư (${followUpMetrics.missingSecUnits.length} đơn vị): ${missingNames}.`
+        : `2. Nhân sự Bí thư 48 Chi đoàn: Đã cập nhật đủ.`,
+      `3. Bài tham luận Hội nghị Tổng kết (hạn 27/12/2026): Đôn đốc KP24, Trung tâm DVC và KP3 gửi đúng tiến độ.`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopiedZalo(true);
+      showToast('Đã sao chép tin nhắn đôn đốc gửi nhóm Zalo!');
+      setTimeout(() => setCopiedZalo(false), 2500);
+    } catch {
+      showToast('Không thể sao chép tự động trên trình duyệt này', 'warning');
+    }
+  };
+
   const myUnitDetails = useMemo(() => {
     if (!user) return null;
     const code = user.code.toUpperCase();
@@ -239,7 +335,7 @@ export default function DashboardPage() {
         pioneersCount: ld.pioneers_count,
         childrenCount: ld.children_count,
         chiDoiCount: ld.chi_doi_count,
-        tptTeachers: ld.tpt_teachers,
+        tptTeachers: ld.tpt_teachers ?? ld.tpt_fulltime ?? 0,
       };
     }
     return null;
@@ -468,20 +564,195 @@ export default function DashboardPage() {
                     {executiveSummary.kpWithCongress}/{executiveSummary.kpTotal} KP
                   </p>
                 </div>
-                <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-sky-100 shadow-2xs">
-                  <p className="text-[11px] text-gray-500">Bằng khen Thành Đoàn</p>
+                <button
+                  type="button"
+                  onClick={() => setAwardsModal({ open: true, tab: 'thanh_doan' })}
+                  className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-sky-100 shadow-2xs text-left transition-all hover:border-[#0056A3] hover:shadow-sm"
+                >
+                  <p className="text-[11px] text-gray-500 flex items-center justify-between gap-1">
+                    <span>Bằng khen Thành Đoàn</span>
+                    <span className="font-semibold text-[#0056A3]">Xem →</span>
+                  </p>
                   <p className="mt-1 text-base sm:text-lg font-extrabold text-gray-900">
                     {executiveSummary.collectivesCount} TT • {executiveSummary.individualsCount} CN
                   </p>
-                </div>
-                <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-sky-100 shadow-2xs">
-                  <p className="text-[11px] text-gray-500">Nhà giáo trẻ tiêu biểu</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAwardsModal({ open: true, tab: 'ngttb' })}
+                  className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-sky-100 shadow-2xs text-left transition-all hover:border-[#0056A3] hover:shadow-sm"
+                >
+                  <p className="text-[11px] text-gray-500 flex items-center justify-between gap-1">
+                    <span>Nhà giáo trẻ tiêu biểu</span>
+                    <span className="font-semibold text-[#0056A3]">Xem →</span>
+                  </p>
                   <p className="mt-1 text-base sm:text-lg font-extrabold text-[#0056A3]">
                     {executiveSummary.ngttbTotal} hồ sơ ({executiveSummary.ngttbRankA} Rank A)
                   </p>
-                </div>
+                </button>
               </div>
             </div>
+          </section>
+        )}
+
+        {/* Actionable Follow-up Panel: Cần đôn đốc ngay (TT / BTV only) */}
+        {isExecutive && (
+          <section className="rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/90 via-white to-rose-50/50 p-4 sm:p-5 shadow-xs">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                  <AlertTriangle className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-amber-900">
+                    Bảng &ldquo;Cần đôn đốc ngay&rdquo; (Thường trực & BTV)
+                  </h3>
+                  <p className="text-[11px] text-amber-800/80">
+                    Tự động tổng hợp từ Sổ Chi đoàn, hồ sơ đối soát đoàn phí & lịch sự kiện sắp tới
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyZaloReminder}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-50"
+                >
+                  {copiedZalo ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5 text-[#0056A3]" />
+                  )}
+                  <span>{copiedZalo ? 'Đã chép tin Zalo' : 'Copy tin nhắn Zalo đôn đốc'}</span>
+                </button>
+                <Link
+                  href="/units"
+                  className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-[#0056A3] border border-amber-200 hover:bg-sky-50"
+                >
+                  <span>Mở Quản lý Chi đoàn</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+              {/* Item 1: Unverified Dues */}
+              <div className="flex flex-col justify-between rounded-xl border border-amber-200/80 bg-white p-3.5 shadow-2xs">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                      Tài chính Đoàn
+                    </span>
+                    <span className="text-xs font-extrabold text-amber-700">
+                      {followUpMetrics.unpaidCount}/{followUpMetrics.totalUnits} đơn vị
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs font-bold text-gray-900">
+                    Chưa đối soát đoàn phí 6 tháng
+                  </p>
+                  <p className="mt-1 text-[11px] text-gray-500">
+                    Tổng thu định mức 48 Chi đoàn: {executiveSummary.totalDues.toLocaleString('vi-VN')} đ. Cần xác nhận thu từ cơ sở.
+                  </p>
+                </div>
+                <Link
+                  href="/units?tab=members&subtab=dues"
+                  className="mt-3 inline-flex items-center justify-between rounded-lg bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+                >
+                  <span>Đối soát & cập nhật đoàn phí</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              {/* Item 2: Missing Secretary */}
+              <div className="flex flex-col justify-between rounded-xl border border-rose-200/80 bg-white p-3.5 shadow-2xs">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                      Nhân sự cơ sở
+                    </span>
+                    <span className="text-xs font-extrabold text-rose-700">
+                      {followUpMetrics.missingSecUnits.length} đơn vị
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs font-bold text-gray-900">
+                    Còn thiếu thông tin Bí thư Chi đoàn
+                  </p>
+                  <p className="mt-1 text-[11px] text-gray-500">
+                    Chưa có tên Bí thư trong cơ sở dữ liệu (chủ yếu khối Trường học & HCSN/LLVT).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowMissingUnits((prev) => !prev)}
+                  className="mt-3 inline-flex w-full items-center justify-between rounded-lg bg-rose-50 px-3 py-2 text-[11px] font-semibold text-rose-800 hover:bg-rose-100"
+                >
+                  <span>
+                    {showMissingUnits
+                      ? 'Thu gọn danh sách đơn vị'
+                      : `Xem ${followUpMetrics.missingSecUnits.length} đơn vị cần bổ sung`}
+                  </span>
+                  {showMissingUnits ? (
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </div>
+
+              {/* Item 3: 3 Speech Papers Deadline */}
+              <div className="flex flex-col justify-between rounded-xl border border-sky-200/80 bg-white p-3.5 shadow-2xs">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-[#0056A3]">
+                      Hội nghị 27/12/2026
+                    </span>
+                    <span className="text-xs font-extrabold text-[#0056A3]">
+                      {followUpMetrics.speechDaysLeft !== null && followUpMetrics.speechDaysLeft > 0
+                        ? `Còn ${followUpMetrics.speechDaysLeft} ngày`
+                        : 'Sắp đến hạn'}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs font-bold text-gray-900">
+                    Đôn đốc 03 bài tham luận Tổng kết
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {followUpMetrics.speechUnits.map((su) => (
+                      <Link
+                        key={su.code}
+                        href={`/units?code=${encodeURIComponent(su.code)}`}
+                        title={su.topic}
+                        className="rounded-md border border-sky-200 bg-sky-50 px-2 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
+                      >
+                        {su.shortName}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-3 text-[11px] text-gray-500">
+                  Bấm vào tên từng đơn vị để mở hồ sơ & gọi nhanh Bí thư.
+                </p>
+              </div>
+            </div>
+
+            {showMissingUnits && followUpMetrics.missingSecUnits.length > 0 && (
+              <div className="mt-3 rounded-xl border border-rose-200 bg-white p-3">
+                <p className="mb-2 text-[11px] font-bold text-rose-800">
+                  Danh sách {followUpMetrics.missingSecUnits.length} đơn vị chưa có tên Bí thư (bấm để cập nhật ngay):
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {followUpMetrics.missingSecUnits.map((u) => (
+                    <Link
+                      key={u.code}
+                      href={`/units?code=${encodeURIComponent(u.code)}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] font-medium text-gray-800 hover:border-[#0056A3] hover:bg-sky-50 hover:text-[#0056A3]"
+                    >
+                      <span className="font-bold text-[#0056A3]">{u.code}</span>
+                      <span>• {u.name}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
         )}
 
@@ -557,7 +828,7 @@ export default function DashboardPage() {
                   <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-emerald-100">
                     <p className="text-[11px] text-gray-500">Đoàn phí 6 tháng</p>
                     <p className="mt-1 text-base sm:text-lg font-extrabold text-[#0056A3]">
-                      {myUnitDetails.dues6m.toLocaleString('vi-VN')} đ
+                      {(myUnitDetails.dues6m ?? 0).toLocaleString('vi-VN')} đ
                     </p>
                   </div>
                   <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-emerald-100">
@@ -571,6 +842,69 @@ export default function DashboardPage() {
             </div>
           </section>
         )}
+
+        {/* Post-Merger Ward Administrative Overview (Public for all roles including GUEST) */}
+        <section className="rounded-2xl border border-sky-100 bg-gradient-to-r from-white via-sky-50/50 to-blue-50/70 p-4 sm:p-5 shadow-xs">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0056A3] text-white shadow-xs">
+                <Landmark className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-xs sm:text-sm font-bold text-gray-900">
+                  Phường Tân Thới Hiệp — Địa bàn hành chính mới (từ 01/07/2026)
+                </h3>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-gray-600 leading-relaxed">
+                  {db.metadata.administrative_context.description}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {user.role !== 'GUEST' && (
+                <Link
+                  href="/units?tab=leadership"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0070D2]"
+                >
+                  <GitFork className="h-3.5 w-3.5" />
+                  <span>Xem Sơ đồ Bộ máy &amp; Avatar</span>
+                </Link>
+              )}
+              <Link
+                href="/unit-card?code=TTH.CD.KP01"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#0056A3]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#0056A3] hover:bg-sky-50"
+              >
+                <QrCode className="h-3.5 w-3.5" />
+                <span>Xem mẫu Thẻ QR Chi đoàn</span>
+              </Link>
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="rounded-xl bg-white/90 px-3 py-2 border border-sky-100">
+              <p className="text-[10px] font-semibold uppercase text-gray-400">Tổ chức Khu phố</p>
+              <p className="mt-0.5 text-xs sm:text-sm font-bold text-gray-900">
+                75 KP cũ → {db.units.khu_pho_branches.length} KP mới
+              </p>
+            </div>
+            <div className="rounded-xl bg-white/90 px-3 py-2 border border-sky-100">
+              <p className="text-[10px] font-semibold uppercase text-gray-400">Cơ sở trực thuộc</p>
+              <p className="mt-0.5 text-xs sm:text-sm font-bold text-[#0056A3]">
+                {db.metadata.administrative_context.total_subordinate_units} đơn vị (48 CĐ + 7 LĐ)
+              </p>
+            </div>
+            <div className="rounded-xl bg-white/90 px-3 py-2 border border-sky-100">
+              <p className="text-[10px] font-semibold uppercase text-gray-400">Lực lượng Thanh niên</p>
+              <p className="mt-0.5 text-xs sm:text-sm font-bold text-gray-900">
+                3.205 ĐV • 798 HV LHTN
+              </p>
+            </div>
+            <div className="rounded-xl bg-white/90 px-3 py-2 border border-sky-100">
+              <p className="text-[10px] font-semibold uppercase text-gray-400">Thiếu nhi toàn phường</p>
+              <p className="mt-0.5 text-xs sm:text-sm font-bold text-amber-700">
+                21.158 đội viên, thiếu nhi
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* KPI Chart + KPI Summary */}
         <section id="kpi" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -630,34 +964,107 @@ export default function DashboardPage() {
             className="lg:col-span-7 rounded-2xl border border-gray-200/80 bg-white p-4 sm:p-6 shadow-xs"
           >
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Calendar className="h-5 w-5 text-[#0056A3]" />
                 <h3 className="text-sm sm:text-base font-bold text-gray-900">
-                  Sự kiện & Lịch công tác trọng điểm
+                  Sự kiện & Lịch công tác
                 </h3>
+                <div className="inline-flex rounded-xl bg-gray-100 p-0.5 text-[11px] font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setEventTab('events')}
+                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                      eventTab === 'events'
+                        ? 'bg-white text-[#0056A3] shadow-2xs'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    Sự kiện ({visibleEvents.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEventTab('weekly')}
+                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                      eventTab === 'weekly'
+                        ? 'bg-white text-[#0056A3] shadow-2xs'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    Lịch {DRIVE_WEEKLY_SCHEDULE.weekLabel}
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                {user.role !== 'GUEST' &&
-                  (['Tất cả', 'Công khai', 'Nội bộ'] as const).map((scope) => (
-                    <button
-                      key={scope}
-                      type="button"
-                      onClick={() => setEventScopeFilter(scope)}
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                        eventScopeFilter === scope
-                          ? 'bg-[#0056A3] text-white'
-                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                      }`}
-                    >
-                      {scope}
-                    </button>
-                  ))}
-                <span className="ml-1 text-xs font-medium text-gray-500">
-                  ({visibleEvents.length})
-                </span>
-              </div>
+              {eventTab === 'events' && (
+                <div className="flex items-center gap-1.5">
+                  {user.role !== 'GUEST' &&
+                    (['Tất cả', 'Công khai', 'Nội bộ'] as const).map((scope) => (
+                      <button
+                        key={scope}
+                        type="button"
+                        onClick={() => setEventScopeFilter(scope)}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                          eventScopeFilter === scope
+                            ? 'bg-[#0056A3] text-white'
+                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        }`}
+                      >
+                        {scope}
+                      </button>
+                    ))}
+                </div>
+              )}
             </div>
 
+            {eventTab === 'weekly' ? (
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sky-50 px-3.5 py-2.5 text-xs border border-sky-100">
+                  <div>
+                    <span className="font-bold text-[#0056A3]">
+                      {DRIVE_WEEKLY_SCHEDULE.weekLabel}
+                    </span>
+                    <span className="ml-2 text-gray-600">
+                      ({DRIVE_WEEKLY_SCHEDULE.dateRange}) • Nguồn: Google Drive Đoàn phường
+                    </span>
+                  </div>
+                  <a
+                    href={LICH_TUAN_SHEET_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-[#0056A3] border border-sky-200 hover:bg-sky-100"
+                  >
+                    <span>Mở Google Sheets</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+                <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
+                  {DRIVE_WEEKLY_SCHEDULE.items.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-gray-200/80 bg-gray-50/70 p-3 text-xs hover:border-[#0056A3]/40 hover:bg-white transition-colors"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="rounded-md bg-[#0056A3] px-2 py-0.5 text-[10px] font-bold text-white">
+                            {item.time}
+                          </span>
+                          <span className="font-semibold text-gray-700">{item.day}</span>
+                        </div>
+                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                          Phụ trách: {item.assignee}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 font-semibold text-gray-900 leading-snug">
+                        {item.content}
+                      </p>
+                      <p className="mt-1 flex items-center gap-1 text-[11px] text-gray-500">
+                        <MapPin className="h-3 w-3 text-[#0056A3]" />
+                        <span>{item.location}</span>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
             <div className="space-y-3.5">
               {visibleEvents.map((evt) => {
                 const isOpen = Boolean(expandedEvents[evt.id]);
@@ -799,12 +1206,24 @@ export default function DashboardPage() {
                             </>
                           )}
                         </button>
+                        {evt.id === 'evt_01' && (
+                          <a
+                            href={WINTER_FESTIVAL_PLAN_DRIVE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ml-2 mt-2.5 inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
+                          >
+                            <span>Kế hoạch gốc (Drive)</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
                       </>
                     )}
                   </div>
                 );
               })}
             </div>
+            )}
           </div>
 
           {/* Map Locations Preview */}
@@ -1074,33 +1493,49 @@ export default function DashboardPage() {
             <>
               {/* Mobile Card View */}
               <div className="space-y-2.5 sm:hidden">
-                {displayedDocuments.map((doc, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-gray-100 bg-gray-50 p-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#0056A3]">
-                        {doc.doc_number}
-                      </span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                          doc.scope === 'Công khai'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-amber-50 text-amber-700'
-                        }`}
-                      >
-                        {doc.scope}
-                      </span>
+                {displayedDocuments.map((doc, idx) => {
+                  const driveUrl = DOCUMENT_DRIVE_LINKS[doc.doc_number];
+                  return (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-gray-100 bg-gray-50 p-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-[#0056A3]">
+                          {doc.doc_number}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            doc.scope === 'Công khai'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-amber-50 text-amber-700'
+                          }`}
+                        >
+                          {doc.scope}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-xs font-medium text-gray-800 leading-relaxed">
+                        {doc.title}
+                      </p>
+                      <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-gray-500">
+                        <span>
+                          {doc.type} • {doc.date}
+                        </span>
+                        {driveUrl && (
+                          <a
+                            href={driveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold text-[#0056A3] hover:underline"
+                          >
+                            <span>Mở Drive</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                    <p className="mt-1.5 text-xs font-medium text-gray-800 leading-relaxed">
-                      {doc.title}
-                    </p>
-                    <p className="mt-1 text-[11px] text-gray-500">
-                      {doc.type} • {doc.date}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Desktop Table View */}
@@ -1112,37 +1547,56 @@ export default function DashboardPage() {
                       <th className="py-2.5 pr-4 font-semibold">Ngày ban hành</th>
                       <th className="py-2.5 pr-4 font-semibold">Loại</th>
                       <th className="py-2.5 pr-4 font-semibold">Trích yếu nội dung</th>
-                      <th className="py-2.5 font-semibold">Phạm vi</th>
+                      <th className="py-2.5 pr-4 font-semibold">Phạm vi</th>
+                      <th className="py-2.5 font-semibold text-right">Hồ sơ gốc</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100">
-                    {displayedDocuments.map((doc, idx) => (
-                      <tr key={idx} className="hover:bg-gray-50">
-                        <td className="py-3 pr-4 font-semibold text-[#0056A3] whitespace-nowrap">
-                          {doc.doc_number}
-                        </td>
-                        <td className="py-3 pr-4 text-gray-500 whitespace-nowrap">
-                          {doc.date}
-                        </td>
-                        <td className="py-3 pr-4 text-gray-600 whitespace-nowrap">
-                          {doc.type}
-                        </td>
-                        <td className="py-3 pr-4 font-medium text-gray-800">
-                          {doc.title}
-                        </td>
-                        <td className="py-3 whitespace-nowrap">
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                              doc.scope === 'Công khai'
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : 'bg-amber-50 text-amber-700'
-                            }`}
-                          >
-                            {doc.scope}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
+                    {displayedDocuments.map((doc, idx) => {
+                      const driveUrl = DOCUMENT_DRIVE_LINKS[doc.doc_number];
+                      return (
+                        <tr key={idx} className="hover:bg-gray-50">
+                          <td className="py-3 pr-4 font-semibold text-[#0056A3] whitespace-nowrap">
+                            {doc.doc_number}
+                          </td>
+                          <td className="py-3 pr-4 text-gray-500 whitespace-nowrap">
+                            {doc.date}
+                          </td>
+                          <td className="py-3 pr-4 text-gray-600 whitespace-nowrap">
+                            {doc.type}
+                          </td>
+                          <td className="py-3 pr-4 font-medium text-gray-800">
+                            {doc.title}
+                          </td>
+                          <td className="py-3 pr-4 whitespace-nowrap">
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                doc.scope === 'Công khai'
+                                  ? 'bg-emerald-50 text-emerald-700'
+                                  : 'bg-amber-50 text-amber-700'
+                              }`}
+                            >
+                              {doc.scope}
+                            </span>
+                          </td>
+                          <td className="py-3 whitespace-nowrap text-right">
+                            {driveUrl ? (
+                              <a
+                                href={driveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
+                              >
+                                <span>Drive</span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            ) : (
+                              <span className="text-[11px] text-gray-400">Lưu sổ</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -1181,6 +1635,12 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
+
+      <AwardsModal
+        isOpen={awardsModal.open}
+        initialTab={awardsModal.tab}
+        onClose={() => setAwardsModal((prev) => ({ ...prev, open: false }))}
+      />
     </AppLayout>
   );
 }

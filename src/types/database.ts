@@ -42,12 +42,13 @@ export interface BtvMember {
   position: string;
   phone: string;
   email: string;
-  kpi_2026: number;
+  kpi_2026?: number;
+  responsibility?: string;
 }
 
 export interface BchMember {
   full_name: string;
-  dob: string;
+  dob?: string;
   position: string;
   phone: string;
   email: string;
@@ -85,17 +86,45 @@ export interface SchoolYouthUnion {
   level: string;
   member_count: number;
   dues_6m_vnd: number;
-  secretary: string;
+  secretary?: string;
 }
 
 export interface HcsnUnit {
   code: string;
   name: string;
-  address: string;
+  address?: string;
   member_count: number;
-  party_members: number;
-  dues_6m_vnd: number;
-  established_decision: string;
+  party_members?: number;
+  dues_6m_vnd?: number;
+  established_decision?: string;
+  secretary?: string;
+  total_workers?: number;
+}
+
+export interface UnionMember {
+  id: string;
+  full_name: string;
+  dob: string;
+  gender: 'Nam' | 'Nữ';
+  unit_code: string;
+  card_no: string;
+  join_date: string;
+  is_party_member: boolean;
+  is_outstanding: boolean;
+  paper_book_synced: boolean;
+  dues_paid: boolean;
+  status: 'Đang sinh hoạt' | 'Chuyển đi' | 'Trưởng thành Đoàn';
+  phone: string;
+}
+
+export interface NhcsxhLoanRecord {
+  id: string;
+  borrower_name: string;
+  unit_code: string;
+  amount_vnd: number;
+  purpose: string;
+  status: 'Đang giải ngân' | 'Đang dư nợ' | 'Đã tất toán';
+  updated_at: string;
 }
 
 export interface LienDoiUnit {
@@ -104,7 +133,9 @@ export interface LienDoiUnit {
   pioneers_count: number;
   children_count: number;
   chi_doi_count: number;
-  tpt_teachers: number;
+  tpt_teachers?: number;
+  tpt_fulltime?: number;
+  tpt_name?: string;
 }
 
 export interface KpiTarget {

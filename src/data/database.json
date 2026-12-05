@@ -118,11 +118,11 @@
       {
         "id": "btv_05",
         "full_name": "Phạm Hồng Huy",
-        "dob": "",
+        "dob": "1997-05-10",
         "gender": "Nam",
-        "hometown": "",
+        "hometown": "Tỉnh Khánh Hòa",
         "role_code": "BTV",
-        "position": "Ủy viên Ban Thường vụ Đoàn phường",
+        "position": "Ủy viên Ban Thường vụ, Phó Chủ nhiệm UBKT Đoàn phường; Phó Bí thư Chi đoàn các Cơ quan Đảng",
         "phone": "",
         "email": ""
       }
@@ -927,6 +927,7 @@
         "level": "THCS",
         "member_count": 29,
         "dues_6m_vnd": 290000,
+        "secretary": "Đỗ Đình Đề",
         "deputy_secretary": "Nguyễn Văn Nam (0968963987)"
       },
       {
@@ -995,13 +996,15 @@
         "code": "TTH.CD.QUANSU",
         "name": "Chi đoàn Quân sự phường Tân Thới Hiệp",
         "member_count": 47,
-        "dues_6m_vnd": 470000
+        "dues_6m_vnd": 470000,
+        "secretary": "Nguyễn Huỳnh Đông Phước"
       },
       {
         "code": "TTH.CD.CONGAN",
         "name": "Chi đoàn Công an phường Tân Thới Hiệp",
         "member_count": 23,
-        "dues_6m_vnd": 230000
+        "dues_6m_vnd": 230000,
+        "secretary": "Đinh Công Luận"
       },
       {
         "code": "TTH.DT.THIENLOC",
