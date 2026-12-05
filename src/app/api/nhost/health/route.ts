@@ -1,0 +1,67 @@
+import { NextResponse } from 'next/server';
+import { getNhostConfig, nhostGraphql } from '@/lib/nhostServer';
+
+export const dynamic = 'force-dynamic';
+
+interface HealthAggregateResult {
+  unit_overrides_aggregate: { aggregate: { count: number } };
+  unit_dues_status_aggregate: { aggregate: { count: number } };
+  union_members_aggregate: { aggregate: { count: number } };
+  sister_progress_aggregate: { aggregate: { count: number } };
+  nhcsxh_loans_aggregate: { aggregate: { count: number } };
+}
+
+export async function GET() {
+  const config = getNhostConfig();
+  if (!config.configured) {
+    return NextResponse.json(
+      {
+        ok: false,
+        configured: false,
+        subdomain: config.subdomain,
+        region: config.region,
+        message: 'Nhost credentials are not configured on this runtime.',
+      },
+      { status: 200 }
+    );
+  }
+
+  try {
+    const data = await nhostGraphql<HealthAggregateResult>(`
+      query HealthCheck {
+        unit_overrides_aggregate { aggregate { count } }
+        unit_dues_status_aggregate { aggregate { count } }
+        union_members_aggregate { aggregate { count } }
+        sister_progress_aggregate { aggregate { count } }
+        nhcsxh_loans_aggregate { aggregate { count } }
+      }
+    `);
+
+    return NextResponse.json({
+      ok: true,
+      configured: true,
+      provider: 'Nhost Postgres',
+      subdomain: config.subdomain,
+      region: config.region,
+      counts: {
+        unit_overrides: data.unit_overrides_aggregate.aggregate.count,
+        unit_dues_status: data.unit_dues_status_aggregate.aggregate.count,
+        union_members: data.union_members_aggregate.aggregate.count,
+        sister_progress: data.sister_progress_aggregate.aggregate.count,
+        nhcsxh_loans: data.nhcsxh_loans_aggregate.aggregate.count,
+      },
+      checkedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    return NextResponse.json(
+      {
+        ok: false,
+        configured: true,
+        subdomain: config.subdomain,
+        region: config.region,
+        error: error instanceof Error ? error.message : 'Unknown Nhost error',
+      },
+      { status: 503 }
+    );
+  }
+}

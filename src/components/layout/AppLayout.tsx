@@ -159,7 +159,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const pathname = usePathname();
   const router = useRouter();
   const { user, login, loginAsGuest, logout } = useAuthStore();
-  const { paidUnitDues } = useUnitsStore();
+  const { paidUnitDues, dbSource, dbRegion, dbSyncing, hydrateFromNhost } = useUnitsStore();
   const { toasts, dismissToast } = useToastStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -180,6 +180,10 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
     ];
     return allCodes.filter((c) => !paidUnitDues[c]).length;
   }, [paidUnitDues]);
+
+  useEffect(() => {
+    void hydrateFromNhost();
+  }, [hydrateFromNhost]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -376,6 +380,27 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             alt="Logo Phường Tân Thới Hiệp"
             className="h-7 w-7 rounded-full bg-white/95 p-0.5 object-contain"
           />
+        </div>
+        <div className="flex items-center justify-between rounded-lg bg-white/10 px-2.5 py-1.5 text-[11px] text-sky-100">
+          <span className="flex items-center gap-1.5 font-medium">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                dbSyncing
+                  ? 'animate-pulse bg-amber-300'
+                  : dbSource === 'nhost'
+                    ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]'
+                    : 'bg-sky-300'
+              }`}
+            />
+            {dbSyncing
+              ? 'Đang đồng bộ DB...'
+              : dbSource === 'nhost'
+                ? 'Nhost Postgres'
+                : 'Bộ nhớ cục bộ'}
+          </span>
+          <span className="font-mono text-[10px] text-sky-200/80">
+            {dbSource === 'nhost' ? dbRegion : 'local'}
+          </span>
         </div>
         <button
           type="button"

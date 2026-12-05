@@ -123,6 +123,12 @@ interface UnitsState {
   loans: NhcsxhLoanRecord[];
   unitOverrides: Record<string, UnitOverride>;
   sisterProgress: Record<string, SisterProgressEntry>;
+  dbSource: 'nhost' | 'local';
+  dbRegion: string;
+  dbHydrated: boolean;
+  dbSyncing: boolean;
+  lastSyncError: string | null;
+  hydrateFromNhost: (force?: boolean) => Promise<void>;
   addMember: (member: Omit<UnionMember, 'id'>) => void;
   importMembers: (items: Array<Omit<UnionMember, 'id'>>) => void;
   updateMember: (memberId: string, patch: Partial<Omit<UnionMember, 'id'>>) => void;
@@ -137,9 +143,40 @@ interface UnitsState {
   updateSisterProgress: (docCode: string, entry: SisterProgressEntry) => void;
 }
 
+let inFlightHydration: Promise<void> | null = null;
+
+async function syncToNhost(
+  payload: Record<string, unknown>,
+  set: (partial: Partial<UnitsState>) => void
+) {
+  if (typeof window === 'undefined') return;
+  set({ dbSyncing: true, lastSyncError: null });
+  try {
+    const res = await fetch('/api/units-state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = (await res.json()) as { ok?: boolean; persisted?: string; error?: string };
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+    set({
+      dbSyncing: false,
+      dbSource: data.persisted === 'nhost' ? 'nhost' : 'local',
+      lastSyncError: null,
+    });
+  } catch (err) {
+    set({
+      dbSyncing: false,
+      lastSyncError: err instanceof Error ? err.message : 'Lỗi đồng bộ Nhost',
+    });
+  }
+}
+
 export const useUnitsStore = create<UnitsState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       members: buildSeedMembers(),
       paidUnitDues: {
         'TTH.CD.KP01': true,
@@ -156,66 +193,177 @@ export const useUnitsStore = create<UnitsState>()(
       loans: SEED_LOANS,
       unitOverrides: {},
       sisterProgress: SEED_SISTER_PROGRESS,
-      addMember: (member) =>
+      dbSource: 'local',
+      dbRegion: process.env.NEXT_PUBLIC_NHOST_REGION || 'ap-southeast-1',
+      dbHydrated: false,
+      dbSyncing: false,
+      lastSyncError: null,
+      hydrateFromNhost: async (force = false) => {
+        if (typeof window === 'undefined') return;
+        if (!force && get().dbHydrated) return;
+        if (inFlightHydration) return inFlightHydration;
+
+        inFlightHydration = (async () => {
+          set({ dbSyncing: true, lastSyncError: null });
+          try {
+            const res = await fetch('/api/units-state', { cache: 'no-store' });
+            const data = (await res.json()) as {
+              source?: 'nhost' | 'fallback';
+              region?: string;
+              unitOverrides?: Record<string, UnitOverride>;
+              paidUnitDues?: Record<string, boolean>;
+              members?: UnionMember[];
+              sisterProgress?: Record<string, SisterProgressEntry>;
+              loans?: NhcsxhLoanRecord[];
+              error?: string;
+            };
+            if (!res.ok) {
+              throw new Error(data.error || `HTTP ${res.status}`);
+            }
+            if (data.source === 'nhost') {
+              set({
+                unitOverrides: data.unitOverrides ?? {},
+                paidUnitDues: data.paidUnitDues ?? {},
+                members:
+                  data.members && data.members.length > 0 ? data.members : get().members,
+                sisterProgress:
+                  data.sisterProgress && Object.keys(data.sisterProgress).length > 0
+                    ? data.sisterProgress
+                    : get().sisterProgress,
+                loans: data.loans && data.loans.length > 0 ? data.loans : get().loans,
+                dbSource: 'nhost',
+                dbRegion: data.region || 'ap-southeast-1',
+                dbHydrated: true,
+                dbSyncing: false,
+                lastSyncError: null,
+              });
+            } else {
+              set({
+                dbSource: 'local',
+                dbHydrated: true,
+                dbSyncing: false,
+              });
+            }
+          } catch (err) {
+            set({
+              dbHydrated: true,
+              dbSyncing: false,
+              lastSyncError: err instanceof Error ? err.message : 'Không thể kết nối Nhost',
+            });
+          } finally {
+            inFlightHydration = null;
+          }
+        })();
+
+        return inFlightHydration;
+      },
+      addMember: (member) => {
+        const newMember: UnionMember = {
+          ...member,
+          id: `mem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        };
         set((state) => ({
-          members: [
-            {
-              ...member,
-              id: `mem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            },
-            ...state.members,
-          ],
-        })),
-      importMembers: (items) =>
+          members: [newMember, ...state.members],
+        }));
+        void syncToNhost({ action: 'upsert_members', members: [newMember] }, set);
+      },
+      importMembers: (items) => {
+        const now = Date.now();
+        const newMembers: UnionMember[] = items.map((m, i) => ({
+          ...m,
+          id: `mem_imp_${now}_${i}`,
+        }));
         set((state) => ({
-          members: [
-            ...items.map((m, i) => ({
-              ...m,
-              id: `mem_imp_${Date.now()}_${i}`,
-            })),
-            ...state.members,
-          ],
-        })),
-      updateMember: (memberId, patch) =>
+          members: [...newMembers, ...state.members],
+        }));
+        if (newMembers.length > 0) {
+          void syncToNhost({ action: 'upsert_members', members: newMembers }, set);
+        }
+      },
+      updateMember: (memberId, patch) => {
         set((state) => ({
           members: state.members.map((m) =>
             m.id === memberId ? { ...m, ...patch } : m
           ),
-        })),
-      toggleMemberDues: (memberId) =>
+        }));
+        void syncToNhost({ action: 'update_member_patch', memberId, patch }, set);
+      },
+      toggleMemberDues: (memberId) => {
+        const current = get().members.find((m) => m.id === memberId);
+        const nextPaid = current ? !current.dues_paid : true;
         set((state) => ({
           members: state.members.map((m) =>
             m.id === memberId ? { ...m, dues_paid: !m.dues_paid } : m
           ),
-        })),
-      togglePaperBookSync: (memberId) =>
+        }));
+        void syncToNhost(
+          { action: 'update_member_patch', memberId, patch: { dues_paid: nextPaid } },
+          set
+        );
+      },
+      togglePaperBookSync: (memberId) => {
+        const current = get().members.find((m) => m.id === memberId);
+        const nextSynced = current ? !current.paper_book_synced : true;
         set((state) => ({
           members: state.members.map((m) =>
             m.id === memberId ? { ...m, paper_book_synced: !m.paper_book_synced } : m
           ),
-        })),
-      updateMemberStatus: (memberId, status) =>
+        }));
+        void syncToNhost(
+          {
+            action: 'update_member_patch',
+            memberId,
+            patch: { paper_book_synced: nextSynced },
+          },
+          set
+        );
+      },
+      updateMemberStatus: (memberId, status) => {
         set((state) => ({
           members: state.members.map((m) =>
             m.id === memberId ? { ...m, status } : m
           ),
-        })),
-      toggleUnitDuesPaid: (unitCode) =>
+        }));
+        void syncToNhost(
+          { action: 'update_member_patch', memberId, patch: { status } },
+          set
+        );
+      },
+      toggleUnitDuesPaid: (unitCode) => {
+        const nextPaid = !get().paidUnitDues[unitCode];
         set((state) => ({
           paidUnitDues: {
             ...state.paidUnitDues,
-            [unitCode]: !state.paidUnitDues[unitCode],
+            [unitCode]: nextPaid,
           },
-        })),
-      setBulkUnitDuesPaid: (unitCodes, paid) =>
+        }));
+        void syncToNhost(
+          {
+            action: 'set_unit_dues_bulk',
+            entries: [{ unitCode, paid: nextPaid }],
+          },
+          set
+        );
+      },
+      setBulkUnitDuesPaid: (unitCodes, paid) => {
         set((state) => {
           const next = { ...state.paidUnitDues };
           unitCodes.forEach((code) => {
             next[code] = paid;
           });
           return { paidUnitDues: next };
-        }),
-      setBulkMembersDuesPaid: (memberIds, paid) =>
+        });
+        if (unitCodes.length > 0) {
+          void syncToNhost(
+            {
+              action: 'set_unit_dues_bulk',
+              entries: unitCodes.map((unitCode) => ({ unitCode, paid })),
+            },
+            set
+          );
+        }
+      },
+      setBulkMembersDuesPaid: (memberIds, paid) => {
         set((state) => {
           const idSet = new Set(memberIds);
           return {
@@ -223,8 +371,15 @@ export const useUnitsStore = create<UnitsState>()(
               idSet.has(m.id) ? { ...m, dues_paid: paid } : m
             ),
           };
-        }),
-      setBulkMembersPaperSynced: (memberIds, synced) =>
+        });
+        if (memberIds.length > 0) {
+          void syncToNhost(
+            { action: 'bulk_members_patch', memberIds, patch: { dues_paid: paid } },
+            set
+          );
+        }
+      },
+      setBulkMembersPaperSynced: (memberIds, synced) => {
         set((state) => {
           const idSet = new Set(memberIds);
           return {
@@ -232,8 +387,19 @@ export const useUnitsStore = create<UnitsState>()(
               idSet.has(m.id) ? { ...m, paper_book_synced: synced } : m
             ),
           };
-        }),
-      updateUnitInfo: (unitCode, patch) =>
+        });
+        if (memberIds.length > 0) {
+          void syncToNhost(
+            {
+              action: 'bulk_members_patch',
+              memberIds,
+              patch: { paper_book_synced: synced },
+            },
+            set
+          );
+        }
+      },
+      updateUnitInfo: (unitCode, patch) => {
         set((state) => ({
           unitOverrides: {
             ...state.unitOverrides,
@@ -242,18 +408,37 @@ export const useUnitsStore = create<UnitsState>()(
               ...patch,
             },
           },
-        })),
-      updateSisterProgress: (docCode, entry) =>
+        }));
+        void syncToNhost({ action: 'upsert_unit_override', unitCode, patch }, set);
+      },
+      updateSisterProgress: (docCode, entry) => {
         set((state) => ({
           sisterProgress: {
             ...state.sisterProgress,
             [docCode]: entry,
           },
-        })),
+        }));
+        void syncToNhost(
+          {
+            action: 'upsert_sister_progress',
+            docCode,
+            status: entry.status,
+            note: entry.note,
+          },
+          set
+        );
+      },
     }),
     {
       name: 'tth-youth-units-v1',
       storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        members: state.members,
+        paidUnitDues: state.paidUnitDues,
+        loans: state.loans,
+        unitOverrides: state.unitOverrides,
+        sisterProgress: state.sisterProgress,
+      }),
     }
   )
 );

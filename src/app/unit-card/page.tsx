@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useMemo } from 'react';
+import React, { Suspense, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -21,7 +21,11 @@ import { useUnitsStore } from '@/store/unitsStore';
 function UnitCardInner() {
   const searchParams = useSearchParams();
   const code = (searchParams.get('code') ?? 'TTH.CD.KP01').toUpperCase();
-  const { unitOverrides } = useUnitsStore();
+  const { unitOverrides, hydrateFromNhost } = useUnitsStore();
+
+  useEffect(() => {
+    void hydrateFromNhost();
+  }, [hydrateFromNhost]);
 
   const unitInfo = useMemo(() => {
     const ov = unitOverrides[code];
