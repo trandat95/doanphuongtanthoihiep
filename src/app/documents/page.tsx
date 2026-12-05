@@ -26,6 +26,7 @@ import {
   Eye,
   Pin,
   Link2,
+  CopyPlus,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import DocxComposerModal from '@/components/documents/DocxComposerModal';
@@ -92,6 +93,7 @@ function DocumentsPageInner() {
   const [drawerTab, setDrawerTab] = useState<'info' | 'drive_preview'>('info');
   const [composerOpen, setComposerOpen] = useState(false);
   const [editingDoc, setEditingDoc] = useState<CustomDocumentRecord | null>(null);
+  const [isCloneMode, setIsCloneMode] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -284,6 +286,16 @@ function DocumentsPageInner() {
     }
   };
 
+  const handleCopyDirectLink = async (doc: UnifiedDocItem) => {
+    const url = `${window.location.origin}/documents?doc=${encodeURIComponent(doc.doc_number)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(`Đã sao chép link mở thẳng ${doc.doc_number}`, 'success');
+    } catch {
+      showToast('Không thể sao chép link', 'warning');
+    }
+  };
+
   const handleSaveDriveLinkOverride = (doc: UnifiedDocItem) => {
     const cleanUrl = driveUrlDraft.trim();
     if (!cleanUrl) {
@@ -427,6 +439,7 @@ function DocumentsPageInner() {
                   type="button"
                   onClick={() => {
                     setEditingDoc(null);
+                    setIsCloneMode(false);
                     setComposerOpen(true);
                   }}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0056A3] shadow-md transition hover:bg-sky-50"
@@ -1031,7 +1044,7 @@ function DocumentsPageInner() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => handleCopyCitation(selectedDoc)}
@@ -1052,52 +1065,93 @@ function DocumentsPageInner() {
                     <MessageSquare className="h-3.5 w-3.5" />
                     Copy tin Zalo
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyDirectLink(selectedDoc)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                  >
+                    <Link2 className="h-3.5 w-3.5" />
+                    Copy link
+                  </button>
                 </div>
 
-                {canCompose && selectedDoc.customRecord && (
-                  <div className="flex items-center gap-2">
+                {canCompose && (
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => {
-                        setEditingDoc(selectedDoc.customRecord || null);
+                        const base = selectedDoc.customRecord ?? {
+                          id: '',
+                          doc_number: selectedDoc.doc_number,
+                          doc_type: selectedDoc.type === 'Lịch tuần' ? 'Thông báo' : selectedDoc.type,
+                          date: selectedDoc.date,
+                          title: selectedDoc.title,
+                          scope: selectedDoc.scope,
+                          summary: 'Ban Chấp hành các cơ sở Đoàn trực thuộc',
+                          body_content: `Căn cứ ${selectedDoc.title} (${selectedDoc.doc_number});\n\nBan Thường vụ Đoàn phường Tân Thới Hiệp triển khai thực hiện các nội dung trọng tâm như sau:\n\n1. Thời gian thực hiện:\n2. Nội dung phối hợp:\n\nĐề nghị các cơ sở Đoàn nghiêm túc triển khai.`,
+                          recipients:
+                            '- Đảng ủy - UBND phường (để b/c);\n- 48 cơ sở Đoàn trực thuộc;\n- Lưu VP Đoàn phường.',
+                          signer_name: 'Phạm Hữu Lộc',
+                          signer_title: 'BÍ THƯ',
+                          format_style: 'doan',
+                        };
+                        setEditingDoc(base);
+                        setIsCloneMode(true);
                         setSelectedDoc(null);
                         setComposerOpen(true);
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                      className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
                     >
-                      <Edit3 className="h-3.5 w-3.5" />
-                      Chỉnh sửa
+                      <CopyPlus className="h-3.5 w-3.5" />
+                      Nhân bản số mới
                     </button>
-                    {confirmDeleteId === selectedDoc.id ? (
-                      <div className="flex items-center gap-1">
+                    {selectedDoc.customRecord && (
+                      <>
                         <button
                           type="button"
                           onClick={() => {
-                            deleteDocument(selectedDoc.id);
+                            setEditingDoc(selectedDoc.customRecord || null);
+                            setIsCloneMode(false);
                             setSelectedDoc(null);
-                            showToast('Đã xóa văn bản khỏi Nhost Postgres', 'info');
+                            setComposerOpen(true);
                           }}
-                          className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
+                          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
                         >
-                          Xác nhận xóa
+                          <Edit3 className="h-3.5 w-3.5" />
+                          Chỉnh sửa
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDeleteId(null)}
-                          className="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-gray-600"
-                        >
-                          Hủy
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(selectedDoc.id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        Xóa
-                      </button>
+                        {confirmDeleteId === selectedDoc.id ? (
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                deleteDocument(selectedDoc.id);
+                                setSelectedDoc(null);
+                                showToast('Đã xóa văn bản khỏi Nhost Postgres', 'info');
+                              }}
+                              className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
+                            >
+                              Xác nhận xóa
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-gray-600"
+                            >
+                              Hủy
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(selectedDoc.id)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Xóa
+                          </button>
+                        )}
+                      </>
                     )}
                   </div>
                 )}
@@ -1112,8 +1166,10 @@ function DocumentsPageInner() {
         onClose={() => {
           setComposerOpen(false);
           setEditingDoc(null);
+          setIsCloneMode(false);
         }}
         initialDoc={editingDoc}
+        isClone={isCloneMode}
         existingDocNumbers={existingDocNumbers}
       />
     </AppLayout>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   X,
   Phone,
@@ -331,7 +332,14 @@ export default function UnitDetailDrawer({
               : 'Hồ sơ Chi đoàn • Thẻ QR điện tử'}
           </span>
           {!isEditing && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/map?unit=${encodeURIComponent(unitCode)}`}
+                className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 font-semibold text-[#0056A3] hover:bg-sky-100"
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                <span>Bản đồ số</span>
+              </Link>
               <button
                 type="button"
                 onClick={() => setQrOpen(true)}

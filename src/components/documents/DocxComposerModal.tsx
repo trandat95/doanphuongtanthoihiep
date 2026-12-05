@@ -32,6 +32,7 @@ interface DocxComposerModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialDoc?: CustomDocumentRecord | null;
+  isClone?: boolean;
   existingDocNumbers?: string[];
 }
 
@@ -109,6 +110,7 @@ export default function DocxComposerModal({
   isOpen,
   onClose,
   initialDoc,
+  isClone = false,
   existingDocNumbers = [],
 }: DocxComposerModalProps) {
   const { user } = useAuthStore();
@@ -150,9 +152,13 @@ export default function DocxComposerModal({
     if (!isOpen) return;
     if (initialDoc) {
       setDocType(initialDoc.doc_type);
-      setDocNumber(initialDoc.doc_number);
-      setNumberEditedManually(true);
-      setDate(initialDoc.date);
+      setDocNumber(
+        isClone
+          ? suggestNextDocNumber(initialDoc.doc_type, existingDocNumbers)
+          : initialDoc.doc_number
+      );
+      setNumberEditedManually(!isClone);
+      setDate(isClone ? new Date().toISOString().slice(0, 10) : initialDoc.date);
       setScope(initialDoc.scope);
       setFormatStyle(initialDoc.format_style);
       setTitle(initialDoc.title);
@@ -164,7 +170,7 @@ export default function DocxComposerModal({
       );
       setSignerTitle(initialDoc.signer_title || 'BÍ THƯ');
       setSignerName(initialDoc.signer_name || 'Phạm Hữu Lộc');
-      setDriveUrl(initialDoc.drive_url || '');
+      setDriveUrl(isClone ? '' : initialDoc.drive_url || '');
     } else {
       const tpl = QUICK_TEMPLATES[0];
       const nextNum = suggestNextDocNumber(tpl.docType, existingDocNumbers);
@@ -211,14 +217,14 @@ export default function DocxComposerModal({
 
   const handleDocTypeChange = (nextType: string) => {
     setDocType(nextType);
-    if (!initialDoc && !numberEditedManually) {
+    if ((!initialDoc || isClone) && !numberEditedManually) {
       setDocNumber(suggestNextDocNumber(nextType, existingDocNumbers));
     }
   };
 
   const applyTemplate = (tpl: (typeof QUICK_TEMPLATES)[number]) => {
     setDocType(tpl.docType);
-    if (!initialDoc) {
+    if (!initialDoc || isClone) {
       setDocNumber(suggestNextDocNumber(tpl.docType, existingDocNumbers));
       setNumberEditedManually(false);
     }
@@ -230,7 +236,7 @@ export default function DocxComposerModal({
   };
 
   const buildRecord = (): CustomDocumentRecord => ({
-    id: initialDoc?.id || `doc_m3_${Date.now()}`,
+    id: !isClone && initialDoc?.id ? initialDoc.id : `doc_m3_${Date.now()}`,
     doc_number: docNumber.trim() || suggestNextDocNumber(docType, existingDocNumbers),
     doc_type: docType,
     date: date || new Date().toISOString().slice(0, 10),

@@ -226,7 +226,7 @@ function UnitCardInner() {
             </p>
           </div>
 
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <Link
               href="/dashboard"
               className="inline-flex items-center gap-1.5 font-semibold text-[#0056A3] hover:underline"
@@ -234,17 +234,26 @@ function UnitCardInner() {
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Cổng thông tin Đoàn phường</span>
             </Link>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                unitInfo.meetingLocation + ' Tân Thới Hiệp TP.HCM'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-gray-600 hover:text-[#0056A3]"
-            >
-              <span>Tìm đường</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+            <div className="flex items-center gap-3">
+              <Link
+                href={`/map?unit=${encodeURIComponent(unitInfo.code)}`}
+                className="inline-flex items-center gap-1 font-semibold text-[#0056A3] hover:underline"
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                <span>Bản đồ số</span>
+              </Link>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  unitInfo.meetingLocation + ' Tân Thới Hiệp TP.HCM'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-gray-600 hover:text-[#0056A3]"
+              >
+                <span>Tìm đường</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

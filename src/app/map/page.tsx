@@ -24,6 +24,9 @@ import {
   ChevronRight,
   List,
   Map as MapIcon,
+  Pencil,
+  Link2,
+  Route,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import {
@@ -142,6 +145,8 @@ function MapPageInner() {
   const [formLat, setFormLat] = useState('10.863800');
   const [formLng, setFormLng] = useState('106.642200');
   const [formImageDataUrl, setFormImageDataUrl] = useState<string | undefined>(undefined);
+  const [editingPinId, setEditingPinId] = useState<string | null>(null);
+  const [routeIds, setRouteIds] = useState<string[]>([]);
 
   useEffect(() => {
     void hydrateFromNhost();
@@ -150,16 +155,24 @@ function MapPageInner() {
   // Deep-link ?loc=... or ?unit=...
   useEffect(() => {
     if (unitParam) {
-      if (unitParam.toUpperCase().includes('TTH.CD.KP')) {
+      const upper = unitParam.toUpperCase();
+      const customMatch = customLocations.find(
+        (l) => l.unit_code?.toUpperCase() === upper
+      );
+      if (customMatch) {
+        setSelectedId(customMatch.id);
+        return;
+      }
+      if (upper.includes('TTH.CD.KP')) {
         setLayers((prev) => ({ ...prev, kp: true }));
-        setSelectedId(`kp_layer_${unitParam.toUpperCase()}`);
+        setSelectedId(`kp_layer_${upper}`);
       }
       return;
     }
     if (locParam) {
       setSelectedId(locParam);
     }
-  }, [locParam, unitParam]);
+  }, [locParam, unitParam, customLocations]);
 
   const unitOptions = useMemo(() => {
     return [
@@ -343,6 +356,68 @@ function MapPageInner() {
     }
   };
 
+  const startEditCustomPin = (pt: UnifiedMapPoint) => {
+    setEditingPinId(pt.id);
+    setFormName(pt.name);
+    setFormCategory(pt.category);
+    setFormAddress(pt.address);
+    setFormDescription(pt.description || '');
+    setFormUnitCode(pt.unit_code || '');
+    setFormLat(pt.lat.toFixed(6));
+    setFormLng(pt.lng.toFixed(6));
+    setFormImageDataUrl(pt.imageUrl?.startsWith('data:') ? pt.imageUrl : undefined);
+    setDraftCoords({ lat: pt.lat, lng: pt.lng });
+    setIsPickMode(true);
+    setMobilePane('list');
+  };
+
+  const resetGpsForm = () => {
+    setEditingPinId(null);
+    setIsPickMode(false);
+    setDraftCoords(null);
+    setFormName('');
+    setFormAddress('');
+    setFormDescription('');
+    setFormUnitCode('');
+    setFormImageDataUrl(undefined);
+  };
+
+  const toggleRouteStop = (ptId: string) => {
+    setRouteIds((prev) => {
+      if (prev.includes(ptId)) return prev.filter((id) => id !== ptId);
+      if (prev.length >= 5) {
+        showToast('Lộ trình hỗ trợ tối đa 5 điểm khảo sát.', 'warning');
+        return prev;
+      }
+      return [...prev, ptId];
+    });
+  };
+
+  const routePoints = useMemo(
+    () =>
+      routeIds
+        .map((id) => allPoints.find((p) => p.id === id))
+        .filter((p): p is UnifiedMapPoint => Boolean(p)),
+    [routeIds, allPoints]
+  );
+
+  const multiStopGoogleUrl = useMemo(() => {
+    if (routePoints.length < 2) return '';
+    return `https://www.google.com/maps/dir/${routePoints
+      .map((p) => `${p.lat},${p.lng}`)
+      .join('/')}`;
+  }, [routePoints]);
+
+  const handleCopyLocationLink = async (pt: UnifiedMapPoint) => {
+    const url = `${window.location.origin}/map?loc=${encodeURIComponent(pt.id)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(`Đã sao chép link mở thẳng "${pt.name}"`, 'success');
+    } catch {
+      showToast('Không thể sao chép link tọa độ', 'warning');
+    }
+  };
+
   const handleSaveCustomPin = (e: React.FormEvent) => {
     e.preventDefault();
     const latNum = Number(formLat);
@@ -357,7 +432,7 @@ function MapPageInner() {
     }
 
     const newPin = {
-      id: `loc_m3_${Date.now()}`,
+      id: editingPinId || `loc_m3_${Date.now()}`,
       name: formName.trim(),
       category: formCategory,
       address: formAddress.trim(),
@@ -374,13 +449,13 @@ function MapPageInner() {
     setLayers((prev) => ({ ...prev, gps: true }));
     setSelectedId(newPin.id);
     setMobilePane('map');
-    setIsPickMode(false);
-    setDraftCoords(null);
-    setFormName('');
-    setFormAddress('');
-    setFormDescription('');
-    setFormImageDataUrl(undefined);
-    showToast(`Đã lưu "${newPin.name}" lên Nhost Postgres`, 'success');
+    resetGpsForm();
+    showToast(
+      editingPinId
+        ? `Đã cập nhật "${newPin.name}" trên Nhost Postgres`
+        : `Đã lưu "${newPin.name}" lên Nhost Postgres`,
+      'success'
+    );
   };
 
   return (
@@ -431,9 +506,13 @@ function MapPageInner() {
                 <button
                   type="button"
                   onClick={() => {
-                    setIsPickMode((prev) => !prev);
-                    setMobilePane('map');
-                    if (isPickMode) setDraftCoords(null);
+                    if (isPickMode) {
+                      resetGpsForm();
+                    } else {
+                      setEditingPinId(null);
+                      setIsPickMode(true);
+                      setMobilePane('map');
+                    }
                   }}
                   className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold shadow-md transition-colors ${
                     isPickMode
@@ -546,15 +625,14 @@ function MapPageInner() {
                   <div className="flex items-center gap-2 text-amber-900">
                     <Plus className="h-4 w-4" />
                     <h3 className="text-sm font-bold">
-                      Thêm Công trình / Điểm GPS mới
+                      {editingPinId
+                        ? 'Cập nhật Công trình / Điểm GPS'
+                        : 'Thêm Công trình / Điểm GPS mới'}
                     </h3>
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      setIsPickMode(false);
-                      setDraftCoords(null);
-                    }}
+                    onClick={resetGpsForm}
                     className="rounded-lg p-1 text-amber-700 hover:bg-amber-100"
                   >
                     <X className="h-4 w-4" />
@@ -698,7 +776,9 @@ function MapPageInner() {
                   className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0056A3] px-4 text-xs font-bold text-white shadow-xs hover:bg-[#004482]"
                 >
                   <CheckCircle2 className="h-4 w-4" />
-                  Lưu Điểm GPS lên Nhost Postgres
+                  {editingPinId
+                    ? 'Cập nhật Điểm GPS lên Nhost'
+                    : 'Lưu Điểm GPS lên Nhost Postgres'}
                 </button>
               </form>
             )}
@@ -819,6 +899,19 @@ function MapPageInner() {
                           className="flex items-center gap-1.5"
                           onClick={(e) => e.stopPropagation()}
                         >
+                          <button
+                            type="button"
+                            onClick={() => toggleRouteStop(pt.id)}
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-semibold transition-colors ${
+                              routeIds.includes(pt.id)
+                                ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                                : 'border-gray-200 bg-white text-gray-600 hover:border-sky-300'
+                            }`}
+                            title="Thêm vào tuyến khảo sát đa điểm"
+                          >
+                            <Route className="h-2.5 w-2.5" />
+                            {routeIds.includes(pt.id) ? '✓ Tuyến' : '+ Tuyến'}
+                          </button>
                           <a
                             href={`https://www.google.com/maps?q=${pt.lat},${pt.lng}`}
                             target="_blank"
@@ -831,18 +924,28 @@ function MapPageInner() {
                           </a>
                           {pt.isCustom &&
                             (canDeleteAny || pt.created_by === user?.name) && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  deleteLocation(pt.id);
-                                  if (selectedId === pt.id) setSelectedId(null);
-                                  showToast('Đã xóa điểm GPS khỏi Nhost Postgres', 'info');
-                                }}
-                                className="rounded-lg border border-rose-200 bg-rose-50 p-1 text-rose-600 hover:bg-rose-100"
-                                title="Xóa điểm GPS này"
-                              >
-                                <Trash2 className="h-3 w-3" />
-                              </button>
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => startEditCustomPin(pt)}
+                                  className="rounded-lg border border-sky-200 bg-sky-50 p-1 text-[#0056A3] hover:bg-sky-100"
+                                  title="Chỉnh sửa điểm GPS"
+                                >
+                                  <Pencil className="h-3 w-3" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    deleteLocation(pt.id);
+                                    if (selectedId === pt.id) setSelectedId(null);
+                                    showToast('Đã xóa điểm GPS khỏi Nhost Postgres', 'info');
+                                  }}
+                                  className="rounded-lg border border-rose-200 bg-rose-50 p-1 text-rose-600 hover:bg-rose-100"
+                                  title="Xóa điểm GPS này"
+                                >
+                                  <Trash2 className="h-3 w-3" />
+                                </button>
+                              </>
                             )}
                         </div>
                       </div>
@@ -952,6 +1055,37 @@ function MapPageInner() {
                         Xem Thẻ QR Chi đoàn
                       </Link>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => toggleRouteStop(selectedPoint.id)}
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
+                        routeIds.includes(selectedPoint.id)
+                          ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
+                          : 'border-sky-200 bg-white text-[#0056A3] hover:bg-sky-50'
+                      }`}
+                    >
+                      <Route className="h-3.5 w-3.5" />
+                      {routeIds.includes(selectedPoint.id) ? 'Đã vào tuyến' : '+ Tuyến khảo sát'}
+                    </button>
+                    {selectedPoint.isCustom &&
+                      (canDeleteAny || selectedPoint.created_by === user?.name) && (
+                        <button
+                          type="button"
+                          onClick={() => startEditCustomPin(selectedPoint)}
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                          Sửa GPS
+                        </button>
+                      )}
+                    <button
+                      type="button"
+                      onClick={() => handleCopyLocationLink(selectedPoint)}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                    >
+                      <Link2 className="h-3.5 w-3.5" />
+                      Copy link
+                    </button>
                     <a
                       href={`https://www.google.com/maps?q=${selectedPoint.lat},${selectedPoint.lng}`}
                       target="_blank"
@@ -968,6 +1102,40 @@ function MapPageInner() {
                 <p className="text-xs text-gray-600">
                   Nhấn vào một điểm trên bản đồ hoặc bấm <strong>Điểm tiếp →</strong> để trình chiếu từng địa bàn & công trình thanh niên.
                 </p>
+              )}
+
+              {routePoints.length > 0 && (
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-xs">
+                  <div className="space-y-0.5">
+                    <p className="font-bold text-emerald-900">
+                      Tuyến khảo sát đa điểm ({routePoints.length}/5 điểm):
+                    </p>
+                    <p className="text-[11px] text-emerald-800">
+                      {routePoints.map((p, i) => `${i + 1}. ${p.name}`).join(' → ')}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {multiStopGoogleUrl && (
+                      <a
+                        href={multiStopGoogleUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700"
+                      >
+                        <Route className="h-3.5 w-3.5" />
+                        Mở lộ trình Google Maps
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setRouteIds([])}
+                      className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100"
+                    >
+                      Xóa tuyến
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
           </div>
