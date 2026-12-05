@@ -617,7 +617,7 @@ export default function DashboardPage() {
                 <div className="flex items-center gap-2">
                   <Trophy className="h-4 w-4 text-[#0056A3]" />
                   <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-[#0056A3]">
-                    Điều hành High-level (Quản lý Vận hành — Phó Bí thư TT ĐU, Bí thư ĐP & BTV)
+                    Tổng quan High-level (Lãnh đạo Đảng ủy xem • Bí thư / Phó Bí thư / BTV điều hành)
                   </h3>
                 </div>
                 <span className="text-[11px] font-medium text-sky-800">

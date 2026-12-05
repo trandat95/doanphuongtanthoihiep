@@ -66,21 +66,23 @@ Tài liệu này chia nhỏ lộ trình trong [ROADMAP.md](file:///d:/doanphuong
 
 ---
 
-## Milestone 4: Onboarding Gate, Điều Hành Giao Việc, Điểm danh GPS & Điều Lệ XIII (`/tasks`, `/governance`) ✅ DONE (Preview)
-- **Mục tiêu:** Đưa vào vận hành các luồng nghiệp vụ cốt lõi hàng tuần/hàng tháng của Thường trực, BTV, BCH, UBKT và Cơ sở Đoàn.
-- **Step-by-step:**
-  - **Step 4.1 — Onboarding Gate (`OnboardingGateModal.tsx`):**
-    - Kiểm tra trạng thái `is_onboarded` khi `CD` hoặc `LD` đăng nhập; khóa thao tác nền cho đến khi kê khai đủ Bí thư, SĐT, trụ sở, danh sách Chi đoàn/Chi đội con.
-    - Validation động theo Điều lệ Đoàn: `< 3 ĐV` cảnh báo ghép sinh hoạt; `3–8 ĐV` chỉ kê khai Bí thư; `>= 9 ĐV` mở form kê khai đủ BCH Chi đoàn (3–5 đ/c).
-    - Nút **Đồng bộ tổng ĐV** cộng dồn quân số từ Chi đoàn con lên đơn vị cấp trên.
-  - **Step 4.2 — Bàn làm việc Giao việc & Duyệt minh chứng (`/tasks`):**
-    - `TT` giao nhiệm vụ mới cho từng đơn vị/khối kèm hạn chót.
-    - `CD`/`LD` nộp minh chứng (hỗ trợ chọn ảnh từ điện thoại → **tự nén `.webp` phía client** trước khi đính kèm).
-    - `BTV`/`TT` lọc 5 trạng thái (*Tất cả, Chờ duyệt, Hoàn thành, Đang làm, Chưa làm*), mở Drawer **Chi tiết & Duyệt** để phê duyệt/trả lại kèm `activity_log`.
-  - **Step 4.3 — Biểu quyết & Nghiệp vụ Điều lệ Đoàn (`/governance`):**
-    - Phiên biểu quyết trực tuyến `BTV`/`BCH` + gửi đề xuất chỉnh sửa.
-    - 4 Tab Điều lệ Đoàn: (1) Kỳ họp BCH & Điểm danh 15 đ/c + **cảnh báo vắng 3 kỳ**; (2) Sinh hoạt Chi đoàn tháng & Đại hội; (3) Nghiệp vụ ĐV & Đảng (Cảm tình Đoàn → Kết nạp → ĐV ưu tú → Phát triển Đảng; **Chuyển sinh hoạt 2 chiều song song App TNVN & Sổ Đoàn giấy** với SLA duyệt 24–48h); (4) UBKT, Kỷ luật & Khiếu nại.
-- **Definition of Done (DoD):** Cơ sở chưa onboard không thể bỏ qua modal; luồng giao việc → nộp ảnh `.webp` → duyệt → cập nhật log chạy khép kín.
+## Milestone 4: Onboarding Không Khóa, Giao Việc GPS, Thi Đua 55 Chi Đoàn, Mạng Xã Hội, Quản Trị User & Điều Lệ XIII (`/tasks`, `/governance`, `/feed`, `/admin`) (✅ Đã hoàn thành)
+- **Trạng thái:** `DONE` (Đã build, kiểm thử API + Chromium Desktop/Mobile & deploy Production trên Vercel).
+- **Mục tiêu:** Đưa vào vận hành các luồng nghiệp vụ cốt lõi hàng tuần/hàng tháng của Lãnh đạo Đảng ủy (xem High-level), Bí thư/Phó Bí thư/BTV (trực tiếp điều hành), BCH, UBKT và 55 Cơ sở Đoàn.
+- **Step-by-step đã triển khai:**
+  - **Step 4.1 — Onboarding Không Khóa (`OnboardingGateModal.tsx`, `AppLayout.tsx`):**
+    - Mở sẵn toàn bộ hệ thống cho `CD`/`LD` sử dụng ngay; hiển thị **Banner Cảnh báo vàng** nếu đơn vị chưa kê khai Onboarding (*Bổ sung ngay / Để sau*) và cho phép chỉnh sửa, cập nhật lại bất kỳ lúc nào.
+    - Validation động theo Điều lệ Đoàn XIII: `< 3 ĐV` cảnh báo ghép sinh hoạt; `3–8 ĐV` chỉ kê khai Bí thư; `>= 9 ĐV` mở bảng BCH 3–5 đ/c; nút **Đồng bộ tổng ĐV**.
+  - **Step 4.2 — Giao việc, Điểm danh Ảnh `.webp` + Bắt Tọa độ GPS, Ma trận Thi đua 55 Chi đoàn & Thư viện Thiện nguyện (`/tasks`):**
+    - Giao nhiệm vụ kèm Vùng sự kiện GPS (`TTH_EVENT_ZONES`, bán kính mét) và 2 chế độ: **Giai đoạn 1** (cho nộp ảnh `.webp` + GPS, chỉ Cấp Điều hành/Lãnh đạo/UBKT thấy sai lệch `Đúng vùng / Ngoài vùng`) và **Giai đoạn 2** (khóa vùng GPS nghiêm ngặt).
+    - Bảng **Thi đua & Ma trận 55 Chi đoàn × Từng Hoạt động Đoàn phường**, Triển khai CV Thành Đoàn 1-tap, và **Thư viện Hình ảnh Hoạt động & Thiện nguyện**.
+  - **Step 4.3 — Biểu quyết & Nghiệp vụ Điều lệ XIII (`/governance`):**
+    - Phiên biểu quyết trực tuyến `BTV`/`BCH` + đề xuất chỉnh sửa; 4 Tab Điều lệ XIII: Kỳ họp BCH 15 đ/c + **cảnh báo vắng >= 3 kỳ liên tiếp**, Sinh hoạt Chi đoàn tháng & Đại hội, Nghiệp vụ ĐV & Chuyển SH 2 chiều song song App TNVN + Sổ giấy (SLA 24–48h), và UBKT.
+  - **Nâng cấp bổ sung trong Phase 4:**
+    - **Mạng xã hội Chi đoàn (`/feed`):** Các Chi đoàn đăng bài + ảnh `.webp`, thả tim (Like) & bình luận (Comment) lưu Nhost Postgres (`social_posts_m4`).
+    - **66 Tài khoản & Trang Admin Quản lý User (`/admin`, `/login`):** Username chuẩn hóa (`cdkp1..cdkp26`, Chi đoàn Trường học, Liên đội, `pbttt`, `bithudoan`, `phobithudoan`, `btv_03..05`, `ubkt1`) với mật khẩu mặc định `123456` (băm SHA-256 trên Nhost `auth_users_m4`), tự đổi mật khẩu, Admin reset `123456`/đặt MK/khóa/sửa role.
+    - **Phân cấp Lãnh đạo vs Điều hành & Mobile UX:** `pbttt` (Phó Bí thư TT Đảng ủy) xem High-level & Giám sát; Bí thư, Phó Bí thư Đoàn phường & BTV trực tiếp điều hành; tối ưu Mobile Card Views + Bottom Nav 5 nút (`390x844`).
+- **Definition of Done (DoD):** Toàn bộ 14 routes build pass `0` lỗi; Nhost Postgres lưu đồng bộ `tasks_m4`, `task_submissions_m4`, `charity_gallery_m4`, `unit_onboarding_m4`, `governance_m4`, `social_posts_m4`, `auth_users_m4`; đã nghiệm thu Desktop & Mobile.
 
 ---
 

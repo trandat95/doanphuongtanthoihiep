@@ -105,9 +105,34 @@ export function evaluateGeofence(
 }
 
 /**
- * Shared Operations Management role tier:
- * Phó Bí thư Thường trực Đảng ủy, Bí thư Đoàn phường & Ban Thường vụ Đoàn phường
- * operate at the same management permission level.
+ * High-Level Leadership View:
+ * Phó Bí thư Thường trực Đảng ủy (`pbttt` / `TTH.PBT.DU`) monitors
+ * high-level KPIs, ward activities, emulation leaderboard, GPS compliance & governance.
+ */
+export function isHighLevelLeader(
+  user?: { username?: string | null; code?: string | null } | null
+): boolean {
+  if (!user) return false;
+  const u = (user.username || '').toLowerCase();
+  const c = (user.code || '').toUpperCase();
+  return u === 'pbttt' || c === 'TTH.PBT.DU';
+}
+
+/**
+ * Direct Operational Management Tier:
+ * Bí thư Đoàn phường, Phó Bí thư Đoàn phường & Ban Thường vụ directly execute
+ * daily operational actions (assign tasks, approve evidence, mark attendance, manage users).
+ */
+export function isDirectOperator(
+  user?: { username?: string | null; code?: string | null; role?: RoleCode | null } | null
+): boolean {
+  if (!user) return false;
+  if (isHighLevelLeader(user)) return false;
+  return user.role === 'TT' || user.role === 'BTV';
+}
+
+/**
+ * Shared Executive Visibility Tier (includes High-Level Leadership + Direct Operators).
  */
 export function isOpsManagerRole(role?: RoleCode | null): boolean {
   return role === 'TT' || role === 'BTV';

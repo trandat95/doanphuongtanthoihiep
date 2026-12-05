@@ -17,9 +17,9 @@ import { useAuthStore } from '@/store/authStore';
 import { db } from '@/lib/database';
 
 const QUICK_ACCOUNTS = [
-  { code: 'pbttt', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phó Bí thư TT Đảng ủy phường' },
-  { code: 'bithudoan', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phạm Hữu Lộc (Bí thư Đoàn phường)' },
-  { code: 'btv_04', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Huỳnh Công Thắng (Ban Thường vụ)' },
+  { code: 'pbttt', role: 'Lãnh đạo (Xem)', tier: 'Cấp 1', label: 'Phó Bí thư TT Đảng ủy (High-level)' },
+  { code: 'bithudoan', role: 'Điều hành', tier: 'Cấp 1', label: 'Phạm Hữu Lộc (Bí thư Đoàn phường)' },
+  { code: 'phobithudoan', role: 'Điều hành', tier: 'Cấp 1', label: 'Võ Thị Thùy Dương (Phó Bí thư ĐP)' },
   { code: 'cdkp1', role: 'CĐ KP 1', tier: 'Cấp 2', label: 'Chi đoàn KP 1 (cdkp1..cdkp26)' },
   { code: 'cdthptvtt', role: 'Trường học', tier: 'Cấp 2', label: 'Đoàn Trường THPT Võ Trường Toản' },
   { code: 'ldthnt', role: 'Liên đội', tier: 'Cấp 2', label: 'Liên đội TH Nguyễn Trãi' },

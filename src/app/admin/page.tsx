@@ -20,7 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
-import { isOpsManagerRole } from '@/lib/geofence';
+import { isDirectOperator, isHighLevelLeader, isOpsManagerRole } from '@/lib/geofence';
 import { normalizeVi } from '@/lib/textUtils';
 import { useAuthStore } from '@/store/authStore';
 import { useToastStore } from '@/store/toastStore';
@@ -65,7 +65,9 @@ export default function AdminUsersPage() {
   const { showToast } = useToastStore();
 
   const currentRole = user?.role ?? 'GUEST';
-  const isAdmin = isOpsManagerRole(currentRole);
+  const canViewAdmin = isOpsManagerRole(currentRole);
+  const isDirectAdmin = isDirectOperator(user);
+  const isLeaderReadOnly = isHighLevelLeader(user);
   const actorUsername = user?.username || user?.id || '';
 
   const [usersList, setUsersList] = useState<AdminUserRow[]>([]);
@@ -277,7 +279,7 @@ export default function AdminUsersPage() {
   return (
     <AppLayout pageTitle="Quản trị Tài khoản & Mật khẩu">
       <div className="max-w-7xl mx-auto space-y-5">
-        {!isAdmin ? (
+        {!canViewAdmin ? (
           <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center space-y-2">
             <Shield className="h-8 w-8 text-rose-600 mx-auto" />
             <h2 className="text-base font-bold text-rose-900">
@@ -313,16 +315,27 @@ export default function AdminUsersPage() {
                     <FileSpreadsheet className="h-4 w-4" />
                     Xuất Excel User
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setCreateOpen(true)}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-[#0056A3] hover:bg-sky-50"
-                  >
-                    <UserPlus className="h-4 w-4" />
-                    Tạo tài khoản mới
-                  </button>
+                  {isDirectAdmin && (
+                    <button
+                      type="button"
+                      onClick={() => setCreateOpen(true)}
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-[#0056A3] hover:bg-sky-50"
+                    >
+                      <UserPlus className="h-4 w-4" />
+                      Tạo tài khoản mới
+                    </button>
+                  )}
                 </div>
               </div>
+
+              {isLeaderReadOnly && (
+                <div className="mt-3 rounded-xl bg-white/15 px-3.5 py-2 text-xs text-sky-50 flex items-center gap-2">
+                  <Shield className="h-4 w-4 shrink-0 text-amber-200" />
+                  <span>
+                    <strong>Chế độ Xem Lãnh đạo (High-level):</strong> Phó Bí thư Thường trực Đảng ủy xem toàn bộ danh sách 66 tài khoản & trạng thái hoạt động; thao tác tạo mới/reset mật khẩu do Bí thư, Phó Bí thư Đoàn phường & BTV trực tiếp thực hiện.
+                  </span>
+                </div>
+              )}
 
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                 <div className="rounded-xl bg-white/12 p-3">
@@ -427,34 +440,36 @@ export default function AdminUsersPage() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
-                      <button
-                        type="button"
-                        disabled={savingAction}
-                        onClick={() => void handleResetPassword(u)}
-                        className="min-h-[38px] rounded-lg border border-amber-200 bg-amber-50 font-semibold text-amber-800"
-                      >
-                        Reset 123456
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSetPassTarget(u);
-                          setNewPasswordInput('');
-                        }}
-                        className="min-h-[38px] rounded-lg border border-sky-200 bg-sky-50 font-semibold text-[#0056A3]"
-                      >
-                        Đổi MK
-                      </button>
-                      <button
-                        type="button"
-                        disabled={savingAction}
-                        onClick={() => void handleToggleActive(u)}
-                        className="min-h-[38px] rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-700"
-                      >
-                        {u.is_active ? 'Khóa TK' : 'Mở TK'}
-                      </button>
-                    </div>
+                    {isDirectAdmin && (
+                      <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
+                        <button
+                          type="button"
+                          disabled={savingAction}
+                          onClick={() => void handleResetPassword(u)}
+                          className="min-h-[38px] rounded-lg border border-amber-200 bg-amber-50 font-semibold text-amber-800"
+                        >
+                          Reset 123456
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSetPassTarget(u);
+                            setNewPasswordInput('');
+                          }}
+                          className="min-h-[38px] rounded-lg border border-sky-200 bg-sky-50 font-semibold text-[#0056A3]"
+                        >
+                          Đổi MK
+                        </button>
+                        <button
+                          type="button"
+                          disabled={savingAction}
+                          onClick={() => void handleToggleActive(u)}
+                          className="min-h-[38px] rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-700"
+                        >
+                          {u.is_active ? 'Khóa TK' : 'Mở TK'}
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -528,55 +543,59 @@ export default function AdminUsersPage() {
                           </div>
                         </td>
                         <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              disabled={savingAction}
-                              onClick={() => void handleResetPassword(u)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
-                              title="Reset mật khẩu về 123456"
-                            >
-                              <RotateCcw className="h-3 w-3" />
-                              Reset 123456
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setSetPassTarget(u);
-                                setNewPasswordInput('');
-                              }}
-                              className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
-                            >
-                              <KeyRound className="h-3 w-3" />
-                              Đặt MK
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditTarget(u);
-                                setEditFullName(u.full_name);
-                                setEditRoleCode(u.role_code);
-                                setEditPosition(u.position);
-                                setEditPhone(u.phone || '');
-                              }}
-                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
-                            >
-                              Sửa
-                            </button>
-                            <button
-                              type="button"
-                              disabled={savingAction || u.username === actorUsername}
-                              onClick={() => void handleToggleActive(u)}
-                              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold border ${
-                                u.is_active
-                                  ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
-                                  : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                              } disabled:opacity-40`}
-                            >
-                              {u.is_active ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
-                              {u.is_active ? 'Khóa' : 'Mở'}
-                            </button>
-                          </div>
+                          {isDirectAdmin ? (
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                disabled={savingAction}
+                                onClick={() => void handleResetPassword(u)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+                                title="Reset mật khẩu về 123456"
+                              >
+                                <RotateCcw className="h-3 w-3" />
+                                Reset 123456
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSetPassTarget(u);
+                                  setNewPasswordInput('');
+                                }}
+                                className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
+                              >
+                                <KeyRound className="h-3 w-3" />
+                                Đặt MK
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditTarget(u);
+                                  setEditFullName(u.full_name);
+                                  setEditRoleCode(u.role_code);
+                                  setEditPosition(u.position);
+                                  setEditPhone(u.phone || '');
+                                }}
+                                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                              >
+                                Sửa
+                              </button>
+                              <button
+                                type="button"
+                                disabled={savingAction || u.username === actorUsername}
+                                onClick={() => void handleToggleActive(u)}
+                                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold border ${
+                                  u.is_active
+                                    ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
+                                    : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                                } disabled:opacity-40`}
+                              >
+                                {u.is_active ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
+                                {u.is_active ? 'Khóa' : 'Mở'}
+                              </button>
+                            </div>
+                          ) : (
+                            <span className="text-[11px] text-slate-400 italic">Chỉ xem</span>
+                          )}
                         </td>
                       </tr>
                     ))}

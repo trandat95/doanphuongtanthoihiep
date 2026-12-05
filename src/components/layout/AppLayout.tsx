@@ -660,9 +660,11 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                         {user?.name ?? 'Khách tham quan'}
                       </p>
                       <p className="text-[11px] font-semibold text-[#0056A3]">
-                        {(currentRole === 'TT' || currentRole === 'BTV')
-                          ? `Quản lý Vận hành • ${user?.code}`
-                          : `${user?.roleName ?? 'Khách xem công khai'} (${user?.code ?? 'GUEST'})`}
+                        {user?.username === 'pbttt' || user?.code === 'TTH.PBT.DU'
+                          ? `Lãnh đạo (Xem High-level) • ${user?.code}`
+                          : currentRole === 'TT' || currentRole === 'BTV'
+                            ? `Trực tiếp Điều hành • ${user?.code}`
+                            : `${user?.roleName ?? 'Khách xem công khai'} (${user?.code ?? 'GUEST'})`}
                       </p>
                     </div>
                     <button

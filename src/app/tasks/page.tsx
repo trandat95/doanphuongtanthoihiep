@@ -41,8 +41,9 @@ import { db } from '@/lib/database';
 import {
   TTH_EVENT_ZONES,
   evaluateGeofence,
+  isDirectOperator,
   isGeoAuditorRole,
-  isOpsManagerRole,
+  isHighLevelLeader,
 } from '@/lib/geofence';
 import { compressImageFileToWebp } from '@/lib/imageWebp';
 import { normalizeVi } from '@/lib/textUtils';
@@ -93,10 +94,11 @@ function TasksPageInner() {
   const { showToast } = useToastStore();
 
   const currentRole = user?.role ?? 'GUEST';
-  const isManager = isOpsManagerRole(currentRole);
+  const isLeaderView = isHighLevelLeader(user);
+  const isManager = isDirectOperator(user);
   const isGeoAuditor = isGeoAuditorRole(currentRole);
   const isUnitUser = currentRole === 'CD' || currentRole === 'LD';
-  const canPostGallery = currentRole !== 'GUEST';
+  const canPostGallery = currentRole !== 'GUEST' && !isLeaderView;
 
   const [activeTab, setActiveTab] = useState<TasksTab>(
     initialTabParam && ['tasks', 'tracking', 'thanhdoan', 'gallery'].includes(initialTabParam)

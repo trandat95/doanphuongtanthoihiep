@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import { db } from '@/lib/database';
+import { isDirectOperator, isHighLevelLeader } from '@/lib/geofence';
 import { useAuthStore } from '@/store/authStore';
 import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
@@ -60,10 +61,11 @@ function GovernancePageInner() {
 
   const currentRole = user?.role ?? 'GUEST';
   const actorName = user?.name || user?.code || 'Cán bộ Đoàn';
-  const canCreatePoll = currentRole === 'TT' || currentRole === 'BTV';
-  const canManageBch = currentRole === 'TT' || currentRole === 'BTV' || currentRole === 'UBKT';
-  const canManageUbkt = currentRole === 'TT' || currentRole === 'BTV' || currentRole === 'UBKT';
-  const canVote = currentRole !== 'GUEST';
+  const isLeaderView = isHighLevelLeader(user);
+  const canCreatePoll = isDirectOperator(user);
+  const canManageBch = isDirectOperator(user) || currentRole === 'UBKT';
+  const canManageUbkt = isDirectOperator(user) || currentRole === 'UBKT';
+  const canVote = currentRole !== 'GUEST' && !isLeaderView;
 
   const [activeTab, setActiveTab] = useState<GovTab>(
     initialTab && ['bch', 'meetings', 'transfers', 'ubkt'].includes(initialTab)

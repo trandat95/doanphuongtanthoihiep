@@ -36,6 +36,7 @@ async function verifyAdminActor(actorUsername: string): Promise<boolean> {
   );
   const actor = res.auth_users_m4_by_pk;
   if (!actor || !actor.is_active) return false;
+  if (actor.username.toLowerCase() === 'pbttt') return false;
   return actor.role_code === 'TT' || actor.role_code === 'BTV';
 }
 
@@ -112,7 +113,11 @@ export async function POST(req: NextRequest) {
     const isAdmin = await verifyAdminActor(body.actorUsername);
     if (!isAdmin) {
       return NextResponse.json(
-        { ok: false, error: 'Chỉ Quản lý Vận hành (TT / BTV / Phó Bí thư TT) mới có quyền quản trị tài khoản.' },
+        {
+          ok: false,
+          error:
+            'Chỉ Bí thư, Phó Bí thư & Ban Thường vụ (cấp trực tiếp điều hành) mới có quyền chỉnh sửa/reset tài khoản.',
+        },
         { status: 403 }
       );
     }
