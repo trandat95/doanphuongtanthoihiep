@@ -1,0 +1,2772 @@
+{
+  "generated_at": "2026-12-05T23:30:17.258Z",
+  "source_account": "doanphuongtanthoihiep@gmail.com",
+  "summary": {
+    "total_active_units": 55,
+    "total_sessions_tracked": 7,
+    "nov_monthly_reports": 33,
+    "avg_post_merge_participation_pct": 84,
+    "early_2026_activities_count": 12
+  },
+  "sessions": [
+    {
+      "id": "gb-2026-03-17",
+      "title": "Giao ban Tháng Thanh niên (17/03)",
+      "date": "2026-03-17",
+      "phase": "pre_merge",
+      "total_responses": 84,
+      "matched_current_units": 38,
+      "block_counts": {
+        "Khu phố": 22,
+        "Trường học": 17,
+        "HCSN - LLVT - DN": 2,
+        "Liên đội": 0,
+        "Trước sáp nhập / Khác": 43
+      },
+      "source_file": "gb_2026_03_17.xlsx",
+      "attendees": [
+        {
+          "unit_code": "TTH.CD.MNHMAI2",
+          "unit_name": "Chi đoàn Trường Mầm non Hoa Mai 2",
+          "person_name": "Phạm thị phượng",
+          "role_note": "Phó Bí thư - 0563679600"
+        },
+        {
+          "unit_code": "TTH.CD.THNT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Trãi",
+          "person_name": "Trần Văn Tuấn",
+          "role_note": "0963110890"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Chi đoàn UBND phường",
+          "person_name": "Nguyễn Thị Thanh Hiền",
+          "role_note": "Phó Bí thư chi đoàn - 0902811910"
+        },
+        {
+          "unit_code": "PRE.KP35",
+          "unit_name": "Khu phố 35 (Trước sáp nhập)",
+          "person_name": "THÂN MINH NHÂN",
+          "role_note": "Bí thư Chi đoàn-0394392832"
+        },
+        {
+          "unit_code": "PRE.KP34",
+          "unit_name": "Khu phố 34 (Trước sáp nhập)",
+          "person_name": "Nguyễn Trương Duy Thịnh",
+          "role_note": "0909489445"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNCT",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Chí Thanh",
+          "person_name": "Nguyễn Anh Thư",
+          "role_note": "UVBCH- 0965964232"
+        },
+        {
+          "unit_code": "TTH.CD.MNSM2",
+          "unit_name": "Chi đoàn Trường Mầm non Sao Mai 2",
+          "person_name": "Lê Thị Hồng Thêm",
+          "role_note": "0387601002"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Mầm non Thiên Lộc",
+          "person_name": "Trần Thị Lê",
+          "role_note": "Bí thư- 0966059149"
+        },
+        {
+          "unit_code": "TTH.CD.TTCUDVC",
+          "unit_name": "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+          "person_name": "Nguyễn Thị Thu Hiền",
+          "role_note": "Bí thư - 0362157874"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNHU",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Huệ",
+          "person_name": "Trần Thế Hoàng Thiên",
+          "role_note": "BT-0898136870"
+        },
+        {
+          "unit_code": "TTH.DT.THPTVA",
+          "unit_name": "Đoàn Trường THPT Việt Âu",
+          "person_name": "Phạm Anh Tài",
+          "role_note": "Ủy viên BCH Đoàn Trường-0925568483"
+        },
+        {
+          "unit_code": "PRE.KP51",
+          "unit_name": "Khu phố 51 (Trước sáp nhập)",
+          "person_name": "Bùi Nguyễn Trọng Khang",
+          "role_note": "0785056787"
+        },
+        {
+          "unit_code": "TTH.CD.THNTB",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Thái Bình",
+          "person_name": "Nguyễn Lư Hải",
+          "role_note": "Bí Thư - 0938165295"
+        },
+        {
+          "unit_code": "TTH.DT.THPTVTT",
+          "unit_name": "Đoàn Trường THPT Võ Trường Toản",
+          "person_name": "Ngô Đức Kỳ",
+          "role_note": "TLTN- 0905912110"
+        },
+        {
+          "unit_code": "TTH.CD.KP20",
+          "unit_name": "Chi đoàn Khu phố 20",
+          "person_name": "Vũ Thị Hoài Thư",
+          "role_note": "Bí thư - 0355295216"
+        },
+        {
+          "unit_code": "TTH.CD.THVTS",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Võ Thị Sáu",
+          "person_name": "Cao Thị Thương",
+          "role_note": "Uỷ viên Ban chấp hành - 0337061166"
+        },
+        {
+          "unit_code": "TTH.CD.MNSC6",
+          "unit_name": "Chi đoàn Trường Mầm non Sơn Ca 6",
+          "person_name": "Quách Thị Mỹ Dung",
+          "role_note": "Bí Thư chi đoàn- 0353600858"
+        },
+        {
+          "unit_code": "TTH.CD.MNHD",
+          "unit_name": "Chi đoàn Trường Mầm non Hoa Đào",
+          "person_name": "Lê Công Sự",
+          "role_note": "Bí thư - 0963209213"
+        },
+        {
+          "unit_code": "TTH.CD.MNHM2",
+          "unit_name": "Chi đoàn Trường Mầm non Họa Mi 2",
+          "person_name": "Tôn Thị Nga",
+          "role_note": "0797925193"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNHI",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Hiền",
+          "person_name": "PHAN THỊ THUỲ LINH",
+          "role_note": "BTCĐ - 0967498893"
+        },
+        {
+          "unit_code": "TTH.CD.MNHM2",
+          "unit_name": "Chi đoàn Trường Mầm non Họa Mi 2",
+          "person_name": "Lương Đỗ Phương Vy",
+          "role_note": "BTCĐ-0774795315"
+        },
+        {
+          "unit_code": "TTH.CD.THNT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Trãi",
+          "person_name": "Đỗ Khoa Bảo Ngọc",
+          "role_note": "Bí thư chi đoàn - 0902602363"
+        },
+        {
+          "unit_code": "PRE.KP32",
+          "unit_name": "Khu phố 32 (Trước sáp nhập)",
+          "person_name": "Trần Thị Như Quỳnh",
+          "role_note": "BTCĐ-0396756741"
+        },
+        {
+          "unit_code": "TTH.CD.THLVT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Lê Văn Thọ",
+          "person_name": "Nguyễn Thị Huế",
+          "role_note": "Bí thư - 0931144508"
+        },
+        {
+          "unit_code": "TTH.CD.CONGAN",
+          "unit_name": "Chi đoàn Công an phường Tân Thới Hiệp",
+          "person_name": "Lâm Sơn Thịnh",
+          "role_note": "Phó Bí thư; sđt 0388905672"
+        },
+        {
+          "unit_code": "TTH.CD.KP13",
+          "unit_name": "Chi đoàn Khu phố 13",
+          "person_name": "Trần Trọng Nghĩa",
+          "role_note": "Bí Thư Chi Đoàn khu phố - 0975720235"
+        },
+        {
+          "unit_code": "TTH.DT.THPTVTT",
+          "unit_name": "Đoàn Trường THPT Võ Trường Toản",
+          "person_name": "Nguyễn Hoàng Nguyên",
+          "role_note": "Bí thư - 0901496408"
+        },
+        {
+          "unit_code": "TTH.CD.KP01",
+          "unit_name": "Chi đoàn Khu phố 1",
+          "person_name": "Nguyễn đình lập",
+          "role_note": "0985807622"
+        },
+        {
+          "unit_code": "PRE.KP46",
+          "unit_name": "Khu phố 46 (Trước sáp nhập)",
+          "person_name": "Lê Trung Kiên",
+          "role_note": "Bí thư chi đoàn -0979025410"
+        },
+        {
+          "unit_code": "TTH.CD.KP12",
+          "unit_name": "Chi đoàn Khu phố 12",
+          "person_name": "Phạm Hoàng Long",
+          "role_note": "Bí thư-0971016942"
+        },
+        {
+          "unit_code": "PRE.KP44",
+          "unit_name": "Khu phố 44 (Trước sáp nhập)",
+          "person_name": "Nguyễn Hữu Trường Thi",
+          "role_note": "Bí thư - 0802422410"
+        },
+        {
+          "unit_code": "TTH.CD.KP04",
+          "unit_name": "Chi đoàn Khu phố 4",
+          "person_name": "Hồ Ngọc Phương",
+          "role_note": "Bí thư chi đoàn - 0934398877"
+        },
+        {
+          "unit_code": "TTH.CD.KP23",
+          "unit_name": "Chi đoàn Khu phố 23",
+          "person_name": "Huỳnh Nhật Huy",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "PRE.KP58",
+          "unit_name": "Khu phố 58 (Trước sáp nhập)",
+          "person_name": "Mai Trọng Nghĩa",
+          "role_note": "Bí thư chi đoàn -0797955087"
+        },
+        {
+          "unit_code": "PRE.KP38",
+          "unit_name": "Khu phố 38 (Trước sáp nhập)",
+          "person_name": "Tô Thị Lan Anh",
+          "role_note": "Bí thư - 0376244027"
+        },
+        {
+          "unit_code": "PRE.KP50",
+          "unit_name": "Khu phố 50 (Trước sáp nhập)",
+          "person_name": "Nguyễn Thị Hồng Quyên",
+          "role_note": "Bí thư Chi Đoàn khu phố 50- 0938996524"
+        },
+        {
+          "unit_code": "PRE.KP54",
+          "unit_name": "Khu phố 54 (Trước sáp nhập)",
+          "person_name": "Mai Thị Huyền Trang",
+          "role_note": "Bí thư - 0967658143"
+        },
+        {
+          "unit_code": "TTH.CD.KP09",
+          "unit_name": "Chi đoàn Khu phố 9",
+          "person_name": "Võ Vũ Yến Trang",
+          "role_note": "Bí Thư - 0326992672"
+        },
+        {
+          "unit_code": "TTH.CD.KP10",
+          "unit_name": "Chi đoàn Khu phố 10",
+          "person_name": "Phạm Thị Phương",
+          "role_note": "Bí thư Chi Đoàn - 0382496875"
+        },
+        {
+          "unit_code": "PRE.KP41",
+          "unit_name": "Khu phố 41 (Trước sáp nhập)",
+          "person_name": "Trần Nguyễn Như Thái",
+          "role_note": "Bí thư 0918538676"
+        },
+        {
+          "unit_code": "PRE.KP30",
+          "unit_name": "Khu phố 30 (Trước sáp nhập)",
+          "person_name": "Lê Thị Mai Khanh",
+          "role_note": "BTCĐ - 0387732707"
+        },
+        {
+          "unit_code": "PRE.KP53",
+          "unit_name": "Khu phố 53 (Trước sáp nhập)",
+          "person_name": "Phạm Vũ Minh Anh",
+          "role_note": "Bí thư chi đoàn - 0983976820"
+        },
+        {
+          "unit_code": "TTH.CD.KP07",
+          "unit_name": "Chi đoàn Khu phố 7",
+          "person_name": "Nguyễn Phi Anh",
+          "role_note": "Bí thư - 0779945919"
+        },
+        {
+          "unit_code": "PRE.KP69",
+          "unit_name": "Khu phố 69 (Trước sáp nhập)",
+          "person_name": "Võ Hải Đăng",
+          "role_note": "bí thư chi Đoàn -0329420291"
+        },
+        {
+          "unit_code": "PRE.KP40",
+          "unit_name": "Khu phố 40 (Trước sáp nhập)",
+          "person_name": "Nguyễn Minh Hiếu",
+          "role_note": "Bí thư chi đoàn - 0797136939"
+        },
+        {
+          "unit_code": "PRE.KP48",
+          "unit_name": "Khu phố 48 (Trước sáp nhập)",
+          "person_name": "Lê Quang Hùng",
+          "role_note": "Bí Thư Chi đoàn-0365318025"
+        },
+        {
+          "unit_code": "PRE.KP43",
+          "unit_name": "Khu phố 43 (Trước sáp nhập)",
+          "person_name": "Nguyễn Trần Linh Phương",
+          "role_note": "BTCĐ-0767483928"
+        },
+        {
+          "unit_code": "PRE.KP68",
+          "unit_name": "Khu phố 68 (Trước sáp nhập)",
+          "person_name": "Đinh Nguyễn Thiên Khương",
+          "role_note": "Bí thư chi đoàn - 0388925523"
+        },
+        {
+          "unit_code": "PRE.KP74",
+          "unit_name": "Khu phố 74 (Trước sáp nhập)",
+          "person_name": "Hồ Thuỳ Dương",
+          "role_note": "Bí thư - 0902958821"
+        },
+        {
+          "unit_code": "PRE.KP49",
+          "unit_name": "Khu phố 49 (Trước sáp nhập)",
+          "person_name": "Trần Đạt",
+          "role_note": "Bí Thư Chi Đoàn 0901569147"
+        },
+        {
+          "unit_code": "PRE.KP67",
+          "unit_name": "Khu phố 67 (Trước sáp nhập)",
+          "person_name": "Cao Đỗ Vinh",
+          "role_note": "Bí Thư Chi Đoàn-0325248904"
+        },
+        {
+          "unit_code": "TTH.CD.KP25",
+          "unit_name": "Chi đoàn Khu phố 25",
+          "person_name": "Nguyễn Thị Thanh Thuý",
+          "role_note": "BTCĐ-0988875773"
+        },
+        {
+          "unit_code": "TTH.CD.KP14",
+          "unit_name": "Chi đoàn Khu phố 14",
+          "person_name": "Phạm Nguyễn Mai Phương",
+          "role_note": "Bí thư chi đoàn KP14 - 0938294820"
+        },
+        {
+          "unit_code": "PRE.KP61",
+          "unit_name": "Khu phố 61 (Trước sáp nhập)",
+          "person_name": "Phạm Hà Trang",
+          "role_note": "Bí thư chi đoàn - 0913112534"
+        },
+        {
+          "unit_code": "PRE.KP27",
+          "unit_name": "Khu phố 27 (Trước sáp nhập)",
+          "person_name": "Nguyễn Ngọc Hân",
+          "role_note": "BTCĐ- 0336512447"
+        },
+        {
+          "unit_code": "PRE.KP42",
+          "unit_name": "Khu phố 42 (Trước sáp nhập)",
+          "person_name": "Lê chí vĩ",
+          "role_note": "Btcđ 0325778798"
+        },
+        {
+          "unit_code": "PRE.KP60",
+          "unit_name": "Khu phố 60 (Trước sáp nhập)",
+          "person_name": "Trần Văn Tùng",
+          "role_note": "BT-0979879229"
+        },
+        {
+          "unit_code": "PRE.KP66",
+          "unit_name": "Khu phố 66 (Trước sáp nhập)",
+          "person_name": "Đỗ Nguyễn Phương Anh",
+          "role_note": "Bí thư chi đoàn - 0963284212"
+        },
+        {
+          "unit_code": "PRE.KP72",
+          "unit_name": "Khu phố 72 (Trước sáp nhập)",
+          "person_name": "Nguyễn Thị Tường Vy",
+          "role_note": "BTCĐ - 0703541908"
+        },
+        {
+          "unit_code": "PRE.KP56",
+          "unit_name": "Khu phố 56 (Trước sáp nhập)",
+          "person_name": "Phan Gia Hi",
+          "role_note": "Bí Thư Chi Đoàn- 0775787168"
+        }
+      ]
+    },
+    {
+      "id": "gb-2026-04-23",
+      "title": "Giao ban Định kỳ tháng 04 (23/04)",
+      "date": "2026-04-23",
+      "phase": "pre_merge",
+      "total_responses": 78,
+      "matched_current_units": 32,
+      "block_counts": {
+        "Khu phố": 18,
+        "Trường học": 14,
+        "HCSN - LLVT - DN": 1,
+        "Liên đội": 0,
+        "Trước sáp nhập / Khác": 45
+      },
+      "source_file": "gb_2026_04_23.xlsx",
+      "attendees": [
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Bí thư chi đoàn MN Thiên Lộc",
+          "person_name": "Trần Thị Lê",
+          "role_note": "Bí thư chi đoàn MN Thiên Lộc"
+        },
+        {
+          "unit_code": "TTH.CD.MNSM2",
+          "unit_name": "Chi đoàn Trường Mầm non Sao Mai 2",
+          "person_name": "Lê Thị Hồng Thêm",
+          "role_note": "Trường Mầm non Sao Mai 2- Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNHU",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Huệ",
+          "person_name": "Trần Thế Hoàng Thiên",
+          "role_note": "BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.GVTHPTVTT",
+          "unit_name": "Chi đoàn Giáo viên Trường THPT Võ Trường Toản",
+          "person_name": "Nguyễn Hoàng Minh Khôi",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNHI",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Hiền",
+          "person_name": "PHAN THỊ THUỲ LINH",
+          "role_note": "Trường THCS Nguyễn Hiền - BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.THNT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Trãi",
+          "person_name": "Đỗ Khoa Bảo Ngọc",
+          "role_note": "TH Nguyễn Trãi - Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THVTS",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Võ Thị Sáu",
+          "person_name": "VÕ TRẦN LÂM",
+          "role_note": "Chi đoàn TH Võ Thị Sáu - Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.MNSC6",
+          "unit_name": "Chi đoàn Trường Mầm non Sơn Ca 6",
+          "person_name": "Quách Thị Mỹ Dung",
+          "role_note": "Bí Thư chi đoàn Trường MN Sơn Ca 6"
+        },
+        {
+          "unit_code": "TTH.CD.MNHMAI2",
+          "unit_name": "Chi đoàn Trường Mầm non Hoa Mai 2",
+          "person_name": "Phạm Thị Phượng",
+          "role_note": "Phó Bí Thư"
+        },
+        {
+          "unit_code": "TTH.CD.THLVT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Lê Văn Thọ",
+          "person_name": "Nguyễn Thị Huế",
+          "role_note": "Bí thư Chi đoàn trường TH Lê Văn Thọ"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Uỷ viên Ban Chấp Hành Chi Đoàn Dân Quân",
+          "person_name": "Phan Thành Nghĩa",
+          "role_note": "Uỷ viên Ban Chấp Hành Chi Đoàn Dân Quân"
+        },
+        {
+          "unit_code": "TTH.DT.THPTVTT",
+          "unit_name": "Đoàn Trường THPT Võ Trường Toản",
+          "person_name": "Nguyễn Hoàng Nguyên",
+          "role_note": "Bí thư - Đoàn trường THPT Võ Trường Toản"
+        },
+        {
+          "unit_code": "TTH.CD.THNTB",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Thái Bình",
+          "person_name": "Nguyễn Thị Kim Ngân",
+          "role_note": "Uỷ viên Ban Chấp hành CĐ Trường Tiểu học Nguyễn Thái Bình"
+        },
+        {
+          "unit_code": "TTH.CD.TTCUDVC",
+          "unit_name": "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+          "person_name": "Nguyễn Hùng Vĩ",
+          "role_note": "Bí thư Chi đoàn Công ty TNHH MTV Dịch vụ công ích Quận 12"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNCT",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Chí Thanh",
+          "person_name": "LÊ THỊ BẢO NGỌC",
+          "role_note": "UV BCH Chi đoàn THCS Nguyễn Chí Thanh"
+        },
+        {
+          "unit_code": "TTH.CD.THLVT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Lê Văn Thọ",
+          "person_name": "Nguyễn Thị Huế",
+          "role_note": "Bí thư Chi đoàn TiH Lê Văn Thọ"
+        },
+        {
+          "unit_code": "PRE.KP45",
+          "unit_name": "Khu phố 45 (Trước sáp nhập)",
+          "person_name": "Vũ Thiên Ân",
+          "role_note": "Khu Phố 45-BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.KP20",
+          "unit_name": "Chi đoàn Khu phố 20",
+          "person_name": "Vũ Thị Hoài Thư",
+          "role_note": "Khu phố 20 - Bí thư"
+        },
+        {
+          "unit_code": "PRE.KP71",
+          "unit_name": "Khu phố 71 (Trước sáp nhập)",
+          "person_name": "Dương Yến Nhi",
+          "role_note": "Khu phố 71 - Bí thư Chi Đoàn"
+        },
+        {
+          "unit_code": "PRE.KP37",
+          "unit_name": "Khu phố 37 (Trước sáp nhập)",
+          "person_name": "Phạm Hữu Tình",
+          "role_note": "Bí Thư Chi Đoàn khu phố 37"
+        },
+        {
+          "unit_code": "PRE.KP62",
+          "unit_name": "Khu phố 62 (Trước sáp nhập)",
+          "person_name": "Võ Thị Thuỳ Trâm",
+          "role_note": "Bí thư chi đoàn - Khu phố 62"
+        },
+        {
+          "unit_code": "PRE.KP53",
+          "unit_name": "Khu phố 53 (Trước sáp nhập)",
+          "person_name": "Phạm Vũ Minh Anh",
+          "role_note": "Bí thư Chi đoàn khu phố 53"
+        },
+        {
+          "unit_code": "TTH.CD.KP23",
+          "unit_name": "Chi đoàn Khu phố 23",
+          "person_name": "Dương Hồng Bảo Nghi",
+          "role_note": "Bí Thư Khu Phố 23"
+        },
+        {
+          "unit_code": "PRE.KP50",
+          "unit_name": "Khu phố 50 (Trước sáp nhập)",
+          "person_name": "Nguyễn Xuân Minh Đức",
+          "role_note": "Đoàn viên kp50"
+        },
+        {
+          "unit_code": "TTH.CD.KP02",
+          "unit_name": "Chi đoàn Khu phố 2",
+          "person_name": "Phạm Phương Hoàng Anh",
+          "role_note": "Khu phố 2 - bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP25",
+          "unit_name": "Chi đoàn Khu phố 25",
+          "person_name": "Nguyễn Thị Thanh Thuý",
+          "role_note": "BTCD-KP25"
+        },
+        {
+          "unit_code": "PRE.KP43",
+          "unit_name": "Khu phố 43 (Trước sáp nhập)",
+          "person_name": "Nguyễn Trần Linh Phương",
+          "role_note": "Kp43-bí thư chi đoàn"
+        },
+        {
+          "unit_code": "PRE.KP44",
+          "unit_name": "Khu phố 44 (Trước sáp nhập)",
+          "person_name": "Nguyễn Hữu Trường Thi",
+          "role_note": "Bí thư khu phố 44"
+        },
+        {
+          "unit_code": "PRE.KP73",
+          "unit_name": "Khu phố 73 (Trước sáp nhập)",
+          "person_name": "Phạm Thị Diệu Thúy",
+          "role_note": "Khu phố 73- BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.KP12",
+          "unit_name": "Chi đoàn Khu phố 12",
+          "person_name": "Phạm Hoàng Long",
+          "role_note": "Bí thư chi đoàn khu phố 12"
+        },
+        {
+          "unit_code": "PRE.KP48",
+          "unit_name": "Khu phố 48 (Trước sáp nhập)",
+          "person_name": "Tạ hoàng hải",
+          "role_note": "Đoàn viên khu phố 48"
+        },
+        {
+          "unit_code": "TTH.CD.KP24",
+          "unit_name": "Chi đoàn Khu phố 24",
+          "person_name": "Lại Hữu Hoàng Long",
+          "role_note": "Chi đoàn KP 24 - Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP21",
+          "unit_name": "Chi đoàn Khu phố 21",
+          "person_name": "Huỳnh Trung Tín",
+          "role_note": "Khu phố 21 - BTCĐ"
+        },
+        {
+          "unit_code": "PRE.KP70",
+          "unit_name": "Khu phố 70 (Trước sáp nhập)",
+          "person_name": "Lê Đình Toàn",
+          "role_note": "KP70-btcd"
+        },
+        {
+          "unit_code": "PRE.KP54",
+          "unit_name": "Khu phố 54 (Trước sáp nhập)",
+          "person_name": "Mai Thị Huyền Trang",
+          "role_note": "Bí thư chi Đoàn kp54"
+        },
+        {
+          "unit_code": "PRE.KP36",
+          "unit_name": "Khu phố 36 (Trước sáp nhập)",
+          "person_name": "Nguyễn Thị Hà Trang",
+          "role_note": "Khu phố 36 - Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "PRE.KP40",
+          "unit_name": "Khu phố 40 (Trước sáp nhập)",
+          "person_name": "Nguyễn Minh Hiếu",
+          "role_note": "Khu phố 40 - Bí Thư Chi Đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP07",
+          "unit_name": "Chi đoàn Khu phố 7",
+          "person_name": "Nguyễn Phi Anh",
+          "role_note": "KP7"
+        },
+        {
+          "unit_code": "PRE.KP32",
+          "unit_name": "Khu phố 32 (Trước sáp nhập)",
+          "person_name": "Trần Thị Như Quỳnh",
+          "role_note": "Khu phố 32-BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.KP14",
+          "unit_name": "Chi đoàn Khu phố 14",
+          "person_name": "Phạm Nguyễn Mai Phương",
+          "role_note": "BTCĐ KP14"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "BTCD",
+          "person_name": "Nguyễn Ngọc Kim Long",
+          "role_note": "BTCD"
+        },
+        {
+          "unit_code": "PRE.KP28",
+          "unit_name": "Khu phố 28 (Trước sáp nhập)",
+          "person_name": "Nguyễn Thị Thuỳ Linh",
+          "role_note": "Bí thư chi đoàn khu phố 28"
+        },
+        {
+          "unit_code": "PRE.KP30",
+          "unit_name": "Khu phố 30 (Trước sáp nhập)",
+          "person_name": "Lê Thị Mai Khanh",
+          "role_note": "BTCĐ - KP30"
+        },
+        {
+          "unit_code": "TTH.CD.KP15",
+          "unit_name": "Chi đoàn Khu phố 15",
+          "person_name": "Vũ Thị Xuân Anh",
+          "role_note": "Bí thư chi đoàn kp15"
+        },
+        {
+          "unit_code": "PRE.KP29",
+          "unit_name": "Khu phố 29 (Trước sáp nhập)",
+          "person_name": "Hà Huỳnh Son",
+          "role_note": "BTCD - KP29"
+        },
+        {
+          "unit_code": "PRE.KP72",
+          "unit_name": "Khu phố 72 (Trước sáp nhập)",
+          "person_name": "Nguyễn thị tường vy",
+          "role_note": "Kp72-btcd"
+        },
+        {
+          "unit_code": "PRE.KP27",
+          "unit_name": "Khu phố 27 (Trước sáp nhập)",
+          "person_name": "Nguyễn Ngọc Hân",
+          "role_note": "Khu phố 27- BTCĐ"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Đoàn viên",
+          "person_name": "Hoàng Anh Tuấn",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "PRE.KP60",
+          "unit_name": "Khu phố 60 (Trước sáp nhập)",
+          "person_name": "Trần Văn Tùng",
+          "role_note": "Khu phố 60 -BT"
+        },
+        {
+          "unit_code": "PRE.KP34",
+          "unit_name": "Khu phố 34 (Trước sáp nhập)",
+          "person_name": "Nguyễn Trương Duy Thịnh",
+          "role_note": "Bí thư chi Đoàn khu phố 34"
+        },
+        {
+          "unit_code": "TTH.CD.KP10",
+          "unit_name": "Chi đoàn Khu phố 10",
+          "person_name": "Phạm Thị Phương",
+          "role_note": "Bí thư Chi Đoàn khu phố 10"
+        },
+        {
+          "unit_code": "PRE.KP68",
+          "unit_name": "Khu phố 68 (Trước sáp nhập)",
+          "person_name": "Cao Đỗ Vinh",
+          "role_note": "Bí Thư Chi Đoàn Khu Phố 68"
+        },
+        {
+          "unit_code": "PRE.KP35",
+          "unit_name": "Khu phố 35 (Trước sáp nhập)",
+          "person_name": "Thân Minh Nhân",
+          "role_note": "Khu phố 35-Bí Thư Chỉ Đoàn"
+        },
+        {
+          "unit_code": "PRE.KP64",
+          "unit_name": "Khu phố 64 (Trước sáp nhập)",
+          "person_name": "Nguyễn Anh Quân",
+          "role_note": "Bí thư khu phố 64"
+        },
+        {
+          "unit_code": "TTH.CD.KP04",
+          "unit_name": "Chi đoàn Khu phố 4",
+          "person_name": "Hồ Ngọc Phương",
+          "role_note": "Bí thư chi đoàn - kp4"
+        },
+        {
+          "unit_code": "PRE.KP69",
+          "unit_name": "Khu phố 69 (Trước sáp nhập)",
+          "person_name": "Võ hải đăng",
+          "role_note": "Kp69 - BTCĐ"
+        },
+        {
+          "unit_code": "PRE.KP69",
+          "unit_name": "Khu phố 69 (Trước sáp nhập)",
+          "person_name": "Võ Hải Đăng",
+          "role_note": "khu phố 69- bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP11",
+          "unit_name": "Chi đoàn Khu phố 11",
+          "person_name": "Nguyễn Bảo Ngọc",
+          "role_note": "Khu phố 11- Bí thư"
+        },
+        {
+          "unit_code": "PRE.KP33",
+          "unit_name": "Khu phố 33 (Trước sáp nhập)",
+          "person_name": "Trần Thị Như Ý",
+          "role_note": "KP33 - BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.KP06",
+          "unit_name": "Chi đoàn Khu phố 6",
+          "person_name": "Trần Nhất Thượng",
+          "role_note": "Khu phố 6 - đoàn viên"
+        }
+      ]
+    },
+    {
+      "id": "gb-2026-06-10",
+      "title": "Giao ban Chiến dịch Hè (10/06)",
+      "date": "2026-06-10",
+      "phase": "pre_merge",
+      "total_responses": 46,
+      "matched_current_units": 18,
+      "block_counts": {
+        "Khu phố": 18,
+        "Trường học": 0,
+        "HCSN - LLVT - DN": 0,
+        "Liên đội": 0,
+        "Trước sáp nhập / Khác": 28
+      },
+      "source_file": "gb_2026_06_10.xlsx",
+      "attendees": [
+        {
+          "unit_code": "TTH.CD.KP23",
+          "unit_name": "Chi đoàn Khu phố 23",
+          "person_name": "Huỳnh Nhật Huy",
+          "role_note": "Đoàn viên kp 23"
+        },
+        {
+          "unit_code": "TTH.CD.KP20",
+          "unit_name": "Chi đoàn Khu phố 20",
+          "person_name": "Vũ Thị Hoài Thư",
+          "role_note": "Bí thư CĐ Khu phố 20"
+        },
+        {
+          "unit_code": "TTH.CD.KP14",
+          "unit_name": "Chi đoàn Khu phố 14",
+          "person_name": "Phạm Nguyễn Mai Phương",
+          "role_note": "Khu phố 14"
+        },
+        {
+          "unit_code": "PRE.KP72",
+          "unit_name": "Khu phố 72 (Trước sáp nhập)",
+          "person_name": "Nguyễn Thị Tường Vy",
+          "role_note": "Bí thư chi đoàn khu phố 72"
+        },
+        {
+          "unit_code": "PRE.KP71",
+          "unit_name": "Khu phố 71 (Trước sáp nhập)",
+          "person_name": "Dương Yến Nhi",
+          "role_note": "Bí thư chi Đoàn/ Khu phố 71"
+        },
+        {
+          "unit_code": "PRE.KP33",
+          "unit_name": "Khu phố 33 (Trước sáp nhập)",
+          "person_name": "Trần Thị Như Ý",
+          "role_note": "BTCT/KP33"
+        },
+        {
+          "unit_code": "PRE.KP31",
+          "unit_name": "Khu phố 31 (Trước sáp nhập)",
+          "person_name": "Lê Hoàng Nhất Phương",
+          "role_note": "Bí thư chi đoàn khu phố 31"
+        },
+        {
+          "unit_code": "TTH.CD.KP17",
+          "unit_name": "Chi đoàn Khu phố 17",
+          "person_name": "Nguyễn Hữu Trường Thi",
+          "role_note": "BTCĐ/KP forty-four"
+        },
+        {
+          "unit_code": "TTH.CD.KP12",
+          "unit_name": "Chi đoàn Khu phố 12",
+          "person_name": "Phạm Hoàng Long",
+          "role_note": "Bí thư kp 12"
+        },
+        {
+          "unit_code": "PRE.KP29",
+          "unit_name": "Khu phố 29 (Trước sáp nhập)",
+          "person_name": "Hà Huỳnh Son",
+          "role_note": "BTCD - KP29"
+        },
+        {
+          "unit_code": "TTH.CD.KP06",
+          "unit_name": "Chi đoàn Khu phố 6",
+          "person_name": "Nguyễn Thị Tố Uyên",
+          "role_note": "Bí thư chi đoàn Khu phố 6"
+        },
+        {
+          "unit_code": "TTH.CD.KP09",
+          "unit_name": "Chi đoàn Khu phố 9",
+          "person_name": "Võ Vũ Yến Trang",
+          "role_note": "Bí Thư Khu phố 9"
+        },
+        {
+          "unit_code": "TTH.CD.KP25",
+          "unit_name": "Chi đoàn Khu phố 25",
+          "person_name": "Nguyễn Thị Thanh Thuý",
+          "role_note": "BTCĐ 25"
+        },
+        {
+          "unit_code": "PRE.KP42",
+          "unit_name": "Khu phố 42 (Trước sáp nhập)",
+          "person_name": "Nguyễn Trần Linh Phương",
+          "role_note": "BTCĐ/kp42"
+        },
+        {
+          "unit_code": "PRE.KP52",
+          "unit_name": "Khu phố 52 (Trước sáp nhập)",
+          "person_name": "Nguyễn Đình Tấn Phát",
+          "role_note": "Bí Thư chi đoàn kp52"
+        },
+        {
+          "unit_code": "TTH.CD.KP04",
+          "unit_name": "Chi đoàn Khu phố 4",
+          "person_name": "Nguyễn Minh Duy",
+          "role_note": "Đoàn viên - khu phố 4"
+        },
+        {
+          "unit_code": "TTH.CD.KP15",
+          "unit_name": "Chi đoàn Khu phố 15",
+          "person_name": "Vũ Thị Xuân Anh",
+          "role_note": "Bí thư Khu phố 15"
+        },
+        {
+          "unit_code": "PRE.KP54",
+          "unit_name": "Khu phố 54 (Trước sáp nhập)",
+          "person_name": "Mai Thị Huyền Trang",
+          "role_note": "Bí thư Chi Đoàn khu phố 54"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Phó Bí Thư",
+          "person_name": "Trần Huyền Trang",
+          "role_note": "Phó Bí Thư"
+        },
+        {
+          "unit_code": "PRE.KP36",
+          "unit_name": "Khu phố 36 (Trước sáp nhập)",
+          "person_name": "Nguyễn Thị Hà Trang",
+          "role_note": "Bí Thư Chi Đoàn Khu phố 36"
+        },
+        {
+          "unit_code": "PRE.KP35",
+          "unit_name": "Khu phố 35 (Trước sáp nhập)",
+          "person_name": "Thân Minh Nhân",
+          "role_note": "Bí thư chi đoàn khu phố 35"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Đoàn viên khu phố",
+          "person_name": "Vũ Hồng Hà",
+          "role_note": "Đoàn viên khu phố"
+        },
+        {
+          "unit_code": "PRE.KP75",
+          "unit_name": "Khu phố 75 (Trước sáp nhập)",
+          "person_name": "Nguyễn Ngọc Tuyền",
+          "role_note": "Bí Thư Chi Đoàn Khu Phố 75"
+        },
+        {
+          "unit_code": "TTH.CD.KP05",
+          "unit_name": "Chi đoàn Khu phố 5",
+          "person_name": "Lương Anh Tuấn",
+          "role_note": "phó bí thư kp5"
+        },
+        {
+          "unit_code": "TTH.CD.KP19",
+          "unit_name": "Chi đoàn Khu phố 19",
+          "person_name": "Trần Thuỷ Tiên",
+          "role_note": "Bí thư chi đoàn kp19"
+        },
+        {
+          "unit_code": "PRE.KP58",
+          "unit_name": "Khu phố 58 (Trước sáp nhập)",
+          "person_name": "Mai trọng Nghĩa",
+          "role_note": "Bí thư chi đoàn khu phố 58"
+        },
+        {
+          "unit_code": "TTH.CD.KP21",
+          "unit_name": "Chi đoàn Khu phố 21",
+          "person_name": "Huỳnh Trung Tín",
+          "role_note": "BTCĐ/KP21"
+        },
+        {
+          "unit_code": "PRE.KP67",
+          "unit_name": "Khu phố 67 (Trước sáp nhập)",
+          "person_name": "Cao Đỗ Vinh",
+          "role_note": "Bí thư chi đoàn khu phố 67"
+        },
+        {
+          "unit_code": "TTH.CD.KP10",
+          "unit_name": "Chi đoàn Khu phố 10",
+          "person_name": "Bùi Đức Thiện",
+          "role_note": "Phó bí thư khu phố 10"
+        },
+        {
+          "unit_code": "PRE.KP55",
+          "unit_name": "Khu phố 55 (Trước sáp nhập)",
+          "person_name": "Hồ Trương Tường Vy",
+          "role_note": "Đoàn viên khu phố 55"
+        },
+        {
+          "unit_code": "TTH.CD.KP22",
+          "unit_name": "Chi đoàn Khu phố 22",
+          "person_name": "Nguyễn Quang Hùng",
+          "role_note": "Đoàn Viên / Khu Phố 22"
+        },
+        {
+          "unit_code": "PRE.KP63",
+          "unit_name": "Khu phố 63 (Trước sáp nhập)",
+          "person_name": "Lê Nguyễn Phan Nam",
+          "role_note": "Khu phố 63"
+        },
+        {
+          "unit_code": "TTH.CD.KP11",
+          "unit_name": "Chi đoàn Khu phố 11",
+          "person_name": "Nguyễn Bảo Ngọc",
+          "role_note": "Bí thư/ Khu phố 11"
+        },
+        {
+          "unit_code": "PRE.KP64",
+          "unit_name": "Khu phố 64 (Trước sáp nhập)",
+          "person_name": "Nguyễn Anh Quân",
+          "role_note": "Bí thư chi đoàn kp64"
+        },
+        {
+          "unit_code": "TTH.CD.KP07",
+          "unit_name": "Chi đoàn Khu phố 7",
+          "person_name": "Nguyễn Phi Anh",
+          "role_note": "BTCĐ KP7"
+        },
+        {
+          "unit_code": "PRE.KP65",
+          "unit_name": "Khu phố 65 (Trước sáp nhập)",
+          "person_name": "Nguyễn Đặng Thành Phúc",
+          "role_note": "Bí Thư Chi Đoàn Khu Phố 65"
+        },
+        {
+          "unit_code": "PRE.KP45",
+          "unit_name": "Khu phố 45 (Trước sáp nhập)",
+          "person_name": "Vũ Thiên Ân",
+          "role_note": "BTCĐ-KP45"
+        },
+        {
+          "unit_code": "PRE.KP57",
+          "unit_name": "Khu phố 57 (Trước sáp nhập)",
+          "person_name": "Phạm Hồng Ngọc",
+          "role_note": "Bt Khu phố 57"
+        },
+        {
+          "unit_code": "TTH.CD.KP18",
+          "unit_name": "Chi đoàn Khu phố 18",
+          "person_name": "Lê Trung Kiên",
+          "role_note": "46"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "1",
+          "person_name": "Hứa Nguyễn Phương Nhi",
+          "role_note": "1"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Bí thư",
+          "person_name": "Vũ Hoàng Gia Huy",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "CN CLB Sức Trẻ",
+          "person_name": "Vũ Hoàng Nam",
+          "role_note": "CN CLB Sức Trẻ"
+        },
+        {
+          "unit_code": "PRE.KP48",
+          "unit_name": "Khu phố 48 (Trước sáp nhập)",
+          "person_name": "Tạ Hoàng Hải",
+          "role_note": "Phó bí thư chi đoàn khu phố 48"
+        },
+        {
+          "unit_code": "PRE.KP61",
+          "unit_name": "Khu phố 61 (Trước sáp nhập)",
+          "person_name": "Phạm Hà Trang",
+          "role_note": "Bí thư chi đoàn khu phố 61"
+        },
+        {
+          "unit_code": "PRE.KP68",
+          "unit_name": "Khu phố 68 (Trước sáp nhập)",
+          "person_name": "Đinh Nguyễn Thiên Khương",
+          "role_note": "Bí Thư Khu Phố 68"
+        },
+        {
+          "unit_code": "PRE.KP53",
+          "unit_name": "Khu phố 53 (Trước sáp nhập)",
+          "person_name": "Nguyễn Hữu Thịnh",
+          "role_note": "Đoàn viên chi đoàn khu phố 53"
+        }
+      ]
+    },
+    {
+      "id": "gb-2026-09-07",
+      "title": "Giao ban Đầu năm học (07/09)",
+      "date": "2026-09-07",
+      "phase": "post_merge",
+      "total_responses": 36,
+      "matched_current_units": 33,
+      "block_counts": {
+        "Khu phố": 15,
+        "Trường học": 13,
+        "HCSN - LLVT - DN": 5,
+        "Liên đội": 2,
+        "Trước sáp nhập / Khác": 1
+      },
+      "source_file": "gb_2026_09_07.xlsx",
+      "attendees": [
+        {
+          "unit_code": "TTH.LD.THNT",
+          "unit_name": "Liên đội Trường Tiểu học Nguyễn Trãi",
+          "person_name": "Trần Văn Tuấn",
+          "role_note": "Tổng phụ trách Đội"
+        },
+        {
+          "unit_code": "TTH.CD.MNSM2",
+          "unit_name": "Chi đoàn Trường Mầm non Sao Mai 2",
+          "person_name": "Huỳnh Mai Vy",
+          "role_note": "Phó bí thư"
+        },
+        {
+          "unit_code": "TTH.LD.THLVT",
+          "unit_name": "Liên đội Trường Tiểu học Lê Văn Thọ",
+          "person_name": "Hoàng Viết Hoà",
+          "role_note": "Tổng phụ trách Đội"
+        },
+        {
+          "unit_code": "TTH.CD.MNHMAI2",
+          "unit_name": "Chi đoàn Trường Mầm non Hoa Mai 2",
+          "person_name": "Trương Thị Như Ý",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.THNT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Trãi",
+          "person_name": "Đỗ Khoa Bảo Ngọc",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.MNSC6",
+          "unit_name": "Chi đoàn Trường Mầm non Sơn Ca 6",
+          "person_name": "Quách Thị Mỹ Dung",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.GVTHPTVTT",
+          "unit_name": "Chi đoàn Giáo viên Trường THPT Võ Trường Toản",
+          "person_name": "Nguyễn Hoàng Minh Khôi",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.THNTB",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Thái Bình",
+          "person_name": "Nguyễn Lư Hải",
+          "role_note": "Bí thư Chi Đoàn"
+        },
+        {
+          "unit_code": "TTH.DT.THPTVTT",
+          "unit_name": "Đoàn Trường THPT Võ Trường Toản",
+          "person_name": "Nguyễn Lê Bảo Ngọc",
+          "role_note": "Uỷ viên Ban Thường Vụ"
+        },
+        {
+          "unit_code": "OTHER",
+          "unit_name": "Mầm non Thiên Lộc",
+          "person_name": "Trần Thị Lê",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP26",
+          "unit_name": "Chi đoàn Khu phố 26",
+          "person_name": "Lê Thị Xuân Hương",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNHI",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Hiền",
+          "person_name": "PHAN THỊ THUỲ LINH",
+          "role_note": "BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.KP14",
+          "unit_name": "Chi đoàn Khu phố 14",
+          "person_name": "Nguyễn Trương Duy Thịnh",
+          "role_note": "bí thư chi Đoàn 14"
+        },
+        {
+          "unit_code": "TTH.CD.KP03",
+          "unit_name": "Chi đoàn Khu phố 3",
+          "person_name": "Vũ Thị Hoài Thư",
+          "role_note": "Bí thư chi Đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.MNHD",
+          "unit_name": "Chi đoàn Trường Mầm non Hoa Đào",
+          "person_name": "Lê Công Sự",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.BQLDA",
+          "unit_name": "Chi đoàn Ban Quản lý dự án đầu tư xây dựng",
+          "person_name": "Lê Lý Hùng",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP17",
+          "unit_name": "Chi đoàn Khu phố 17",
+          "person_name": "Nguyễn Hữu Trường Thi",
+          "role_note": "BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.KP06",
+          "unit_name": "Chi đoàn Khu phố 6",
+          "person_name": "Vũ Thị Xuân Anh",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THVTS",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Võ Thị Sáu",
+          "person_name": "VÕ TRẦN LÂM",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.TTCUDVC",
+          "unit_name": "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+          "person_name": "Nguyễn Thị Thu Hiền",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNCT",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Chí Thanh",
+          "person_name": "Nguyễn Anh Thư",
+          "role_note": "UVBCH"
+        },
+        {
+          "unit_code": "TTH.CD.KP20",
+          "unit_name": "Chi đoàn Khu phố 20",
+          "person_name": "Phan Gia Hi",
+          "role_note": "bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.MNHM2",
+          "unit_name": "Chi đoàn Trường Mầm non Họa Mi 2",
+          "person_name": "Tôn Thị Nga",
+          "role_note": "Bí Thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.DT.THPTVA",
+          "unit_name": "Đoàn Trường THPT Việt Âu",
+          "person_name": "Nguyễn Thị Ngọc Hạnh",
+          "role_note": "Uỷ viên"
+        },
+        {
+          "unit_code": "TTH.CD.QUANSU",
+          "unit_name": "Chi đoàn Quân sự phường Tân Thới Hiệp",
+          "person_name": "LÊ DUY LONG",
+          "role_note": "Ủy viên Ban chấp hành Chi Đoàn Quân sự"
+        },
+        {
+          "unit_code": "TTH.CD.KP23",
+          "unit_name": "Chi đoàn Khu phố 23",
+          "person_name": "Nguyễn Đặng Thành Phúc",
+          "role_note": "Bí Thư Chi đòn"
+        },
+        {
+          "unit_code": "TTH.CD.KP12",
+          "unit_name": "Chi đoàn Khu phố 12",
+          "person_name": "Nguyễn Phạm Đình Phong",
+          "role_note": "đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.CONGAN",
+          "unit_name": "Chi đoàn Công an phường Tân Thới Hiệp",
+          "person_name": "Lâm Sơn Thịnh",
+          "role_note": "Phó Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP24",
+          "unit_name": "Chi đoàn Khu phố 24",
+          "person_name": "Cao Đỗ Vinh",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP05",
+          "unit_name": "Chi đoàn Khu phố 5",
+          "person_name": "Phạm Nguyễn Mai Phương",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP25",
+          "unit_name": "Chi đoàn Khu phố 25",
+          "person_name": "Võ Hải Đăng",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP13",
+          "unit_name": "Chi đoàn Khu phố 13",
+          "person_name": "Trần Thị Như Quỳnh",
+          "role_note": "Phó BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.TTCUDVC",
+          "unit_name": "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+          "person_name": "Nguyễn Anh Duy",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.KP22",
+          "unit_name": "Chi đoàn Khu phố 22",
+          "person_name": "Phạm Hà Trang",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP08",
+          "unit_name": "Chi đoàn Khu phố 8",
+          "person_name": "Trần Minh Hiếu",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.KP12",
+          "unit_name": "Chi đoàn Khu phố 12",
+          "person_name": "Võ Nhật Minh",
+          "role_note": "bí thư chi đoàn khu phố"
+        }
+      ]
+    },
+    {
+      "id": "gb-2026-10-05",
+      "title": "Giao ban Tháng 10 (05/10)",
+      "date": "2026-10-05",
+      "phase": "post_merge",
+      "total_responses": 39,
+      "matched_current_units": 39,
+      "block_counts": {
+        "Khu phố": 25,
+        "Trường học": 12,
+        "HCSN - LLVT - DN": 2,
+        "Liên đội": 0,
+        "Trước sáp nhập / Khác": 0
+      },
+      "source_file": "gb_2026_10_05.xlsx",
+      "attendees": [
+        {
+          "unit_code": "TTH.CD.KP24",
+          "unit_name": "Chi đoàn Khu phố 24",
+          "person_name": "Cao Đỗ Vinh",
+          "role_note": "Bí Thư Chi Đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP07",
+          "unit_name": "Chi đoàn Khu phố 7",
+          "person_name": "Huỳnh Trung Tín",
+          "role_note": "Btcđ"
+        },
+        {
+          "unit_code": "TTH.CD.KP16",
+          "unit_name": "Chi đoàn Khu phố 16",
+          "person_name": "Nguyễn Trần Linh Phương",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THNTB",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Thái Bình",
+          "person_name": "Nguyễn Lư Hải",
+          "role_note": "Bí Thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP26",
+          "unit_name": "Chi đoàn Khu phố 26",
+          "person_name": "Lê Thị Xuân Hương",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP03",
+          "unit_name": "Chi đoàn Khu phố 3",
+          "person_name": "Vũ Thị Hoài Thư",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.MNHMAI2",
+          "unit_name": "Chi đoàn Trường Mầm non Hoa Mai 2",
+          "person_name": "Trương Thị Như Ý",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.MNSC6",
+          "unit_name": "Chi đoàn Trường Mầm non Sơn Ca 6",
+          "person_name": "Nguyễn Thị Ngọc Xuân",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.MNHD",
+          "unit_name": "Chi đoàn Trường Mầm non Hoa Đào",
+          "person_name": "Lê Công Sự",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNHI",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Hiền",
+          "person_name": "PHAN THỊ THUỲ LINH",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THNT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Trãi",
+          "person_name": "Đỗ Khoa Bảo Ngọc",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THCSNHU",
+          "unit_name": "Chi đoàn Giáo viên Trường THCS Nguyễn Huệ",
+          "person_name": "Trần Thế Hoàng Thiên",
+          "role_note": "BT"
+        },
+        {
+          "unit_code": "TTH.CD.MNSM2",
+          "unit_name": "Chi đoàn Trường Mầm non Sao Mai 2",
+          "person_name": "Lê Thị Hồng Thêm",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP14",
+          "unit_name": "Chi đoàn Khu phố 14",
+          "person_name": "Nguyễn Trương Duy Thịnh",
+          "role_note": "BÍ THƯ CHI DOAND"
+        },
+        {
+          "unit_code": "TTH.CD.KP08",
+          "unit_name": "Chi đoàn Khu phố 8",
+          "person_name": "Phạm Quỳnh Như",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP10",
+          "unit_name": "Chi đoàn Khu phố 10",
+          "person_name": "Đặng Hoàng Phát",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.KP12",
+          "unit_name": "Chi đoàn Khu phố 12",
+          "person_name": "Võ Nhật Minh",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP09",
+          "unit_name": "Chi đoàn Khu phố 9",
+          "person_name": "Chu Nguyên Chương",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.KP04",
+          "unit_name": "Chi đoàn Khu phố 4",
+          "person_name": "Nguyễn Bảo Ngọc",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.THLVT",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Lê Văn Thọ",
+          "person_name": "Nguyễn Thị Huế",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP06",
+          "unit_name": "Chi đoàn Khu phố 6",
+          "person_name": "Hồ Kim Ngân",
+          "role_note": "Phó Bí Thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP19",
+          "unit_name": "Chi đoàn Khu phố 19",
+          "person_name": "Nguyễn Đình Tấn Phát",
+          "role_note": "Bí thư chi Đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP18",
+          "unit_name": "Chi đoàn Khu phố 18",
+          "person_name": "Lê Trung Kiên",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP13",
+          "unit_name": "Chi đoàn Khu phố 13",
+          "person_name": "Trần Thị Như Ý",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP23",
+          "unit_name": "Chi đoàn Khu phố 23",
+          "person_name": "Nguyễn Đặng Thành Phúc",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP22",
+          "unit_name": "Chi đoàn Khu phố 22",
+          "person_name": "Nguyễn Anh Quân",
+          "role_note": "Phó bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP05",
+          "unit_name": "Chi đoàn Khu phố 5",
+          "person_name": "Bùi Đức Thiện",
+          "role_note": "đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.MNHM2",
+          "unit_name": "Chi đoàn Trường Mầm non Họa Mi 2",
+          "person_name": "Lương Đỗ Phương Vy",
+          "role_note": "Phó BTCĐ"
+        },
+        {
+          "unit_code": "TTH.CD.THVTS",
+          "unit_name": "Chi đoàn Giáo viên Trường Tiểu học Võ Thị Sáu",
+          "person_name": "VÕ TRẦN LÂM",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.TTCUDVC",
+          "unit_name": "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+          "person_name": "Nguyễn Hùng Vĩ",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP20",
+          "unit_name": "Chi đoàn Khu phố 20",
+          "person_name": "Mai Thị Huyền Trang",
+          "role_note": "phó bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP01",
+          "unit_name": "Chi đoàn Khu phố 1",
+          "person_name": "Lương Gia Huy",
+          "role_note": "Bí Thư chi Đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.GVTHPTVTT",
+          "unit_name": "Chi đoàn Giáo viên Trường THPT Võ Trường Toản",
+          "person_name": "HỒ THỊ THƯ",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.KP15",
+          "unit_name": "Chi đoàn Khu phố 15",
+          "person_name": "Tô Thị Lan Anh",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.BQLDA",
+          "unit_name": "Chi đoàn Ban Quản lý dự án đầu tư xây dựng",
+          "person_name": "Lê Lý Hùng",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP11",
+          "unit_name": "Chi đoàn Khu phố 11",
+          "person_name": "Nguyễn Duy Tú",
+          "role_note": "Đoàn viên"
+        },
+        {
+          "unit_code": "TTH.CD.KP02",
+          "unit_name": "Chi đoàn Khu phố 2",
+          "person_name": "Nguyễn Thanh Trúc",
+          "role_note": "Bí thư Chi Đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP25",
+          "unit_name": "Chi đoàn Khu phố 25",
+          "person_name": "Võ Hải Đăng",
+          "role_note": "Bí thư chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP17",
+          "unit_name": "Chi đoàn Khu phố 17",
+          "person_name": "Nguyễn Hữu Trường Thi",
+          "role_note": "BTCĐ"
+        }
+      ]
+    },
+    {
+      "id": "gb-2026-11-03",
+      "title": "Giao ban Sau Đại hội (03/11)",
+      "date": "2026-11-03",
+      "phase": "post_merge",
+      "total_responses": 3,
+      "matched_current_units": 3,
+      "block_counts": {
+        "Khu phố": 3,
+        "Trường học": 0,
+        "HCSN - LLVT - DN": 0,
+        "Liên đội": 0,
+        "Trước sáp nhập / Khác": 0
+      },
+      "source_file": "gb_2026_11_03.xlsx",
+      "attendees": [
+        {
+          "unit_code": "TTH.CD.KP05",
+          "unit_name": "Chi đoàn Khu phố 5",
+          "person_name": "Bùi Đức Thiện",
+          "role_note": "Bí thư"
+        },
+        {
+          "unit_code": "TTH.CD.KP23",
+          "unit_name": "Chi đoàn Khu phố 23",
+          "person_name": "Nguyễn Đặng Thành Phúc",
+          "role_note": "Bí thư Chi đoàn"
+        },
+        {
+          "unit_code": "TTH.CD.KP22",
+          "unit_name": "Chi đoàn Khu phố 22",
+          "person_name": "Phạm Hà Trang",
+          "role_note": "Bí thư chi đoàn"
+        }
+      ]
+    },
+    {
+      "id": "bc-thang-11-2026",
+      "title": "Báo cáo Tháng 11/2026 (Chi đoàn - Liên đội)",
+      "date": "2026-11-27",
+      "phase": "post_merge",
+      "total_responses": 33,
+      "matched_current_units": 33,
+      "block_counts": {},
+      "source_file": "BÁO CÁO THÁNG - CHI ĐOÀN (Drive)",
+      "attendees": []
+    }
+  ],
+  "early_2026_activities": [
+    {
+      "title": "Họp giao ban 15/01",
+      "present": 65,
+      "absent": 10,
+      "assigned": 75
+    },
+    {
+      "title": "Tập huấn PCCC 18/01",
+      "present": 10,
+      "absent": 0,
+      "assigned": 10
+    },
+    {
+      "title": "Trung đoàn Gia Định 18/01",
+      "present": 10,
+      "absent": 0,
+      "assigned": 10
+    },
+    {
+      "title": "Hội chợ xúc tiến thương mại 23/01",
+      "present": 10,
+      "absent": 0,
+      "assigned": 10
+    },
+    {
+      "title": "Trao quà 27/01",
+      "present": 9,
+      "absent": 1,
+      "assigned": 10
+    },
+    {
+      "title": "Trao huy hiệu Đảng 28/01",
+      "present": 10,
+      "absent": 0,
+      "assigned": 10
+    },
+    {
+      "title": "Trao quà 30/01",
+      "present": 10,
+      "absent": 0,
+      "assigned": 10
+    },
+    {
+      "title": "Áo Tết tặng em 01/02",
+      "present": 10,
+      "absent": 0,
+      "assigned": 10
+    },
+    {
+      "title": "Hiến máu 03/02",
+      "present": 8,
+      "absent": 2,
+      "assigned": 10
+    },
+    {
+      "title": "Trao quà Sáng ngày 03/02",
+      "present": 9,
+      "absent": 1,
+      "assigned": 10
+    },
+    {
+      "title": "Trao quà Sáng ngày 04/02",
+      "present": 8,
+      "absent": 2,
+      "assigned": 10
+    },
+    {
+      "title": "Trao quà Chiều ngày 04/02",
+      "present": 8,
+      "absent": 2,
+      "assigned": 10
+    }
+  ],
+  "unit_summaries": [
+    {
+      "code": "TTH.CD.KP01",
+      "name": "Chi đoàn Khu phố 1",
+      "shortName": "KP 1",
+      "block": "Khu phố",
+      "leader": "Lương Gia Huy",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Chủ động huy động lực 11 thành viên đoàn khám sức khoẻ, tổ chức đại hội 4 thành viên , tham gia làm trò chơi ném vòng cho cụm",
+      "recentAttendees": [
+        "Nguyễn đình lập",
+        "Lương Gia Huy"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP02",
+      "name": "Chi đoàn Khu phố 2",
+      "shortName": "KP 2",
+      "block": "Khu phố",
+      "leader": "Nguyễn Thanh Trúc",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Tổ chức Đoàn Viên hỗ trợ cài app công dân số người dân và hỗ trợ thu tiền KT thường niên KP, số lượng ĐV khoảng 1-2 bạn phân bố nhau hỗ trợ • Chi Đoàn số lượng hiện tahi 8 bạn số l",
+      "recentAttendees": [
+        "Phạm Phương Hoàng Anh",
+        "Nguyễn Thanh Trúc"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP03",
+      "name": "Chi đoàn Khu phố 3",
+      "shortName": "KP 3",
+      "block": "Khu phố",
+      "leader": "Vũ Thị Hoài Thư",
+      "sessionsAttended": [
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Tham gia hỗ trợ khám sức khoẻ toàn dân và tuyên truyền người dân cài đặt app công dân số TPHCM",
+      "recentAttendees": [
+        "Vũ Thị Hoài Thư"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP04",
+      "name": "Chi đoàn Khu phố 4",
+      "shortName": "KP 4",
+      "block": "Khu phố",
+      "leader": "Nguyễn Bảo Ngọc",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Phối hợp với chi đoàn kp 1, hỗ trợ công tác khám sức khoẻ. Phối hợp cùng khu phố 4 hỗ trợ công tác khám sức khoẻ. Tham gia hỗ trợ đại hội đoàn kết dân tộc tại kp4",
+      "recentAttendees": [
+        "Hồ Ngọc Phương",
+        "Nguyễn Minh Duy",
+        "Nguyễn Bảo Ngọc"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP05",
+      "name": "Chi đoàn Khu phố 5",
+      "shortName": "KP 5",
+      "block": "Khu phố",
+      "leader": "Bùi Đức Thiện",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "gb-2026-11-03",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 7,
+      "postMergeCount": 4,
+      "monthlyReportNov": true,
+      "reportHighlights": "Không",
+      "recentAttendees": [
+        "Nguyễn Thanh Trúc",
+        "Lương Anh Tuấn",
+        "Phạm Nguyễn Mai Phương"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP06",
+      "name": "Chi đoàn Khu phố 6",
+      "shortName": "KP 6",
+      "block": "Khu phố",
+      "leader": "Vũ Thị Xuân Anh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 6,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "1. Tổ chức lễ kết nạp Đảng cho Đoàn viên ưu tú • 2. Kết hợp với HTCT khu phố thực hiện Đại hội Đại đoàn kết toàn dân tộc",
+      "recentAttendees": [
+        "Nguyễn Thị Tố Uyên",
+        "Trần Nhất Thượng",
+        "Vũ Thị Xuân Anh"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP07",
+      "name": "Chi đoàn Khu phố 7",
+      "shortName": "KP 7",
+      "block": "Khu phố",
+      "leader": "Huỳnh Trung Tín",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-10-05"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 1,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Nguyễn Phi Anh",
+        "Huỳnh Trung Tín"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP08",
+      "name": "Chi đoàn Khu phố 8",
+      "shortName": "KP 8",
+      "block": "Khu phố",
+      "leader": "Phạm Quỳnh Như",
+      "sessionsAttended": [
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Hỗ trợ tham gia các hoạt động hưởng ứng ngày Văn Hoá 24/11",
+      "recentAttendees": [
+        "Trần Minh Hiếu",
+        "Phạm Quỳnh Như"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP09",
+      "name": "Chi đoàn Khu phố 9",
+      "shortName": "KP 9",
+      "block": "Khu phố",
+      "leader": "Nguyễn Hữu Tiến",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-06-10",
+        "gb-2026-10-05"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 1,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Võ Vũ Yến Trang",
+        "Chu Nguyên Chương"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP10",
+      "name": "Chi đoàn Khu phố 10",
+      "shortName": "KP 10",
+      "block": "Khu phố",
+      "leader": "Đặng Hoàng Phát",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Trong tháng 11 năm 2026, Chi đoàn Khu phố 10 tập trung triển khai công tác phối hợp với hệ thống chính trị Khu phố và chuẩn bị các nội dung hoạt động trong thời gian tới, cụ thể: •",
+      "recentAttendees": [
+        "Phạm Thị Phương",
+        "Bùi Đức Thiện",
+        "Đặng Hoàng Phát"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP11",
+      "name": "Chi đoàn Khu phố 11",
+      "shortName": "KP 11",
+      "block": "Khu phố",
+      "leader": "Dương Thị Thanh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "1. Đại hội chi đoàn kp11: số lượng 12 đoàn viên, kinh phí 530.000₫ • 2. Hỗ trợ khám sức khoẻ, cài đặt ap công dân (số 2-3đv)",
+      "recentAttendees": [
+        "Nguyễn Bảo Ngọc",
+        "Nguyễn Duy Tú"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP12",
+      "name": "Chi đoàn Khu phố 12",
+      "shortName": "KP 12",
+      "block": "Khu phố",
+      "leader": "Võ Nhật Minh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 6,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Ngày 15/11 sinh hoạt chi đoàn • Ngày 24/11 tổ chức hoạt động dọn dẹp, giữ gìn vệ sinh công viên Lê Văn Thọ",
+      "recentAttendees": [
+        "Phạm Hoàng Long",
+        "Nguyễn Phạm Đình Phong",
+        "Võ Nhật Minh"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP13",
+      "name": "Chi đoàn Khu phố 13",
+      "shortName": "KP 13",
+      "block": "Khu phố",
+      "leader": "Trần Thị Như Ý",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "30/10/2026 tổ chức ĐHCĐ khu phố 13 với 11 đoàn viên tham gia • Từ ngày 3-11/11, 2 đoàn viên đi cùng cô chú tuyên truyền, tải app CDS, SOS và lấy thông tin người dân đi khám và chưa",
+      "recentAttendees": [
+        "Trần Trọng Nghĩa",
+        "Trần Mình Tiến",
+        "Trần Thị Như Quỳnh"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP14",
+      "name": "Chi đoàn Khu phố 14",
+      "shortName": "KP 14",
+      "block": "Khu phố",
+      "leader": "Nguyễn Trương Duy Thịnh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 6,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Dâng hương tại đài liệt sĩ An Phú Đông với 8 bạn Đoàn viên tham gia",
+      "recentAttendees": [
+        "Phạm Nguyễn Mai Phương",
+        "Nguyễn Trương Duy Thịnh"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP15",
+      "name": "Chi đoàn Khu phố 15",
+      "shortName": "KP 15",
+      "block": "Khu phố",
+      "leader": "Tô Thị Lan Anh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Phối hợp cùng ban điều hành khu phố tổ chức Đại hội Đại đoàn kết khu phố 15 • Phối hợp cùng ban điều hành khu phố thực hiện gian hàng ẩm thực tại hội chợ phường",
+      "recentAttendees": [
+        "Hoàng Vũ Anh Tuấn",
+        "Vũ Thị Xuân Anh",
+        "Tô Thị Lan Anh"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP16",
+      "name": "Chi đoàn Khu phố 16",
+      "shortName": "KP 16",
+      "block": "Khu phố",
+      "leader": "Nguyễn Trần Linh Phương",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Tham gia ngày hội Văn hoá VN  • Hỗ trợ tổ chức ngày Đại đoàn kết dân tộc tại khu phố",
+      "recentAttendees": [
+        "Vũ Hoàng Gia Huy",
+        "Nguyễn Trần Linh Phương"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP17",
+      "name": "Chi đoàn Khu phố 17",
+      "shortName": "KP 17",
+      "block": "Khu phố",
+      "leader": "Nguyễn Hữu Trường Thi",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Đại hội chi đoàn khu phố; ngày hội đại đoàn kết toàn dân; tham dự, tổ chức gian hàng trò chơi hưởng ứng ngày văn hoá Việt Nam; hỗ trợ công tác khám sức khoẻ toàn dân; tham gia ngày",
+      "recentAttendees": [
+        "Lê Anh Đức",
+        "Nguyễn Hữu Trường Thi"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP18",
+      "name": "Chi đoàn Khu phố 18",
+      "shortName": "KP 18",
+      "block": "Khu phố",
+      "leader": "Lê Trung Kiên",
+      "sessionsAttended": [
+        "gb-2026-06-10",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Hỗ trợ tổ chức ngày hội đại đoàn kết  • Tham gia tổ chức gian hàng trò chơi dân gian ngày văn hoá Việt Nam 2026",
+      "recentAttendees": [
+        "Lê Trung Kiên"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP19",
+      "name": "Chi đoàn Khu phố 19",
+      "shortName": "KP 19",
+      "block": "Khu phố",
+      "leader": "Phạm Vũ Minh Anh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-06-10",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "- Kết nạp Đảng cho ĐVƯT ngày 8/11 (5 đoàn viên tham gia)   • - Ra quân hỗ trợ khảo sát tình hình khám sức khoẻ, vận động người dân tham gia khám sức khoẻ và hướng dẫn cài đặt ứng d",
+      "recentAttendees": [
+        "Trần Thuỷ Tiên",
+        "Nguyễn Đình Tấn Phát"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP20",
+      "name": "Chi đoàn Khu phố 20",
+      "shortName": "KP 20",
+      "block": "Khu phố",
+      "leader": "Mai Thị Huyền Trang",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 2,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Vũ Thị Hoài Thư",
+        "Phan Gia Hi",
+        "Mai Thị Huyền Trang"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP21",
+      "name": "Chi đoàn Khu phố 21",
+      "shortName": "KP 21",
+      "block": "Khu phố",
+      "leader": "Trần Văn Tùng",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Huỳnh Trung Tín"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP22",
+      "name": "Chi đoàn Khu phố 22",
+      "shortName": "KP 22",
+      "block": "Khu phố",
+      "leader": "Phạm Hà Trang",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "gb-2026-11-03"
+      ],
+      "totalAttended": 6,
+      "postMergeCount": 3,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Hồ Kim Ngân",
+        "Nguyễn Quang Hùng",
+        "Phạm Hà Trang"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP23",
+      "name": "Chi đoàn Khu phố 23",
+      "shortName": "KP 23",
+      "block": "Khu phố",
+      "leader": "Nguyễn Đặng Thành Phúc",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "gb-2026-11-03",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 7,
+      "postMergeCount": 4,
+      "monthlyReportNov": true,
+      "reportHighlights": "- Tổ chức thực hiện treo đường cờ Tổ quốc (18/11 và 24/11) • - Hỗ trợ Ban Công tác Mặt trận tổ chức ngày hội Đại Đoàn kết toàn dân tộc 15/11",
+      "recentAttendees": [
+        "Huỳnh Nhật Huy",
+        "Dương Hồng Bảo Nghi",
+        "Nguyễn Đặng Thành Phúc"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP24",
+      "name": "Chi đoàn Khu phố 24",
+      "shortName": "KP 24",
+      "block": "Khu phố",
+      "leader": "Cao Đỗ Vinh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "-Ngày 3/11: Họp Giao Ban công tác Đoàn-Hội-Đội. • -Ngày 6/11: Hỗ Trợ Trao Huy Hiệu Đảng Đợt Ngày 7/11/2026.",
+      "recentAttendees": [
+        "Lại Hữu Hoàng Lo g",
+        "Lại Hữu Hoàng Long",
+        "Cao Đỗ Vinh"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP25",
+      "name": "Chi đoàn Khu phố 25",
+      "shortName": "KP 25",
+      "block": "Khu phố",
+      "leader": "Võ Hải Đăng",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-06-10",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 6,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "hỗ trơ khám sức khỏe",
+      "recentAttendees": [
+        "Nguyễn Thị Thanh Thuý",
+        "Võ Hải Đăng"
+      ]
+    },
+    {
+      "code": "TTH.CD.KP26",
+      "name": "Chi đoàn Khu phố 26",
+      "shortName": "KP 26",
+      "block": "Khu phố",
+      "leader": "Lê Thị Xuân Hương",
+      "sessionsAttended": [
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Tham gia hỗ trợ  ngày đại đoàn kết 15/11/2026 • Tham gia hỗ trợ cụm tổ chức gian hàng trò chơi ngày 21/11/2026",
+      "recentAttendees": [
+        "Lê Thị Xuân Hương"
+      ]
+    },
+    {
+      "code": "TTH.CD.MNSC6",
+      "name": "Chi đoàn Trường Mầm non Sơn Ca 6",
+      "shortName": "Mầm non Sơn Ca 6",
+      "block": "Trường học",
+      "leader": "Nguyễn Thị Ngọc Xuân",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "- Tham gia ngày hộ pháp luật hưởng ứng ngày pháp luật viêt nam 9/11  • - Tham gia ngày hội hưởng ứng tuần văn hoá ",
+      "recentAttendees": [
+        "Quách Thị Mỹ Dung",
+        "Nguyễn Thị Ngọc Xuân"
+      ]
+    },
+    {
+      "code": "TTH.CD.MNHD",
+      "name": "Chi đoàn Trường Mầm non Hoa Đào",
+      "shortName": "Mầm non Hoa Đào",
+      "block": "Trường học",
+      "leader": "Lê Công Sự",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "- Tổ chức ngày hội thể dục, thể thao 2026 cho hơn 500 bé học sinh tham gia. • - Tổ chức Hội giảng cho phụ huynh tham dự, mỗi đoàn viên thiết kế tiết dạy ứng dụng chuyển đổi số tron",
+      "recentAttendees": [
+        "Lê Công Sự"
+      ]
+    },
+    {
+      "code": "TTH.CD.MNHM2",
+      "name": "Chi đoàn Trường Mầm non Họa Mi 2",
+      "shortName": "Mầm non Họa Mi 2",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Tổ chức Gian hàng Sân chơi Pháp luật vào ngày hội Pháp Luật 09/11/2026",
+      "recentAttendees": [
+        "Tôn Thị Nga",
+        "Lương Đỗ Phương Vy"
+      ]
+    },
+    {
+      "code": "TTH.CD.MNHMAI2",
+      "name": "Chi đoàn Trường Mầm non Hoa Mai 2",
+      "shortName": "Mầm non Hoa Mai 2",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "đơn vị chi đoàn Hoa Mai 2 đã tổ chức \" Chiến dịch hè sôi động \" số lượng tất cả các bạn đoàn viên. Tổ chức đại hội chi đoàn NK 2026-2027 với sự tham gia tất cả các bạn đoàn viên. T",
+      "recentAttendees": [
+        "Phạm thị phượng",
+        "Phạm Thị Phượng",
+        "Trương Thị Như Ý"
+      ]
+    },
+    {
+      "code": "TTH.CD.MNSM2",
+      "name": "Chi đoàn Trường Mầm non Sao Mai 2",
+      "shortName": "Mầm non Sao Mai 2",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Lê Thị Hồng Thêm",
+        "Huỳnh Mai Vy"
+      ]
+    },
+    {
+      "code": "TTH.CD.MNAK",
+      "name": "Chi đoàn Trường Mầm non Anh Kiệt",
+      "shortName": "Mầm non Anh Kiệt",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    },
+    {
+      "code": "TTH.CD.THLVT",
+      "name": "Chi đoàn Giáo viên Trường Tiểu học Lê Văn Thọ",
+      "shortName": "GV Tiểu học Lê Văn Thọ",
+      "block": "Trường học",
+      "leader": "Nguyễn Thị Huế",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "- Thực hiện chăm lo cho học sinh lớp phổ cập ( kinh phí 2.000.000 đồng ) • - Thực hiện game trực tuyến Kỷ niệm ngày Nhà giáo Việt Nam 20/11",
+      "recentAttendees": [
+        "Nguyễn Thị Huế"
+      ]
+    },
+    {
+      "code": "TTH.CD.THNT",
+      "name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Trãi",
+      "shortName": "GV Tiểu học Nguyễn Trãi",
+      "block": "Trường học",
+      "leader": "Đỗ Khoa Bảo Ngọc",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "- Đã tổ chức sinh hoạt chi đoàn tháng 11 vào ngày 26/11/2026. • - Đã tổ chức hội thi trực tuyến tìm hiểu lịch sử về ngày Nam Kỳ Khởi Nghĩa (23/11/1940 - 23/11/2026) vào ngày 26/11/",
+      "recentAttendees": [
+        "Trần Văn Tuấn",
+        "Đỗ Khoa Bảo Ngọc"
+      ]
+    },
+    {
+      "code": "TTH.CD.THNTB",
+      "name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Thái Bình",
+      "shortName": "GV Tiểu học Nguyễn Thái Bình",
+      "block": "Trường học",
+      "leader": "Nguyễn Lư Hải",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "1.  Sinh hoạt chủ điểm tháng 11 “Ngày Nhà Giáo Việt Nam 20/11”. • 2. Sinh hoạt dưới cờ “Ngày Nhà Giáo Việt Nam 20/11”.",
+      "recentAttendees": [
+        "Nguyễn Lư Hải",
+        "Nguyễn Thị Kim Ngân"
+      ]
+    },
+    {
+      "code": "TTH.CD.THVTS",
+      "name": "Chi đoàn Giáo viên Trường Tiểu học Võ Thị Sáu",
+      "shortName": "GV Tiểu học Võ Thị Sáu",
+      "block": "Trường học",
+      "leader": "Võ Trần Lâm",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Cao Thị Thương",
+        "VÕ TRẦN LÂM"
+      ]
+    },
+    {
+      "code": "TTH.CD.THCSNCT",
+      "name": "Chi đoàn Giáo viên Trường THCS Nguyễn Chí Thanh",
+      "shortName": "GV THCS Nguyễn Chí Thanh",
+      "block": "Trường học",
+      "leader": "Đỗ Đình Đề",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 1,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Nguyễn Anh Thư",
+        "LÊ THỊ BẢO NGỌC"
+      ]
+    },
+    {
+      "code": "TTH.CD.THCSNHI",
+      "name": "Chi đoàn Giáo viên Trường THCS Nguyễn Hiền",
+      "shortName": "GV THCS Nguyễn Hiền",
+      "block": "Trường học",
+      "leader": "Phan Thị Thùy Linh",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 5,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "- Chi đoàn trường THCS Nguyễn Hiền hưởng ứng ngày Văn hoá Việt Nam • - Chi đoàn trường THCS Nguyễn Hiền hỗ trợ hội thu kế hoạch nhỏ",
+      "recentAttendees": [
+        "PHAN THỊ THUỲ LINH"
+      ]
+    },
+    {
+      "code": "TTH.CD.THCSNHU",
+      "name": "Chi đoàn Giáo viên Trường THCS Nguyễn Huệ",
+      "shortName": "GV THCS Nguyễn Huệ",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Tổ chức đại hội chi đoàn: 19 đoàn viên  • Tổ chức trò chơi và quản lý HS ngày hội pháp luật: 6 đoàn viên",
+      "recentAttendees": [
+        "Trần Thế Hoàng Thiên"
+      ]
+    },
+    {
+      "code": "TTH.CD.GVTHPTVTT",
+      "name": "Chi đoàn Giáo viên Trường THPT Võ Trường Toản",
+      "shortName": "GV THPT Võ Trường Toản",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 2,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Nguyễn Hoàng Minh Khôi",
+        "HỒ THỊ THƯ"
+      ]
+    },
+    {
+      "code": "TTH.DT.THPTVTT",
+      "name": "Đoàn Trường THPT Võ Trường Toản",
+      "shortName": "THPT Võ Trường Toản",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "Ban Chấp hành Đoàn trường đã triển khai đồng bộ các tuyến bài tuyên truyền trên trang Fanpage Đoàn trường THPT Võ Trường Toản nhằm giáo dục truyền thống, nâng cao nhận thức chính t",
+      "recentAttendees": [
+        "Ngô Đức Kỳ",
+        "Nguyễn Hoàng Nguyên",
+        "Nguyễn Lê Bảo Ngọc"
+      ]
+    },
+    {
+      "code": "TTH.DT.THPTVA",
+      "name": "Đoàn Trường THPT Việt Âu",
+      "shortName": "THPT Việt Âu",
+      "block": "Trường học",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-09-07",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 2,
+      "monthlyReportNov": true,
+      "reportHighlights": "1. Các hoạt động chào mừng ngày nhà giáo Việt Nam 20/11: Bóng đá, bóng chuyền, kéo co, báo tường, làm video clip tri ân thầy cô, trang trí nón lá, văn nghệ. Số lượng tham gia khoản",
+      "recentAttendees": [
+        "Phạm Anh Tài",
+        "Nguyễn Thị Ngọc Hạnh"
+      ]
+    },
+    {
+      "code": "TTH.CD.TTCUDVC",
+      "name": "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+      "shortName": "Trung tâm Cung ứng dịch vụ công phường",
+      "block": "HCSN - LLVT - DN",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-04-23",
+        "gb-2026-09-07",
+        "gb-2026-10-05"
+      ],
+      "totalAttended": 4,
+      "postMergeCount": 2,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Nguyễn Thị Thu Hiền",
+        "Nguyễn Hùng Vĩ",
+        "Nguyễn Anh Duy"
+      ]
+    },
+    {
+      "code": "TTH.CD.DVCI",
+      "name": "Chi đoàn Công ty TNHH MTV Dịch vụ Công ích Quận 12",
+      "shortName": "Công ty TNHH MTV Dịch vụ Công ích Quận 12",
+      "block": "HCSN - LLVT - DN",
+      "leader": "Nguyễn Hùng Vĩ",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    },
+    {
+      "code": "TTH.CD.BQLDA",
+      "name": "Chi đoàn Ban Quản lý dự án đầu tư xây dựng",
+      "shortName": "Ban Quản lý dự án đầu tư xây dựng",
+      "block": "HCSN - LLVT - DN",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-09-07",
+        "gb-2026-10-05",
+        "bc-thang-11-2026"
+      ],
+      "totalAttended": 3,
+      "postMergeCount": 3,
+      "monthlyReportNov": true,
+      "reportHighlights": "Sinh hoạt chi đoàn định kỳ, 05 (đoàn viên), tham gia hưởng ứng ngày pháp luật Việt Nam - 09/11 năm 2026",
+      "recentAttendees": [
+        "Lê Lý Hùng"
+      ]
+    },
+    {
+      "code": "TTH.CD.QUANSU",
+      "name": "Chi đoàn Quân sự phường Tân Thới Hiệp",
+      "shortName": "Quân sự phường Tân Thới Hiệp",
+      "block": "HCSN - LLVT - DN",
+      "leader": "Nguyễn Huỳnh Đông Phước",
+      "sessionsAttended": [
+        "gb-2026-09-07"
+      ],
+      "totalAttended": 1,
+      "postMergeCount": 1,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "LÊ DUY LONG"
+      ]
+    },
+    {
+      "code": "TTH.CD.CONGAN",
+      "name": "Chi đoàn Công an phường Tân Thới Hiệp",
+      "shortName": "Công an phường Tân Thới Hiệp",
+      "block": "HCSN - LLVT - DN",
+      "leader": "Đinh Công Luận",
+      "sessionsAttended": [
+        "gb-2026-03-17",
+        "gb-2026-09-07"
+      ],
+      "totalAttended": 2,
+      "postMergeCount": 1,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Lâm Sơn Thịnh"
+      ]
+    },
+    {
+      "code": "TTH.DT.THIENLOC",
+      "name": "Đoàn Công ty Cổ phần Giày Thiên Lộc",
+      "shortName": "Công ty Cổ phần Giày Thiên Lộc",
+      "block": "HCSN - LLVT - DN",
+      "leader": "Nguyễn Ngọc Luôn",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    },
+    {
+      "code": "TTH.LD.THNT",
+      "name": "Liên đội Trường Tiểu học Nguyễn Trãi",
+      "shortName": "LĐ Tiểu học Nguyễn Trãi",
+      "block": "Liên đội",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-09-07"
+      ],
+      "totalAttended": 1,
+      "postMergeCount": 1,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Trần Văn Tuấn"
+      ]
+    },
+    {
+      "code": "TTH.LD.THLVT",
+      "name": "Liên đội Trường Tiểu học Lê Văn Thọ",
+      "shortName": "LĐ Tiểu học Lê Văn Thọ",
+      "block": "Liên đội",
+      "leader": "",
+      "sessionsAttended": [
+        "gb-2026-09-07"
+      ],
+      "totalAttended": 1,
+      "postMergeCount": 1,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": [
+        "Hoàng Viết Hoà"
+      ]
+    },
+    {
+      "code": "TTH.LD.THNTB",
+      "name": "Liên đội Trường Tiểu học Nguyễn Thái Bình",
+      "shortName": "LĐ Tiểu học Nguyễn Thái Bình",
+      "block": "Liên đội",
+      "leader": "",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    },
+    {
+      "code": "TTH.LD.THVTS",
+      "name": "Liên đội Trường Tiểu học Võ Thị Sáu",
+      "shortName": "LĐ Tiểu học Võ Thị Sáu",
+      "block": "Liên đội",
+      "leader": "",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    },
+    {
+      "code": "TTH.LD.THCSNHI",
+      "name": "Liên đội Trường THCS Nguyễn Hiền",
+      "shortName": "LĐ THCS Nguyễn Hiền",
+      "block": "Liên đội",
+      "leader": "",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    },
+    {
+      "code": "TTH.LD.THCSNHU",
+      "name": "Liên đội Trường THCS Nguyễn Huệ",
+      "shortName": "LĐ THCS Nguyễn Huệ",
+      "block": "Liên đội",
+      "leader": "",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    },
+    {
+      "code": "TTH.LD.THCSNCT",
+      "name": "Liên đội Trường THCS Nguyễn Chí Thanh",
+      "shortName": "LĐ THCS Nguyễn Chí Thanh",
+      "block": "Liên đội",
+      "leader": "",
+      "sessionsAttended": [],
+      "totalAttended": 0,
+      "postMergeCount": 0,
+      "monthlyReportNov": false,
+      "reportHighlights": "",
+      "recentAttendees": []
+    }
+  ]
+}

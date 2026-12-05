@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
-  Calendar,
   MapPin,
   FileText,
   Users,
@@ -19,7 +18,6 @@ import {
   LogOut,
   ChevronRight,
   Sparkles,
-  BarChart3,
   Clock,
   Maximize2,
   Minimize2,
@@ -31,7 +29,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   Info,
-  GitFork,
   Trophy,
   Gavel,
   MessageCircleHeart,
@@ -62,7 +59,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   {
     id: 'dashboard',
-    label: 'Tổng quan',
+    label: 'Tổng quan & Điểm danh 2026',
     href: '/dashboard',
     icon: LayoutDashboard,
     roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
@@ -70,49 +67,17 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'events',
-    label: 'Lịch công khai & Sự kiện',
-    href: '/dashboard#events',
-    icon: Calendar,
+    label: 'Sự kiện & Đếm ngược QR',
+    href: '/events',
+    icon: QrCode,
     roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'ready',
-  },
-  {
-    id: 'map',
-    label: 'Bản đồ số địa bàn',
-    href: '/map',
-    icon: MapPin,
-    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'ready',
-  },
-  {
-    id: 'documents',
-    label: 'Văn bản & NĐ 30/2020',
-    href: '/documents',
-    icon: FileText,
-    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'ready',
-  },
-  {
-    id: 'units',
-    label: 'Tổ chức & Đơn vị',
-    href: '/units',
-    icon: Users,
-    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'ready',
-  },
-  {
-    id: 'orgchart',
-    label: 'Sơ đồ Bộ máy & Avatar',
-    href: '/units?tab=leadership',
-    icon: GitFork,
-    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
     phase: 'ready',
   },
   {
     id: 'tasks',
-    label: 'Hoạt động, Thi đua & Thiện nguyện',
+    label: 'Hoạt động & Duyệt minh chứng',
     href: '/tasks',
-    icon: Trophy,
+    icon: CheckSquare,
     roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
     phase: 'ready',
   },
@@ -125,11 +90,11 @@ const NAV_ITEMS: NavItem[] = [
     phase: 'ready',
   },
   {
-    id: 'events',
-    label: 'Sự kiện, QR & Đăng ký',
-    href: '/events',
-    icon: QrCode,
-    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    id: 'units',
+    label: 'Tổ chức & Bộ máy (55 ĐV)',
+    href: '/units',
+    icon: Users,
+    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
     phase: 'ready',
   },
   {
@@ -149,27 +114,27 @@ const NAV_ITEMS: NavItem[] = [
     phase: 'ready',
   },
   {
+    id: 'map',
+    label: 'Bản đồ số địa bàn',
+    href: '/map',
+    icon: MapPin,
+    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
+  },
+  {
+    id: 'documents',
+    label: 'Văn bản & NĐ 30/2020',
+    href: '/documents',
+    icon: FileText,
+    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
+  },
+  {
     id: 'governance',
-    label: 'Biểu quyết & Điều lệ XIII',
+    label: 'Biểu quyết & Giám sát UBKT',
     href: '/governance',
     icon: Gavel,
     roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'ready',
-  },
-  {
-    id: 'approvals',
-    label: 'Phê duyệt minh chứng',
-    href: '/tasks?tab=tasks',
-    icon: CheckSquare,
-    roles: ['BTV', 'TT'],
-    phase: 'ready',
-  },
-  {
-    id: 'inspection',
-    label: 'Kiểm tra & Giám sát UBKT',
-    href: '/governance?tab=ubkt',
-    icon: ShieldCheck,
-    roles: ['UBKT', 'BTV', 'TT'],
     phase: 'ready',
   },
   {
@@ -183,9 +148,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const MOBILE_QUICK_TABS = [
-  { id: 'top', label: 'Tổng quan', href: '/dashboard#top', icon: LayoutDashboard },
-  { id: 'kpi', label: 'Chỉ tiêu', href: '/dashboard#kpi', icon: BarChart3 },
-  { id: 'events', label: 'Sự kiện', href: '/dashboard#events', icon: Calendar },
+  { id: 'top', label: 'Tổng quan', href: '/dashboard', icon: LayoutDashboard },
+  { id: 'events', label: 'Sự kiện QR', href: '/events', icon: QrCode },
+  { id: 'feed', label: 'Mạng XH', href: '/feed', icon: MessageCircleHeart },
   { id: 'map', label: 'Bản đồ', href: '/map', icon: MapPin },
   { id: 'documents', label: 'Văn bản', href: '/documents', icon: FileText },
 ];
@@ -959,16 +924,48 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
           ) : (
             <div className="grid grid-cols-5">
               <Link
-                href="/dashboard#top"
+                href="/dashboard"
                 onClick={() => setActiveMobileTab('top')}
                 className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  pathname === '/dashboard' && activeMobileTab !== 'events'
+                  pathname === '/dashboard'
                     ? 'text-[#0056A3] font-semibold'
                     : 'text-gray-500'
                 }`}
               >
                 <LayoutDashboard className="h-5 w-5" />
                 <span>Tổng quan</span>
+              </Link>
+              <Link
+                href="/events"
+                onClick={() => setActiveMobileTab('events')}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  pathname.startsWith('/events')
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <QrCode className="h-5 w-5" />
+                <span>Sự kiện QR</span>
+              </Link>
+              <Link
+                href="/tasks?tab=tracking"
+                onClick={() => setActiveMobileTab('tasks')}
+                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  pathname.startsWith('/tasks')
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <div className="relative">
+                  <CheckSquare className="h-5 w-5" />
+                  {(currentRole === 'TT' || currentRole === 'BTV') &&
+                    pendingSubmissionsCount > 0 && (
+                      <span className="absolute -right-2 -top-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">
+                        {pendingSubmissionsCount}
+                      </span>
+                    )}
+                </div>
+                <span>Điểm danh</span>
               </Link>
               <Link
                 href="/feed"
@@ -981,38 +978,6 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
               >
                 <MessageCircleHeart className="h-5 w-5" />
                 <span>Mạng XH</span>
-              </Link>
-              <Link
-                href="/tasks?tab=tracking"
-                onClick={() => setActiveMobileTab('tasks')}
-                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  pathname.startsWith('/tasks')
-                    ? 'text-[#0056A3] font-semibold'
-                    : 'text-gray-500'
-                }`}
-              >
-                <div className="relative">
-                  <Trophy className="h-5 w-5" />
-                  {(currentRole === 'TT' || currentRole === 'BTV') &&
-                    pendingSubmissionsCount > 0 && (
-                      <span className="absolute -right-2 -top-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">
-                        {pendingSubmissionsCount}
-                      </span>
-                    )}
-                </div>
-                <span>Thi đua</span>
-              </Link>
-              <Link
-                href="/units"
-                onClick={() => setActiveMobileTab('units')}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  pathname.startsWith('/units')
-                    ? 'text-[#0056A3] font-semibold'
-                    : 'text-gray-500'
-                }`}
-              >
-                <Users className="h-5 w-5" />
-                <span>Đơn vị</span>
               </Link>
               <button
                 type="button"
