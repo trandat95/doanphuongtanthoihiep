@@ -5,6 +5,9 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import type {
   CharityGalleryItemM4,
   GovernanceRecordM4,
+  SocialPostComment,
+  SocialPostLike,
+  SocialPostM4,
   TaskItemM4,
   TaskSubmissionM4,
   UnitOnboardingM4,
@@ -145,6 +148,7 @@ interface M4State {
   gallery: CharityGalleryItemM4[];
   onboardingMap: Record<string, UnitOnboardingM4>;
   governanceRecords: GovernanceRecordM4[];
+  socialPosts: SocialPostM4[];
   m4Hydrated: boolean;
   m4Syncing: boolean;
   hydrateFromNhost: (force?: boolean) => Promise<void>;
@@ -155,6 +159,10 @@ interface M4State {
   deleteGalleryItem: (id: string) => void;
   upsertOnboarding: (record: UnitOnboardingM4) => void;
   upsertGovernance: (record: GovernanceRecordM4) => void;
+  upsertSocialPost: (post: SocialPostM4) => void;
+  deleteSocialPost: (id: string) => void;
+  toggleLikeSocialPost: (postId: string, actor: SocialPostLike) => void;
+  addCommentSocialPost: (postId: string, comment: SocialPostComment) => void;
 }
 
 let inFlightM4Hydration: Promise<void> | null = null;
@@ -186,6 +194,7 @@ export const useM4Store = create<M4State>()(
       gallery: SEED_GALLERY,
       onboardingMap: {},
       governanceRecords: [],
+      socialPosts: [],
       m4Hydrated: false,
       m4Syncing: false,
       hydrateFromNhost: async (force = false) => {
@@ -204,6 +213,7 @@ export const useM4Store = create<M4State>()(
               gallery?: CharityGalleryItemM4[];
               onboardingMap?: Record<string, UnitOnboardingM4>;
               governanceRecords?: GovernanceRecordM4[];
+              socialPosts?: SocialPostM4[];
             };
             if (res.ok && data.source === 'nhost') {
               set({
@@ -213,6 +223,7 @@ export const useM4Store = create<M4State>()(
                   data.gallery && data.gallery.length > 0 ? data.gallery : get().gallery,
                 onboardingMap: data.onboardingMap ?? {},
                 governanceRecords: data.governanceRecords ?? [],
+                socialPosts: data.socialPosts ?? [],
                 m4Hydrated: true,
                 m4Syncing: false,
               });
@@ -293,6 +304,48 @@ export const useM4Store = create<M4State>()(
         });
         void syncM4({ action: 'upsert_governance', record }, set);
       },
+      upsertSocialPost: (post) => {
+        set((state) => {
+          const exists = state.socialPosts.some((p) => p.id === post.id);
+          return {
+            socialPosts: exists
+              ? state.socialPosts.map((p) => (p.id === post.id ? post : p))
+              : [post, ...state.socialPosts],
+          };
+        });
+        void syncM4({ action: 'upsert_social_post', post }, set);
+      },
+      deleteSocialPost: (id) => {
+        set((state) => ({
+          socialPosts: state.socialPosts.filter((p) => p.id !== id),
+        }));
+        void syncM4({ action: 'delete_social_post', id }, set);
+      },
+      toggleLikeSocialPost: (postId, actor) => {
+        const target = get().socialPosts.find((p) => p.id === postId);
+        if (!target) return;
+        const alreadyLiked = target.likes.some(
+          (l) => l.code.toUpperCase() === actor.code.toUpperCase()
+        );
+        const updatedPost: SocialPostM4 = {
+          ...target,
+          likes: alreadyLiked
+            ? target.likes.filter((l) => l.code.toUpperCase() !== actor.code.toUpperCase())
+            : [...target.likes, actor],
+          updated_at: new Date().toISOString(),
+        };
+        get().upsertSocialPost(updatedPost);
+      },
+      addCommentSocialPost: (postId, comment) => {
+        const target = get().socialPosts.find((p) => p.id === postId);
+        if (!target) return;
+        const updatedPost: SocialPostM4 = {
+          ...target,
+          comments: [...target.comments, comment],
+          updated_at: new Date().toISOString(),
+        };
+        get().upsertSocialPost(updatedPost);
+      },
     }),
     {
       name: 'tth-youth-m4-v1',
@@ -303,6 +356,7 @@ export const useM4Store = create<M4State>()(
         gallery: state.gallery,
         onboardingMap: state.onboardingMap,
         governanceRecords: state.governanceRecords,
+        socialPosts: state.socialPosts,
       }),
     }
   )

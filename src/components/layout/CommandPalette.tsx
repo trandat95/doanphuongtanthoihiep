@@ -103,6 +103,14 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         href: '/map',
       },
       {
+        id: 'shortcut-feed',
+        category: 'Lối tắt',
+        title: 'Mạng xã hội Chi đoàn (Đăng bài, Thả tim & Bình luận)',
+        subtitle: 'Không gian giao lưu hoạt động giữa 55 Chi đoàn & Liên đội',
+        searchKeywords: 'mang xa hoi chi doan dang bai like comment binh luan feed',
+        href: '/feed',
+      },
+      {
         id: 'shortcut-tasks-emulation',
         category: 'Lối tắt',
         title: 'Thi đua 55 Chi đoàn & Ma trận Tham gia Hoạt động',

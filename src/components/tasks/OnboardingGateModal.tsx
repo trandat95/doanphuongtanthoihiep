@@ -122,7 +122,7 @@ export default function OnboardingGateModal({
     m4Hydrated &&
     pathname !== '/login' &&
     pathname !== '/unit-card' &&
-    (!isAlreadyOnboarded || manualOpen);
+    manualOpen;
 
   const [secretaryName, setSecretaryName] = useState('');
   const [secretaryPhone, setSecretaryPhone] = useState('');
@@ -280,7 +280,9 @@ export default function OnboardingGateModal({
             </div>
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-1">
-                {isAlreadyOnboarded ? 'Cập nhật hồ sơ đơn vị' : 'Cổng Onboarding Bắt buộc • Điều lệ XIII'}
+                {isAlreadyOnboarded
+                  ? 'Cập nhật / Bổ sung hồ sơ đơn vị'
+                  : 'Hồ sơ Onboarding đơn vị (Có thể bổ sung sau)'}
               </span>
               <h2 id="onboarding-gate-title" className="text-lg font-bold leading-snug">
                 Khai báo Tổ chức & Nhân sự — {unitName}
@@ -291,7 +293,7 @@ export default function OnboardingGateModal({
             </div>
           </div>
 
-          {isAlreadyOnboarded && onCloseManual && (
+          {onCloseManual && (
             <button
               type="button"
               onClick={onCloseManual}
@@ -572,21 +574,32 @@ export default function OnboardingGateModal({
           <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200">
             <p className="text-xs text-slate-500">
               {isAlreadyOnboarded
-                ? `Đã cập nhật lần cuối: ${existingOnboarding?.updated_at?.slice(0, 10) || 'Hôm nay'}`
-                : 'Sau khi hoàn tất, cổng hệ thống sẽ mở khóa toàn bộ chức năng cho đơn vị.'}
+                ? `Đã cập nhật lần cuối: ${existingOnboarding?.updated_at?.slice(0, 10) || 'Hôm nay'} (Có thể chỉnh sửa bổ sung bất kỳ lúc nào)`
+                : 'Không bắt buộc hoàn tất ngay — bạn có thể lưu tạm hoặc bấm "Bổ sung sau".'}
             </p>
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0056A3] text-white text-sm font-semibold hover:bg-[#004482] disabled:opacity-60 shadow-sm"
-            >
-              <CheckCircle2 className="w-4 h-4" />
-              {saving
-                ? 'Đang đồng bộ Nhost...'
-                : isAlreadyOnboarded
-                  ? 'Lưu cập nhật hồ sơ'
-                  : 'Hoàn tất Onboarding & Mở khóa'}
-            </button>
+            <div className="flex items-center gap-2">
+              {onCloseManual && (
+                <button
+                  type="button"
+                  onClick={onCloseManual}
+                  className="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  Bổ sung sau
+                </button>
+              )}
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0056A3] text-white text-sm font-semibold hover:bg-[#004482] disabled:opacity-60 shadow-sm"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                {saving
+                  ? 'Đang đồng bộ Nhost...'
+                  : isAlreadyOnboarded
+                    ? 'Lưu cập nhật hồ sơ'
+                    : 'Lưu hồ sơ Onboarding'}
+              </button>
+            </div>
           </div>
         </form>
       </div>

@@ -130,3 +130,42 @@ export interface GovernanceRecordM4 {
   created_by?: string;
   updated_at?: string;
 }
+
+export interface SocialPostLike {
+  code: string;
+  name: string;
+}
+
+export interface SocialPostComment {
+  id: string;
+  authorCode: string;
+  authorName: string;
+  authorRole: string;
+  content: string;
+  createdAt: string;
+}
+
+export type SocialPostCategory =
+  | 'Hoạt động Chi đoàn'
+  | 'Thiện nguyện - An sinh'
+  | 'Chuyển đổi số'
+  | 'Gương sáng ĐVTN'
+  | 'Truyền thống & Văn hóa';
+
+export interface SocialPostM4 {
+  id: string;
+  author_code: string;
+  author_name: string;
+  author_unit: string;
+  author_role: string;
+  category: SocialPostCategory;
+  title: string;
+  content: string;
+  image_url?: string;
+  location?: string;
+  likes: SocialPostLike[];
+  comments: SocialPostComment[];
+  is_pinned?: boolean;
+  created_at: string;
+  updated_at?: string;
+}

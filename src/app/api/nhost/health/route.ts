@@ -15,6 +15,7 @@ interface HealthAggregateResult {
   task_submissions_m4_aggregate: { aggregate: { count: number } };
   charity_gallery_m4_aggregate: { aggregate: { count: number } };
   governance_m4_aggregate: { aggregate: { count: number } };
+  social_posts_m4_aggregate: { aggregate: { count: number } };
 }
 
 export async function GET() {
@@ -46,6 +47,7 @@ export async function GET() {
         task_submissions_m4_aggregate { aggregate { count } }
         charity_gallery_m4_aggregate { aggregate { count } }
         governance_m4_aggregate { aggregate { count } }
+        social_posts_m4_aggregate { aggregate { count } }
       }
     `);
 
@@ -67,6 +69,7 @@ export async function GET() {
         task_submissions_m4: data.task_submissions_m4_aggregate.aggregate.count,
         charity_gallery_m4: data.charity_gallery_m4_aggregate.aggregate.count,
         governance_m4: data.governance_m4_aggregate.aggregate.count,
+        social_posts_m4: data.social_posts_m4_aggregate.aggregate.count,
       },
       checkedAt: new Date().toISOString(),
     });

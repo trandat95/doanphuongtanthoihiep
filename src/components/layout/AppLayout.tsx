@@ -34,6 +34,7 @@ import {
   GitFork,
   Trophy,
   Gavel,
+  MessageCircleHeart,
 } from 'lucide-react';
 import CommandPalette from '@/components/layout/CommandPalette';
 import OnboardingGateModal from '@/components/tasks/OnboardingGateModal';
@@ -112,6 +113,14 @@ const NAV_ITEMS: NavItem[] = [
     phase: 'ready',
   },
   {
+    id: 'feed',
+    label: 'Mạng xã hội Chi đoàn',
+    href: '/feed',
+    icon: MessageCircleHeart,
+    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
+  },
+  {
     id: 'governance',
     label: 'Biểu quyết & Điều lệ XIII',
     href: '/governance',
@@ -175,6 +184,8 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const { paidUnitDues, dbSource, dbRegion, dbSyncing, hydrateFromNhost } = useUnitsStore();
   const hydrateM3 = useM3Store((s) => s.hydrateFromNhost);
   const hydrateM4 = useM4Store((s) => s.hydrateFromNhost);
+  const onboardingMap = useM4Store((s) => s.onboardingMap);
+  const m4Hydrated = useM4Store((s) => s.m4Hydrated);
   const pendingSubmissionsCount = useM4Store(
     (s) => s.submissions.filter((sub) => sub.status === 'Chờ duyệt').length
   );
@@ -184,6 +195,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const [profileOpen, setProfileOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [onboardingManualOpen, setOnboardingManualOpen] = useState(false);
+  const [onboardingWarningDismissed, setOnboardingWarningDismissed] = useState(false);
   const [phase2Toast, setPhase2Toast] = useState<string | null>(null);
   const [nowText, setNowText] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -346,6 +358,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             (item.id === 'documents' && pathname.startsWith('/documents')) ||
             (item.id === 'map' && pathname.startsWith('/map')) ||
             (item.id === 'tasks' && pathname.startsWith('/tasks')) ||
+            (item.id === 'feed' && pathname.startsWith('/feed')) ||
             (item.id === 'governance' && pathname.startsWith('/governance'));
           return (
             <Link
@@ -639,7 +652,9 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                         {user?.name ?? 'Khách tham quan'}
                       </p>
                       <p className="text-[11px] font-semibold text-[#0056A3]">
-                        {user?.roleName ?? 'Khách xem công khai'} ({user?.code ?? 'GUEST'})
+                        {(currentRole === 'TT' || currentRole === 'BTV')
+                          ? `Quản lý Vận hành • ${user?.code}`
+                          : `${user?.roleName ?? 'Khách xem công khai'} (${user?.code ?? 'GUEST'})`}
                       </p>
                     </div>
                     <button
@@ -683,11 +698,14 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                       <RefreshCw className="h-3 w-3 text-[#0056A3]" />
                       <span>Đổi nhanh góc nhìn vai trò:</span>
                     </p>
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <div className="grid grid-cols-2 gap-1.5">
                       {[
-                        { code: 'btv_01', label: 'TT (Lộc)' },
-                        { code: 'TTH.CD.KP01', label: 'CĐ KP01' },
-                        { code: 'TTH.LD.THNT', label: 'LĐ THNT' },
+                        { code: 'TTH.PBT.DU', label: 'PBT TT Đảng ủy' },
+                        { code: 'btv_01', label: 'Bí thư ĐP (Lộc)' },
+                        { code: 'btv_04', label: 'Ban Thường vụ' },
+                        { code: 'TTH.CD.KP01', label: 'Chi đoàn KP01' },
+                        { code: 'TTH.LD.THNT', label: 'Liên đội THNT' },
+                        { code: 'TTH.UBKT.01', label: 'Ủy ban Kiểm tra' },
                       ].map((item) => (
                         <button
                           key={item.code}
@@ -778,7 +796,44 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
         )}
 
         {/* Main Content (Extra bottom padding on mobile for bottom nav bar) */}
-        <main className="flex-1 p-3.5 pb-24 sm:p-6 lg:p-8 lg:pb-8 flex flex-col">
+        <main className="flex-1 p-3 pb-24 sm:p-6 lg:p-8 lg:pb-8 flex flex-col">
+          {/* Non-blocking Onboarding Warning Banner for CD / LD */}
+          {m4Hydrated &&
+            (currentRole === 'CD' || currentRole === 'LD') &&
+            user?.code &&
+            !onboardingMap[user.code]?.is_onboarded &&
+            !onboardingWarningDismissed && (
+              <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 sm:px-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5 text-xs text-amber-900">
+                  <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold">
+                      Lưu ý Điều lệ XIII: Đơn vị chưa hoàn tất hồ sơ Onboarding ({user.code})
+                    </p>
+                    <p className="text-[11px] text-amber-800/90 mt-0.5">
+                      Bạn vẫn sử dụng toàn bộ hệ thống bình thường. Hãy bổ sung/cập nhật thông tin Bí thư, quân số ĐV và BCH Chi đoàn khi thuận tiện.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setOnboardingWarningDismissed(true)}
+                    className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                  >
+                    Để sau
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOnboardingManualOpen(true)}
+                    className="rounded-xl bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-amber-700"
+                  >
+                    Bổ sung ngay
+                  </button>
+                </div>
+              </div>
+            )}
+
           <div className="flex-1">{children}</div>
 
           {/* Standard Administrative Footer */}
@@ -855,16 +910,16 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                 <span>Tổng quan</span>
               </Link>
               <Link
-                href="/units"
-                onClick={() => setActiveMobileTab('units')}
+                href="/feed"
+                onClick={() => setActiveMobileTab('feed')}
                 className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  pathname.startsWith('/units') && activeMobileTab !== 'dues'
+                  pathname.startsWith('/feed')
                     ? 'text-[#0056A3] font-semibold'
                     : 'text-gray-500'
                 }`}
               >
-                <Users className="h-5 w-5" />
-                <span>Đơn vị</span>
+                <MessageCircleHeart className="h-5 w-5" />
+                <span>Mạng XH</span>
               </Link>
               <Link
                 href="/tasks?tab=tracking"
@@ -887,16 +942,16 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                 <span>Thi đua</span>
               </Link>
               <Link
-                href="/dashboard#events"
-                onClick={() => setActiveMobileTab('events')}
+                href="/units"
+                onClick={() => setActiveMobileTab('units')}
                 className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  pathname === '/dashboard' && activeMobileTab === 'events'
+                  pathname.startsWith('/units')
                     ? 'text-[#0056A3] font-semibold'
                     : 'text-gray-500'
                 }`}
               >
-                <Calendar className="h-5 w-5" />
-                <span>Sự kiện</span>
+                <Users className="h-5 w-5" />
+                <span>Đơn vị</span>
               </Link>
               <button
                 type="button"

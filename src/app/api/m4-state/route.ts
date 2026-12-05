@@ -7,6 +7,10 @@ import type {
   GeofenceStatus,
   GovernanceKind,
   GovernanceRecordM4,
+  SocialPostCategory,
+  SocialPostComment,
+  SocialPostLike,
+  SocialPostM4,
   SubBranchDeclarantEntry,
   SubmissionStatus,
   TaskCategory,
@@ -110,6 +114,23 @@ interface M4QueryResult {
     created_by: string | null;
     updated_at: string;
   }>;
+  social_posts_m4: Array<{
+    id: string;
+    author_code: string;
+    author_name: string;
+    author_unit: string;
+    author_role: string;
+    category: string;
+    title: string;
+    content: string;
+    image_url: string | null;
+    location: string | null;
+    likes_json: string;
+    comments_json: string;
+    is_pinned: boolean;
+    created_at: string;
+    updated_at: string;
+  }>;
 }
 
 export async function GET() {
@@ -205,6 +226,23 @@ export async function GET() {
           unit_code
           payload_json
           created_by
+          updated_at
+        }
+        social_posts_m4(order_by: [{ is_pinned: desc }, { created_at: desc }]) {
+          id
+          author_code
+          author_name
+          author_unit
+          author_role
+          category
+          title
+          content
+          image_url
+          location
+          likes_json
+          comments_json
+          is_pinned
+          created_at
           updated_at
         }
       }
@@ -312,6 +350,24 @@ export async function GET() {
       updated_at: g.updated_at,
     }));
 
+    const socialPosts: SocialPostM4[] = (data.social_posts_m4 || []).map((p) => ({
+      id: p.id,
+      author_code: p.author_code,
+      author_name: p.author_name,
+      author_unit: p.author_unit,
+      author_role: p.author_role,
+      category: (p.category as SocialPostCategory) || 'Hoạt động Chi đoàn',
+      title: p.title,
+      content: p.content,
+      image_url: p.image_url || undefined,
+      location: p.location || undefined,
+      likes: safeJsonParse<SocialPostLike[]>(p.likes_json, []),
+      comments: safeJsonParse<SocialPostComment[]>(p.comments_json, []),
+      is_pinned: Boolean(p.is_pinned),
+      created_at: p.created_at,
+      updated_at: p.updated_at,
+    }));
+
     return NextResponse.json({
       source: 'nhost',
       configured: true,
@@ -321,6 +377,7 @@ export async function GET() {
       gallery,
       onboardingMap,
       governanceRecords,
+      socialPosts,
       syncedAt: new Date().toISOString(),
     });
   } catch (error) {
@@ -343,7 +400,9 @@ type M4Payload =
   | { action: 'upsert_gallery_item'; item: CharityGalleryItemM4 }
   | { action: 'delete_gallery_item'; id: string }
   | { action: 'upsert_onboarding'; record: UnitOnboardingM4 }
-  | { action: 'upsert_governance'; record: GovernanceRecordM4 };
+  | { action: 'upsert_governance'; record: GovernanceRecordM4 }
+  | { action: 'upsert_social_post'; post: SocialPostM4 }
+  | { action: 'delete_social_post'; id: string };
 
 export async function POST(req: NextRequest) {
   const config = getNhostConfig();
@@ -567,6 +626,55 @@ export async function POST(req: NextRequest) {
               updated_at: nowIso,
             },
           }
+        );
+        return NextResponse.json({ ok: true, persisted: 'nhost' });
+      }
+
+      case 'upsert_social_post': {
+        const p = body.post;
+        await nhostGraphql(
+          `mutation UpsertSocialPost($object: social_posts_m4_insert_input!) {
+            insert_social_posts_m4_one(
+              object: $object,
+              on_conflict: {
+                constraint: social_posts_m4_pkey,
+                update_columns: [
+                  author_code, author_name, author_unit, author_role,
+                  category, title, content, image_url, location,
+                  likes_json, comments_json, is_pinned, updated_at
+                ]
+              }
+            ) { id }
+          }`,
+          {
+            object: {
+              id: p.id,
+              author_code: p.author_code,
+              author_name: p.author_name,
+              author_unit: p.author_unit,
+              author_role: p.author_role,
+              category: p.category,
+              title: p.title,
+              content: p.content,
+              image_url: p.image_url || null,
+              location: p.location || null,
+              likes_json: JSON.stringify(p.likes || []),
+              comments_json: JSON.stringify(p.comments || []),
+              is_pinned: Boolean(p.is_pinned),
+              created_at: p.created_at || nowIso,
+              updated_at: nowIso,
+            },
+          }
+        );
+        return NextResponse.json({ ok: true, persisted: 'nhost' });
+      }
+
+      case 'delete_social_post': {
+        await nhostGraphql(
+          `mutation DeleteSocialPost($id: String!) {
+            delete_social_posts_m4_by_pk(id: $id) { id }
+          }`,
+          { id: body.id }
         );
         return NextResponse.json({ ok: true, persisted: 'nhost' });
       }

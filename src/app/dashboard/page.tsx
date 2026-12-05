@@ -95,7 +95,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const { user, isAuthenticated, hasHydrated } = useAuthStore();
   const { paidUnitDues, unitOverrides } = useUnitsStore();
-  const { tasks, submissions, gallery } = useM4Store();
+  const { tasks, submissions, gallery, socialPosts } = useM4Store();
   const { showToast } = useToastStore();
   const [selectedMapCategory, setSelectedMapCategory] = useState<string>('Tất cả');
   const [expandedEvents, setExpandedEvents] = useState<Record<string, boolean>>({});
@@ -617,7 +617,7 @@ export default function DashboardPage() {
                 <div className="flex items-center gap-2">
                   <Trophy className="h-4 w-4 text-[#0056A3]" />
                   <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-[#0056A3]">
-                    Điều hành High-level (Thường trực & Ban Thường vụ)
+                    Điều hành High-level (Quản lý Vận hành — Phó Bí thư TT ĐU, Bí thư ĐP & BTV)
                   </h3>
                 </div>
                 <span className="text-[11px] font-medium text-sky-800">
@@ -1537,6 +1537,57 @@ export default function DashboardPage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* Chi đoàn Social Feed Preview */}
+        <section className="rounded-2xl border border-gray-200/80 bg-white p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <MessageSquare className="h-5 w-5 text-[#0056A3]" />
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                  Mạng xã hội Chi đoàn — Tin mới & Tương tác ({socialPosts.length} bài)
+                </h3>
+                <p className="text-xs text-gray-500">
+                  Các Chi đoàn đăng ảnh hoạt động, giao lưu thả tim & bình luận trực tiếp
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/feed"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#004482]"
+            >
+              <span>Mở Mạng xã hội & Đăng bài</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {socialPosts.slice(0, 3).map((post) => (
+              <Link
+                key={post.id}
+                href="/feed"
+                className="group rounded-xl border border-gray-200 bg-slate-50/60 p-3.5 hover:border-[#0056A3]/40 hover:bg-sky-50/40 transition-all flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-bold text-[#0056A3] truncate">{post.author_unit}</span>
+                    <span className="rounded-full bg-white px-2 py-0.5 border border-gray-200 text-[10px] font-semibold text-gray-600 shrink-0">
+                      {post.category}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#0056A3]">
+                    {post.title}
+                  </p>
+                  <p className="text-xs text-gray-600 line-clamp-2">{post.content}</p>
+                </div>
+                <div className="flex items-center justify-between border-t border-gray-200/70 pt-2 text-[11px] font-semibold text-gray-600">
+                  <span>❤️ {post.likes.length} thích</span>
+                  <span>💬 {post.comments.length} bình luận</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 

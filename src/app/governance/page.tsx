@@ -541,7 +541,94 @@ function GovernancePageInner() {
                   </div>
                 )}
 
-                <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                {/* Mobile Cards for 15 BCH Members */}
+                <div className="space-y-2.5 md:hidden">
+                  {bchMembers.map((member, index) => {
+                    const isDanger = member.consecutiveAbsences >= 3;
+                    return (
+                      <div
+                        key={member.id}
+                        className={`rounded-xl border p-3.5 space-y-2.5 ${
+                          isDanger
+                            ? 'border-rose-300 bg-rose-50/70'
+                            : 'border-slate-200 bg-white'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-bold text-slate-900">
+                              {index + 1}. {member.name}
+                            </p>
+                            <p className="text-xs text-slate-600">{member.role}</p>
+                          </div>
+                          {isDanger && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shrink-0">
+                              <AlertTriangle className="w-3 h-3" />
+                              Vắng ≥ 3 kỳ
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                          <button
+                            type="button"
+                            disabled={!canManageBch}
+                            onClick={() =>
+                              void handleToggleBchMember(member.id, {
+                                present: !member.present,
+                                consecutiveAbsences: member.present
+                                  ? member.consecutiveAbsences + 1
+                                  : 0,
+                              })
+                            }
+                            className={`min-h-[40px] flex-1 rounded-xl text-xs font-bold border ${
+                              member.present
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-rose-50 text-rose-700 border-rose-200'
+                            } disabled:opacity-60`}
+                          >
+                            {member.present ? '✓ Có mặt kỳ này' : '✕ Vắng mặt'}
+                          </button>
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                            <span>{member.consecutiveAbsences} kỳ vắng</span>
+                            {canManageBch && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void handleToggleBchMember(member.id, {
+                                      consecutiveAbsences: Math.max(
+                                        0,
+                                        member.consecutiveAbsences - 1
+                                      ),
+                                    })
+                                  }
+                                  className="h-9 w-9 rounded-lg border border-slate-300 bg-white font-bold"
+                                >
+                                  -
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void handleToggleBchMember(member.id, {
+                                      present: false,
+                                      consecutiveAbsences: member.consecutiveAbsences + 1,
+                                    })
+                                  }
+                                  className="h-9 w-9 rounded-lg border border-slate-300 bg-white font-bold"
+                                >
+                                  +
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden md:block overflow-x-auto border border-slate-200 rounded-xl">
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
                     <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                       <tr>
