@@ -17,6 +17,8 @@ interface AuthState {
   hasHydrated: boolean;
   setHasHydrated: (state: boolean) => void;
   login: (identifier: string) => LoginResult;
+  loginWithPassword: (identifier: string, password: string) => Promise<LoginResult>;
+  clearMustChangePassword: () => void;
   loginAsGuest: () => AuthUser;
   logout: () => void;
 }
@@ -61,18 +63,55 @@ export function resolveAccountByIdentifier(rawInput: string): AuthUser | null {
     upper === 'TTH.PBT.DU' ||
     upper === 'PBT_DANGUY' ||
     upper === 'PBT.DU' ||
+    lower === 'pbttt' ||
     lower === 'phobithu_danguy'
   ) {
     return buildUser(
-      'TTH.PBT.DU',
+      'pbttt',
       'TTH.PBT.DU',
       'Phó Bí thư Thường trực Đảng ủy phường',
       'TT',
       'Phó Bí thư Thường trực Đảng ủy — Quản lý Vận hành',
       {
+        username: 'pbttt',
         unitName: db.metadata.organization,
       }
     );
+  }
+
+  // Friendly short Khu Pho usernames cdkp1..cdkp26
+  const kpShortMatch = lower.match(/^cdkp(\d{1,2})$/);
+  if (kpShortMatch) {
+    const kpNum = Number(kpShortMatch[1]);
+    const kp = db.units.khu_pho_branches.find((item) => item.kp_number === kpNum);
+    if (kp) {
+      return buildUser(kpShortMatch[0], kp.code, kp.secretary.name, 'CD', `Bí thư ${kp.name}`, {
+        username: kpShortMatch[0],
+        unitName: kp.name,
+        phone: kp.secretary.phone,
+      });
+    }
+  }
+
+  // Friendly short bithudoan / phobithudoan
+  if (lower === 'bithudoan') {
+    const bt = db.leadership.ban_thuong_vu[0];
+    return buildUser('bithudoan', 'BTV_01', bt.full_name, 'TT', bt.position, {
+      username: 'bithudoan',
+      unitName: db.metadata.organization,
+      phone: bt.phone,
+      email: bt.email,
+      kpi2026: bt.kpi_2026,
+    });
+  }
+  if (lower === 'phobithudoan') {
+    const pbt = db.leadership.ban_thuong_vu[1];
+    return buildUser('phobithudoan', 'BTV_02', pbt.full_name, 'BTV', pbt.position, {
+      username: 'phobithudoan',
+      unitName: db.metadata.organization,
+      phone: pbt.phone,
+      email: pbt.email,
+    });
   }
 
   // 1. Ban Thường vụ / Thường trực (e.g. btv_01, btv_04)
@@ -214,12 +253,43 @@ export const useAuthStore = create<AuthState>()(
           return {
             ok: false,
             error:
-              'Không tìm thấy mã đơn vị hoặc mã cán bộ. Vui lòng kiểm tra lại (VD: btv_01, TTH.CD.KP01, TTH.LD.THNT).',
+              'Không tìm thấy mã đơn vị hoặc mã cán bộ. Vui lòng kiểm tra lại (VD: cdkp1, pbttt, bithudoan, ldthnt).',
           };
         }
         set({ user: resolved, isAuthenticated: true });
         return { ok: true, user: resolved };
       },
+      loginWithPassword: async (identifier: string, password: string) => {
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier, password }),
+          });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            error?: string;
+            user?: AuthUser;
+          };
+          if (!res.ok || !data.ok || !data.user) {
+            return {
+              ok: false,
+              error: data.error || 'Đăng nhập thất bại. Vui lòng kiểm tra tài khoản & mật khẩu.',
+            };
+          }
+          set({ user: data.user, isAuthenticated: true });
+          return { ok: true, user: data.user };
+        } catch {
+          return {
+            ok: false,
+            error: 'Không kết nối được máy chủ xác thực. Vui lòng thử lại.',
+          };
+        }
+      },
+      clearMustChangePassword: () =>
+        set((state) => ({
+          user: state.user ? { ...state.user, mustChangePassword: false } : null,
+        })),
       loginAsGuest: () => {
         const guest = buildUser(
           'guest',

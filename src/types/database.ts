@@ -232,13 +232,16 @@ export interface DatabaseSchema {
 
 export interface AuthUser {
   id: string;
+  username?: string;
   code: string;
   name: string;
   role: RoleCode;
   roleName: string;
   position: string;
   unitName?: string;
+  block?: string;
   phone?: string;
   email?: string;
   kpi2026?: number;
+  mustChangePassword?: boolean;
 }

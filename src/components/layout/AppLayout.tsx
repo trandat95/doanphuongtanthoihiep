@@ -35,6 +35,7 @@ import {
   Trophy,
   Gavel,
   MessageCircleHeart,
+  KeyRound,
 } from 'lucide-react';
 import CommandPalette from '@/components/layout/CommandPalette';
 import OnboardingGateModal from '@/components/tasks/OnboardingGateModal';
@@ -146,8 +147,8 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'admin',
-    label: 'Điều hành BCH & Hệ thống',
-    href: '/governance?tab=bch',
+    label: 'Quản trị Tài khoản & Mật khẩu',
+    href: '/admin',
     icon: Settings,
     roles: ['BTV', 'TT'],
     phase: 'ready',
@@ -180,7 +181,7 @@ interface AppLayoutProps {
 export default function AppLayout({ children, pageTitle = 'Bảng điều khiển' }: AppLayoutProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, login, loginAsGuest, logout } = useAuthStore();
+  const { user, login, loginAsGuest, logout, clearMustChangePassword } = useAuthStore();
   const { paidUnitDues, dbSource, dbRegion, dbSyncing, hydrateFromNhost } = useUnitsStore();
   const hydrateM3 = useM3Store((s) => s.hydrateFromNhost);
   const hydrateM4 = useM4Store((s) => s.hydrateFromNhost);
@@ -196,6 +197,12 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const [cmdOpen, setCmdOpen] = useState(false);
   const [onboardingManualOpen, setOnboardingManualOpen] = useState(false);
   const [onboardingWarningDismissed, setOnboardingWarningDismissed] = useState(false);
+  const [changePassOpen, setChangePassOpen] = useState(false);
+  const [cpCurrentPass, setCpCurrentPass] = useState('');
+  const [cpNewPass, setCpNewPass] = useState('');
+  const [cpConfirmPass, setCpConfirmPass] = useState('');
+  const [cpSubmitting, setCpSubmitting] = useState(false);
+  const { showToast } = useToastStore();
   const [phase2Toast, setPhase2Toast] = useState<string | null>(null);
   const [nowText, setNowText] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -359,7 +366,8 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             (item.id === 'map' && pathname.startsWith('/map')) ||
             (item.id === 'tasks' && pathname.startsWith('/tasks')) ||
             (item.id === 'feed' && pathname.startsWith('/feed')) ||
-            (item.id === 'governance' && pathname.startsWith('/governance'));
+            (item.id === 'governance' && pathname.startsWith('/governance')) ||
+            (item.id === 'admin' && pathname.startsWith('/admin'));
           return (
             <Link
               key={item.id}
@@ -692,49 +700,68 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                     )}
                   </div>
 
-                  {/* Quick Role Switcher */}
-                  <div className="mt-3 pt-3 border-t border-gray-100">
-                    <p className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 mb-2">
-                      <RefreshCw className="h-3 w-3 text-[#0056A3]" />
-                      <span>Đổi nhanh góc nhìn vai trò:</span>
-                    </p>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {[
-                        { code: 'TTH.PBT.DU', label: 'PBT TT Đảng ủy' },
-                        { code: 'btv_01', label: 'Bí thư ĐP (Lộc)' },
-                        { code: 'btv_04', label: 'Ban Thường vụ' },
-                        { code: 'TTH.CD.KP01', label: 'Chi đoàn KP01' },
-                        { code: 'TTH.LD.THNT', label: 'Liên đội THNT' },
-                        { code: 'TTH.UBKT.01', label: 'Ủy ban Kiểm tra' },
-                      ].map((item) => (
-                        <button
-                          key={item.code}
-                          type="button"
-                          onClick={() => {
-                            login(item.code);
-                            setProfileOpen(false);
-                          }}
-                          className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
-                            user?.code.toUpperCase() === item.code.toUpperCase()
-                              ? 'border-[#0056A3] bg-[#0056A3] text-white'
-                              : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-sky-50'
-                          }`}
-                        >
-                          {item.label}
-                        </button>
-                      ))}
+                  {/* Quick Role Switcher (chỉ dành cho Cấp Quản lý Vận hành xem thử góc nhìn cơ sở) */}
+                  {(currentRole === 'TT' || currentRole === 'BTV') && (
+                    <div className="mt-3 pt-3 border-t border-gray-100">
+                      <p className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 mb-2">
+                        <RefreshCw className="h-3 w-3 text-[#0056A3]" />
+                        <span>Xem nhanh góc nhìn (chỉ Quản lý Vận hành):</span>
+                      </p>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {[
+                          { code: 'pbttt', label: 'PBT TT Đảng ủy' },
+                          { code: 'bithudoan', label: 'Bí thư ĐP (Lộc)' },
+                          { code: 'btv_04', label: 'Ban Thường vụ' },
+                          { code: 'cdkp1', label: 'Chi đoàn KP01' },
+                          { code: 'ldthnt', label: 'Liên đội THNT' },
+                          { code: 'ubkt1', label: 'Ủy ban Kiểm tra' },
+                        ].map((item) => (
+                          <button
+                            key={item.code}
+                            type="button"
+                            onClick={() => {
+                              login(item.code);
+                              setProfileOpen(false);
+                            }}
+                            className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                              (user?.username || user?.code || '').toLowerCase() === item.code.toLowerCase()
+                                ? 'border-[#0056A3] bg-[#0056A3] text-white'
+                                : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-sky-50'
+                            }`}
+                          >
+                            {item.label}
+                          </button>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          loginAsGuest();
+                          setProfileOpen(false);
+                        }}
+                        className="mt-1.5 w-full rounded-lg border border-gray-200 bg-white py-1.5 text-[11px] font-medium text-gray-600 hover:bg-gray-50"
+                      >
+                        Xem dưới góc nhìn Khách (GUEST)
+                      </button>
                     </div>
+                  )}
+
+                  {currentRole !== 'GUEST' && (
                     <button
                       type="button"
                       onClick={() => {
-                        loginAsGuest();
                         setProfileOpen(false);
+                        setCpCurrentPass('');
+                        setCpNewPass('');
+                        setCpConfirmPass('');
+                        setChangePassOpen(true);
                       }}
-                      className="mt-1.5 w-full rounded-lg border border-gray-200 bg-white py-1.5 text-[11px] font-medium text-gray-600 hover:bg-gray-50"
+                      className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-sky-50 py-2 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
                     >
-                      Xem dưới góc nhìn Khách (GUEST)
+                      <KeyRound className="h-3.5 w-3.5" />
+                      <span>Đổi mật khẩu cá nhân</span>
                     </button>
-                  </div>
+                  )}
 
                   <button
                     type="button"
@@ -976,6 +1003,115 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
         manualOpen={onboardingManualOpen}
         onCloseManual={() => setOnboardingManualOpen(false)}
       />
+
+      {/* Self-Service Change Password Modal */}
+      {changePassOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (cpNewPass.length < 6) {
+                showToast('Mật khẩu mới tối thiểu 6 ký tự', 'warning');
+                return;
+              }
+              if (cpNewPass !== cpConfirmPass) {
+                showToast('Xác nhận mật khẩu mới không khớp', 'warning');
+                return;
+              }
+              setCpSubmitting(true);
+              try {
+                const res = await fetch('/api/auth/change-password', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    username: user?.username || user?.id,
+                    currentPassword: cpCurrentPass,
+                    newPassword: cpNewPass,
+                  }),
+                });
+                const data = (await res.json()) as { ok?: boolean; error?: string };
+                if (!res.ok || !data.ok) {
+                  showToast(data.error || 'Không thể đổi mật khẩu', 'warning');
+                  return;
+                }
+                clearMustChangePassword();
+                setChangePassOpen(false);
+                showToast('Đã đổi mật khẩu thành công trên Nhost Postgres!', 'success');
+              } finally {
+                setCpSubmitting(false);
+              }
+            }}
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <KeyRound className="h-4 w-4 text-[#0056A3]" />
+                Đổi Mật khẩu ({user?.username || user?.code})
+              </h3>
+              <button type="button" onClick={() => setChangePassOpen(false)}>
+                <X className="h-5 w-5 text-slate-400" />
+              </button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Mật khẩu hiện tại *
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={cpCurrentPass}
+                  onChange={(e) => setCpCurrentPass(e.target.value)}
+                  placeholder="Nhập mật khẩu hiện tại (mặc định: 123456)"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Mật khẩu mới (tối thiểu 6 ký tự) *
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={cpNewPass}
+                  onChange={(e) => setCpNewPass(e.target.value)}
+                  className="min-h-[42px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Nhập lại mật khẩu mới *
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={cpConfirmPass}
+                  onChange={(e) => setCpConfirmPass(e.target.value)}
+                  className="min-h-[42px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setChangePassOpen(false)}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 rounded-lg"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={cpSubmitting}
+                className="px-4 py-2 text-xs font-bold bg-[#0056A3] text-white rounded-lg hover:bg-[#004482] disabled:opacity-60"
+              >
+                {cpSubmitting ? 'Đang lưu...' : 'Xác nhận đổi mật khẩu'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

@@ -103,6 +103,15 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         href: '/map',
       },
       {
+        id: 'shortcut-admin-users',
+        category: 'Lối tắt',
+        title: 'Quản trị Tài khoản, Đổi & Reset Mật khẩu (Admin)',
+        subtitle: 'Quản lý cdkp1..cdkp26, Trường học, Lãnh đạo & Reset MK 123456',
+        searchKeywords: 'admin user password reset doi mat khau tai khoan cdkp pbttt',
+        href: '/admin',
+        restrictedForGuest: true,
+      },
+      {
         id: 'shortcut-feed',
         category: 'Lối tắt',
         title: 'Mạng xã hội Chi đoàn (Đăng bài, Thả tim & Bình luận)',

@@ -6,6 +6,8 @@ import {
   User,
   LogIn,
   Eye,
+  EyeOff,
+  Lock,
   AlertCircle,
   Shield,
   Sparkles,
@@ -15,18 +17,20 @@ import { useAuthStore } from '@/store/authStore';
 import { db } from '@/lib/database';
 
 const QUICK_ACCOUNTS = [
-  { code: 'TTH.PBT.DU', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phó Bí thư TT Đảng ủy phường' },
-  { code: 'btv_01', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phạm Hữu Lộc (Bí thư Đoàn phường)' },
+  { code: 'pbttt', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phó Bí thư TT Đảng ủy phường' },
+  { code: 'bithudoan', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phạm Hữu Lộc (Bí thư Đoàn phường)' },
   { code: 'btv_04', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Huỳnh Công Thắng (Ban Thường vụ)' },
-  { code: 'TTH.CD.KP01', role: 'Cơ sở (CĐ)', tier: 'Cấp 2', label: 'Chi đoàn Khu phố 1 (CĐ)' },
-  { code: 'TTH.LD.THNT', role: 'Liên đội', tier: 'Cấp 2', label: 'Liên đội TH Nguyễn Trãi (LĐ)' },
-  { code: 'TTH.UBKT.01', role: 'UBKT / BCH', tier: 'Cấp 2', label: 'Ủy ban Kiểm tra (UBKT)' },
+  { code: 'cdkp1', role: 'CĐ KP 1', tier: 'Cấp 2', label: 'Chi đoàn KP 1 (cdkp1..cdkp26)' },
+  { code: 'cdthptvtt', role: 'Trường học', tier: 'Cấp 2', label: 'Đoàn Trường THPT Võ Trường Toản' },
+  { code: 'ldthnt', role: 'Liên đội', tier: 'Cấp 2', label: 'Liên đội TH Nguyễn Trãi' },
 ];
 
 export default function LoginPage() {
   const router = useRouter();
-  const { isAuthenticated, hasHydrated, login, loginAsGuest } = useAuthStore();
+  const { isAuthenticated, hasHydrated, loginWithPassword, loginAsGuest } = useAuthStore();
   const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('123456');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -36,12 +40,12 @@ export default function LoginPage() {
     }
   }, [hasHydrated, isAuthenticated, router]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setIsSubmitting(true);
 
-    const result = login(identifier);
+    const result = await loginWithPassword(identifier, password);
     if (!result.ok) {
       setError(result.error ?? 'Đăng nhập không thành công.');
       setIsSubmitting(false);
@@ -173,9 +177,9 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="identifier"
-                  className="block text-sm font-semibold text-gray-700 mb-2"
+                  className="block text-sm font-semibold text-gray-700 mb-1.5"
                 >
-                  Mã đơn vị / Mã cán bộ
+                  Tên đăng nhập / Mã đơn vị
                 </label>
                 <div className="relative">
                   <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
@@ -189,10 +193,49 @@ export default function LoginPage() {
                       setIdentifier(e.target.value);
                       if (error) setError(null);
                     }}
-                    placeholder="VD: btv_01 hoặc TTH.CD.KP01"
+                    placeholder="VD: cdkp1, cdkp2, pbttt, bithudoan, cdthptvtt..."
                     className="min-h-[46px] w-full rounded-xl border border-gray-300 bg-gray-50/60 py-3 pl-11 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0056A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0056A3]/20 transition-all"
                     required
                   />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-semibold text-gray-700"
+                  >
+                    Mật khẩu
+                  </label>
+                  <span className="text-[11px] font-medium text-[#0056A3]">
+                    Mặc định ban đầu: <code className="font-mono font-bold">123456</code>
+                  </span>
+                </div>
+                <div className="relative">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                    <Lock className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    placeholder="Nhập mật khẩu (mặc định: 123456)"
+                    className="min-h-[46px] w-full rounded-xl border border-gray-300 bg-gray-50/60 py-3 pl-11 pr-11 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0056A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0056A3]/20 transition-all"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600"
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
                 </div>
               </div>
 
@@ -219,6 +262,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => {
                       setIdentifier(acc.code);
+                      setPassword('123456');
                       setError(null);
                     }}
                     className="min-h-[48px] rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-left text-xs transition-colors hover:border-[#0056A3]/40 hover:bg-sky-50"

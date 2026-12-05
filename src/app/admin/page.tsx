@@ -1,0 +1,854 @@
+'use client';
+
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import * as XLSX from 'xlsx';
+import {
+  CheckCircle2,
+  Copy,
+  FileSpreadsheet,
+  KeyRound,
+  Lock,
+  Plus,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  Shield,
+  Unlock,
+  UserCheck,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
+import AppLayout from '@/components/layout/AppLayout';
+import { isOpsManagerRole } from '@/lib/geofence';
+import { normalizeVi } from '@/lib/textUtils';
+import { useAuthStore } from '@/store/authStore';
+import { useToastStore } from '@/store/toastStore';
+
+interface AdminUserRow {
+  username: string;
+  unit_code: string;
+  full_name: string;
+  role_code: string;
+  position: string;
+  unit_name: string;
+  block: string;
+  phone: string | null;
+  email: string | null;
+  must_change_password: boolean;
+  is_active: boolean;
+  last_login_at: string | null;
+  updated_at: string;
+}
+
+const BLOCK_FILTERS = [
+  'Tất cả',
+  'Lãnh đạo / BTV',
+  'Khu phố',
+  'Trường học',
+  'HCSN - LLVT - DN',
+  'Liên đội',
+  'UBKT / BCH',
+];
+
+const ROLE_BADGE_MAP: Record<string, string> = {
+  TT: 'bg-amber-100 text-amber-900 border-amber-200',
+  BTV: 'bg-sky-100 text-[#0056A3] border-sky-200',
+  CD: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  LD: 'bg-rose-50 text-rose-700 border-rose-200',
+  UBKT: 'bg-purple-50 text-purple-700 border-purple-200',
+  BCH: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+};
+
+export default function AdminUsersPage() {
+  const { user } = useAuthStore();
+  const { showToast } = useToastStore();
+
+  const currentRole = user?.role ?? 'GUEST';
+  const isAdmin = isOpsManagerRole(currentRole);
+  const actorUsername = user?.username || user?.id || '';
+
+  const [usersList, setUsersList] = useState<AdminUserRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [blockFilter, setBlockFilter] = useState('Tất cả');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Set custom password modal
+  const [setPassTarget, setSetPassTarget] = useState<AdminUserRow | null>(null);
+  const [newPasswordInput, setNewPasswordInput] = useState('');
+  const [savingAction, setSavingAction] = useState(false);
+
+  // Edit user modal
+  const [editTarget, setEditTarget] = useState<AdminUserRow | null>(null);
+  const [editFullName, setEditFullName] = useState('');
+  const [editRoleCode, setEditRoleCode] = useState('CD');
+  const [editPosition, setEditPosition] = useState('');
+  const [editPhone, setEditPhone] = useState('');
+
+  // Create user modal
+  const [createOpen, setCreateOpen] = useState(false);
+  const [newUsername, setNewUsername] = useState('');
+  const [newUnitCode, setNewUnitCode] = useState('');
+  const [newFullName, setNewFullName] = useState('');
+  const [newRoleCode, setNewRoleCode] = useState('CD');
+  const [newPosition, setNewPosition] = useState('');
+  const [newUnitName, setNewUnitName] = useState('');
+  const [newBlock, setNewBlock] = useState('Khu phố');
+  const [newPhone, setNewPhone] = useState('');
+  const [newInitialPass, setNewInitialPass] = useState('123456');
+
+  const fetchUsers = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/auth/users', { cache: 'no-store' });
+      const data = (await res.json()) as { ok?: boolean; users?: AdminUserRow[] };
+      if (res.ok && data.ok && data.users) {
+        setUsersList(data.users);
+      }
+    } catch {
+      showToast('Không tải được danh sách tài khoản từ Nhost Postgres', 'warning');
+    } finally {
+      setLoading(false);
+    }
+  }, [showToast]);
+
+  useEffect(() => {
+    void fetchUsers();
+  }, [fetchUsers]);
+
+  const filteredUsers = useMemo(() => {
+    const q = normalizeVi(searchQuery);
+    return usersList.filter((u) => {
+      if (blockFilter !== 'Tất cả' && u.block !== blockFilter) return false;
+      if (q) {
+        const hay = normalizeVi(`${u.username} ${u.unit_code} ${u.full_name} ${u.unit_name} ${u.position}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [usersList, blockFilter, searchQuery]);
+
+  const stats = useMemo(() => {
+    const total = usersList.length;
+    const active = usersList.filter((u) => u.is_active).length;
+    const defaultPassCount = usersList.filter((u) => u.must_change_password).length;
+    const opsManagers = usersList.filter((u) => u.role_code === 'TT' || u.role_code === 'BTV').length;
+    return { total, active, defaultPassCount, opsManagers };
+  }, [usersList]);
+
+  const callAdminAction = async (payload: Record<string, unknown>) => {
+    setSavingAction(true);
+    try {
+      const res = await fetch('/api/auth/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, actorUsername }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string; message?: string };
+      if (!res.ok || !data.ok) {
+        showToast(data.error || 'Thao tác thất bại', 'warning');
+        return false;
+      }
+      await fetchUsers();
+      return true;
+    } finally {
+      setSavingAction(false);
+    }
+  };
+
+  const handleResetPassword = async (target: AdminUserRow) => {
+    const ok = await callAdminAction({
+      action: 'reset_password',
+      targetUsername: target.username,
+    });
+    if (ok) {
+      showToast(`Đã reset mật khẩu của ${target.username} về mặc định 123456`, 'success');
+    }
+  };
+
+  const handleSetCustomPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!setPassTarget) return;
+    if (newPasswordInput.length < 6) {
+      showToast('Mật khẩu mới phải có ít nhất 6 ký tự', 'warning');
+      return;
+    }
+    const ok = await callAdminAction({
+      action: 'set_password',
+      targetUsername: setPassTarget.username,
+      newPassword: newPasswordInput,
+    });
+    if (ok) {
+      showToast(`Đã đặt mật khẩu mới cho tài khoản ${setPassTarget.username}`, 'success');
+      setSetPassTarget(null);
+      setNewPasswordInput('');
+    }
+  };
+
+  const handleToggleActive = async (target: AdminUserRow) => {
+    const ok = await callAdminAction({
+      action: 'toggle_active',
+      targetUsername: target.username,
+      isActive: !target.is_active,
+    });
+    if (ok) {
+      showToast(
+        target.is_active
+          ? `Đã tạm khóa tài khoản ${target.username}`
+          : `Đã mở khóa tài khoản ${target.username}`,
+        'info'
+      );
+    }
+  };
+
+  const handleSaveEditUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editTarget) return;
+    const ok = await callAdminAction({
+      action: 'update_user',
+      targetUsername: editTarget.username,
+      fullName: editFullName,
+      roleCode: editRoleCode,
+      position: editPosition,
+      phone: editPhone,
+    });
+    if (ok) {
+      showToast(`Đã cập nhật thông tin & phân quyền cho ${editTarget.username}`, 'success');
+      setEditTarget(null);
+    }
+  };
+
+  const handleCreateUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const ok = await callAdminAction({
+      action: 'create_user',
+      username: newUsername,
+      unitCode: newUnitCode,
+      fullName: newFullName,
+      roleCode: newRoleCode,
+      position: newPosition,
+      unitName: newUnitName,
+      block: newBlock,
+      phone: newPhone,
+      password: newInitialPass,
+    });
+    if (ok) {
+      showToast(`Đã tạo tài khoản "${newUsername.toLowerCase()}" thành công!`, 'success');
+      setCreateOpen(false);
+      setNewUsername('');
+      setNewUnitCode('');
+      setNewFullName('');
+      setNewPosition('');
+      setNewUnitName('');
+      setNewPhone('');
+      setNewInitialPass('123456');
+    }
+  };
+
+  const handleExportExcel = () => {
+    const rows = filteredUsers.map((u, idx) => ({
+      STT: idx + 1,
+      Username: u.username,
+      MaDonVi: u.unit_code,
+      DonVi: u.unit_name,
+      Khoi: u.block,
+      HoTen: u.full_name,
+      ChucDanh: u.position,
+      Role: u.role_code,
+      TrangThaiMK: u.must_change_password ? 'Mặc định (123456)' : 'Đã đổi MK',
+      TrangThaiTK: u.is_active ? 'Hoạt động' : 'Đang khóa',
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'TaiKhoan_DoanPhuong');
+    XLSX.writeFile(wb, 'Danh_Sach_Tai_Khoan_Doan_Phuong_TTH.xlsx');
+    showToast('Đã xuất file Excel danh sách tài khoản!', 'success');
+  };
+
+  const handleCopyUsername = async (username: string) => {
+    try {
+      await navigator.clipboard.writeText(username);
+      showToast(`Đã copy tên đăng nhập "${username}" (MK mặc định: 123456)`, 'info');
+    } catch {
+      showToast(`Tên đăng nhập: ${username}`, 'info');
+    }
+  };
+
+  return (
+    <AppLayout pageTitle="Quản trị Tài khoản & Mật khẩu">
+      <div className="max-w-7xl mx-auto space-y-5">
+        {!isAdmin ? (
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center space-y-2">
+            <Shield className="h-8 w-8 text-rose-600 mx-auto" />
+            <h2 className="text-base font-bold text-rose-900">
+              Khu vực Quản trị Tài khoản (Cấp Quản lý Vận hành)
+            </h2>
+            <p className="text-xs sm:text-sm text-rose-800 max-w-xl mx-auto">
+              Chỉ tài khoản thuộc Cấp Quản lý Vận hành (<strong>Phó Bí thư Thường trực Đảng ủy</strong>, <strong>Bí thư Đoàn phường</strong> và <strong>Ban Thường vụ</strong>) mới được xem danh sách, tạo tài khoản, đổi role và reset mật khẩu. Để đổi mật khẩu cá nhân, bạn hãy bấm vào biểu tượng hồ sơ góc trên bên phải → <strong>Đổi mật khẩu</strong>.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Header & Quick KPIs */}
+            <section className="rounded-2xl bg-gradient-to-r from-[#0056A3] to-[#0077CC] p-5 text-white shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-semibold mb-1.5">
+                    <KeyRound className="h-3.5 w-3.5" />
+                    Nhost Postgres RBAC • Mật khẩu mặc định 123456
+                  </span>
+                  <h1 className="text-lg sm:text-2xl font-bold">
+                    Quản lý Tài khoản Đăng nhập & Phân quyền ({stats.total} tài khoản)
+                  </h1>
+                  <p className="text-xs text-sky-100 mt-1">
+                    Quản lý username đăng nhập của Lãnh đạo (<code>pbttt</code>, <code>bithudoan</code>), BTV, 26 Chi đoàn Khu phố (<code>cdkp1..cdkp26</code>), 16 Trường học, 6 HCSN-DN và 7 Liên đội.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleExportExcel}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-bold text-white hover:bg-emerald-700"
+                  >
+                    <FileSpreadsheet className="h-4 w-4" />
+                    Xuất Excel User
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCreateOpen(true)}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-bold text-[#0056A3] hover:bg-sky-50"
+                  >
+                    <UserPlus className="h-4 w-4" />
+                    Tạo tài khoản mới
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                <div className="rounded-xl bg-white/12 p-3">
+                  <p className="text-[11px] text-sky-100">Tổng tài khoản</p>
+                  <p className="text-xl font-extrabold">{stats.total}</p>
+                </div>
+                <div className="rounded-xl bg-white/12 p-3">
+                  <p className="text-[11px] text-sky-100">Đang hoạt động</p>
+                  <p className="text-xl font-extrabold text-emerald-200">{stats.active}</p>
+                </div>
+                <div className="rounded-xl bg-white/12 p-3">
+                  <p className="text-[11px] text-sky-100">Cấp Quản lý Vận hành</p>
+                  <p className="text-xl font-extrabold text-amber-200">{stats.opsManagers}</p>
+                </div>
+                <div className="rounded-xl bg-white/12 p-3">
+                  <p className="text-[11px] text-sky-100">Đang dùng MK mặc định</p>
+                  <p className="text-xl font-extrabold">{stats.defaultPassCount}</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Filter & Search */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-4">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div className="flex items-center gap-1.5 overflow-x-auto lg:flex-wrap no-scrollbar pb-1 lg:pb-0">
+                  {BLOCK_FILTERS.map((blk) => (
+                    <button
+                      key={blk}
+                      type="button"
+                      onClick={() => setBlockFilter(blk)}
+                      className={`shrink-0 min-h-[38px] rounded-full px-3.5 text-xs font-semibold transition-colors ${
+                        blockFilter === blk
+                          ? 'bg-[#0056A3] text-white'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      {blk}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 w-full sm:w-72">
+                  <div className="relative flex-1">
+                    <Search className="h-4 w-4 text-slate-400 absolute left-3 top-3" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Tìm cdkp1, tên đơn vị, cán bộ..."
+                      className="min-h-[40px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs outline-none focus:border-[#0056A3] focus:bg-white"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void fetchUsers()}
+                    className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                    title="Tải lại"
+                  >
+                    <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Mobile Cards View */}
+              <div className="space-y-2.5 md:hidden">
+                {filteredUsers.map((u) => (
+                  <div
+                    key={u.username}
+                    className={`rounded-xl border p-3.5 space-y-2.5 ${
+                      u.is_active ? 'border-slate-200 bg-white' : 'border-rose-200 bg-rose-50/50'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => void handleCopyUsername(u.username)}
+                            className="inline-flex items-center gap-1 rounded-md bg-sky-50 px-2 py-0.5 font-mono text-xs font-bold text-[#0056A3]"
+                          >
+                            {u.username}
+                            <Copy className="h-3 w-3" />
+                          </button>
+                          <span
+                            className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                              ROLE_BADGE_MAP[u.role_code] || 'bg-slate-100 text-slate-700'
+                            }`}
+                          >
+                            {u.role_code}
+                          </span>
+                        </div>
+                        <p className="text-sm font-bold text-slate-900 mt-1">{u.full_name}</p>
+                        <p className="text-xs text-slate-600">{u.unit_name}</p>
+                      </div>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0 ${
+                          u.is_active
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-100 text-rose-700'
+                        }`}
+                      >
+                        {u.is_active ? 'Hoạt động' : 'Đã khóa'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
+                      <button
+                        type="button"
+                        disabled={savingAction}
+                        onClick={() => void handleResetPassword(u)}
+                        className="min-h-[38px] rounded-lg border border-amber-200 bg-amber-50 font-semibold text-amber-800"
+                      >
+                        Reset 123456
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSetPassTarget(u);
+                          setNewPasswordInput('');
+                        }}
+                        className="min-h-[38px] rounded-lg border border-sky-200 bg-sky-50 font-semibold text-[#0056A3]"
+                      >
+                        Đổi MK
+                      </button>
+                      <button
+                        type="button"
+                        disabled={savingAction}
+                        onClick={() => void handleToggleActive(u)}
+                        className="min-h-[38px] rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-700"
+                      >
+                        {u.is_active ? 'Khóa TK' : 'Mở TK'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-600">
+                    <tr>
+                      <th className="px-3.5 py-3">Username</th>
+                      <th className="px-3.5 py-3">Đơn vị / Khối</th>
+                      <th className="px-3.5 py-3">Họ tên / Chức danh</th>
+                      <th className="px-3.5 py-3">Role</th>
+                      <th className="px-3.5 py-3">Mật khẩu & Đăng nhập</th>
+                      <th className="px-3.5 py-3 text-right">Thao tác Quản trị</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {filteredUsers.map((u) => (
+                      <tr
+                        key={u.username}
+                        className={u.is_active ? 'hover:bg-sky-50/30' : 'bg-rose-50/40'}
+                      >
+                        <td className="px-3.5 py-2.5">
+                          <button
+                            type="button"
+                            onClick={() => void handleCopyUsername(u.username)}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1 font-mono font-bold text-[#0056A3] hover:bg-sky-100"
+                            title="Bấm để copy username"
+                          >
+                            {u.username}
+                            <Copy className="h-3 w-3" />
+                          </button>
+                          <p className="text-[10px] text-slate-400 mt-0.5 font-mono">
+                            {u.unit_code}
+                          </p>
+                        </td>
+                        <td className="px-3.5 py-2.5">
+                          <p className="font-semibold text-slate-900">{u.unit_name}</p>
+                          <p className="text-[11px] text-slate-500">{u.block}</p>
+                        </td>
+                        <td className="px-3.5 py-2.5">
+                          <p className="font-semibold text-slate-800">{u.full_name}</p>
+                          <p className="text-[11px] text-slate-500 line-clamp-1">{u.position}</p>
+                        </td>
+                        <td className="px-3.5 py-2.5">
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                              ROLE_BADGE_MAP[u.role_code] || 'bg-slate-100 text-slate-700'
+                            }`}
+                          >
+                            {u.role_code}
+                          </span>
+                        </td>
+                        <td className="px-3.5 py-2.5">
+                          <div className="space-y-0.5">
+                            <span
+                              className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                                u.must_change_password
+                                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              }`}
+                            >
+                              {u.must_change_password ? 'MK mặc định (123456)' : 'Đã đổi MK riêng'}
+                            </span>
+                            <p className="text-[10px] text-slate-400">
+                              {u.last_login_at
+                                ? `Login: ${new Date(u.last_login_at).toLocaleString('vi-VN')}`
+                                : 'Chưa đăng nhập'}
+                            </p>
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={savingAction}
+                              onClick={() => void handleResetPassword(u)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
+                              title="Reset mật khẩu về 123456"
+                            >
+                              <RotateCcw className="h-3 w-3" />
+                              Reset 123456
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSetPassTarget(u);
+                                setNewPasswordInput('');
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
+                            >
+                              <KeyRound className="h-3 w-3" />
+                              Đặt MK
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditTarget(u);
+                                setEditFullName(u.full_name);
+                                setEditRoleCode(u.role_code);
+                                setEditPosition(u.position);
+                                setEditPhone(u.phone || '');
+                              }}
+                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                            >
+                              Sửa
+                            </button>
+                            <button
+                              type="button"
+                              disabled={savingAction || u.username === actorUsername}
+                              onClick={() => void handleToggleActive(u)}
+                              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold border ${
+                                u.is_active
+                                  ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
+                                  : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                              } disabled:opacity-40`}
+                            >
+                              {u.is_active ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
+                              {u.is_active ? 'Khóa' : 'Mở'}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </>
+        )}
+      </div>
+
+      {/* Modal: Set New Password */}
+      {setPassTarget && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSetCustomPassword}
+            className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 space-y-4 shadow-xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900">
+                Đặt Mật khẩu Mới — {setPassTarget.username}
+              </h3>
+              <button type="button" onClick={() => setSetPassTarget(null)}>
+                <X className="h-5 w-5 text-slate-400" />
+              </button>
+            </div>
+            <p className="text-xs text-slate-600">
+              Đơn vị: <strong>{setPassTarget.unit_name}</strong> ({setPassTarget.full_name})
+            </p>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Mật khẩu mới (tối thiểu 6 ký tự) *
+              </label>
+              <input
+                type="text"
+                required
+                minLength={6}
+                value={newPasswordInput}
+                onChange={(e) => setNewPasswordInput(e.target.value)}
+                placeholder="Nhập mật khẩu mới..."
+                className="min-h-[42px] w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0056A3]"
+              />
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setSetPassTarget(null)}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 rounded-lg"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={savingAction}
+                className="px-4 py-2 text-xs font-bold bg-[#0056A3] text-white rounded-lg hover:bg-[#004482]"
+              >
+                Lưu mật khẩu
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Modal: Edit User Role / Name */}
+      {editTarget && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSaveEditUser}
+            className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 space-y-4 shadow-xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900">
+                Sửa Thông tin & Role — {editTarget.username}
+              </h3>
+              <button type="button" onClick={() => setEditTarget(null)}>
+                <X className="h-5 w-5 text-slate-400" />
+              </button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Họ và tên</label>
+                <input
+                  type="text"
+                  required
+                  value={editFullName}
+                  onChange={(e) => setEditFullName(e.target.value)}
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1">Vai trò (Role)</label>
+                  <select
+                    value={editRoleCode}
+                    onChange={(e) => setEditRoleCode(e.target.value)}
+                    className="min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+                  >
+                    <option value="TT">TT (Quản lý Vận hành)</option>
+                    <option value="BTV">BTV (Quản lý Vận hành)</option>
+                    <option value="CD">CD (Chi đoàn)</option>
+                    <option value="LD">LD (Liên đội)</option>
+                    <option value="UBKT">UBKT</option>
+                    <option value="BCH">BCH</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold text-slate-700 mb-1">SĐT</label>
+                  <input
+                    type="tel"
+                    value={editPhone}
+                    onChange={(e) => setEditPhone(e.target.value)}
+                    className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Chức danh</label>
+                <input
+                  type="text"
+                  required
+                  value={editPosition}
+                  onChange={(e) => setEditPosition(e.target.value)}
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setEditTarget(null)}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 rounded-lg"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={savingAction}
+                className="px-4 py-2 text-xs font-bold bg-[#0056A3] text-white rounded-lg"
+              >
+                Lưu cập nhật
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Modal: Create New User */}
+      {createOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCreateUser}
+            className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-5 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900">Tạo Tài khoản Đăng nhập Mới</h3>
+              <button type="button" onClick={() => setCreateOpen(false)}>
+                <X className="h-5 w-5 text-slate-400" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Tên đăng nhập (username) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newUsername}
+                  onChange={(e) => setNewUsername(e.target.value)}
+                  placeholder="VD: cdkp27 hoặc cddoanhnghiep"
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm font-mono"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Mã đơn vị</label>
+                <input
+                  type="text"
+                  value={newUnitCode}
+                  onChange={(e) => setNewUnitCode(e.target.value)}
+                  placeholder="VD: TTH.CD.KP27"
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm font-mono"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Họ tên cán bộ *</label>
+                <input
+                  type="text"
+                  required
+                  value={newFullName}
+                  onChange={(e) => setNewFullName(e.target.value)}
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Tên đơn vị *</label>
+                <input
+                  type="text"
+                  required
+                  value={newUnitName}
+                  onChange={(e) => setNewUnitName(e.target.value)}
+                  placeholder="VD: Chi đoàn Khu phố 27"
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Khối</label>
+                <select
+                  value={newBlock}
+                  onChange={(e) => setNewBlock(e.target.value)}
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+                >
+                  {BLOCK_FILTERS.filter((b) => b !== 'Tất cả').map((b) => (
+                    <option key={b} value={b}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Vai trò (Role)</label>
+                <select
+                  value={newRoleCode}
+                  onChange={(e) => setNewRoleCode(e.target.value)}
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+                >
+                  <option value="CD">CD (Chi đoàn)</option>
+                  <option value="LD">LD (Liên đội)</option>
+                  <option value="TT">TT (Quản lý Vận hành)</option>
+                  <option value="BTV">BTV (Quản lý Vận hành)</option>
+                  <option value="UBKT">UBKT</option>
+                  <option value="BCH">BCH</option>
+                </select>
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Chức danh</label>
+                <input
+                  type="text"
+                  value={newPosition}
+                  onChange={(e) => setNewPosition(e.target.value)}
+                  placeholder="VD: Bí thư Chi đoàn"
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">Mật khẩu khởi tạo</label>
+                <input
+                  type="text"
+                  value={newInitialPass}
+                  onChange={(e) => setNewInitialPass(e.target.value)}
+                  className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm font-mono"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setCreateOpen(false)}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 rounded-lg"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={savingAction}
+                className="px-4 py-2 text-xs font-bold bg-[#0056A3] text-white rounded-lg hover:bg-[#004482]"
+              >
+                Tạo tài khoản
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </AppLayout>
+  );
+}
