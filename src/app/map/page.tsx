@@ -32,6 +32,8 @@ import AppLayout from '@/components/layout/AppLayout';
 import {
   BASE_LOCATION_IMAGES,
   CATEGORY_HEX,
+  KP_STREET_COORDS,
+  WARD_CENTER,
   formatDistance,
   haversineMeters,
   type UnifiedMapPoint,
@@ -142,8 +144,8 @@ function MapPageInner() {
   const [formAddress, setFormAddress] = useState('');
   const [formDescription, setFormDescription] = useState('');
   const [formUnitCode, setFormUnitCode] = useState('');
-  const [formLat, setFormLat] = useState('10.863800');
-  const [formLng, setFormLng] = useState('106.642200');
+  const [formLat, setFormLat] = useState('10.867211');
+  const [formLng, setFormLng] = useState('106.641876');
   const [formImageDataUrl, setFormImageDataUrl] = useState<string | undefined>(undefined);
   const [editingPinId, setEditingPinId] = useState<string | null>(null);
   const [routeIds, setRouteIds] = useState<string[]>([]);
@@ -198,19 +200,21 @@ function MapPageInner() {
       layerGroup: 'gps',
     }));
 
-    const kpPoints: UnifiedMapPoint[] = db.units.khu_pho_branches.map((kp, idx) => {
-      const angle = (idx / db.units.khu_pho_branches.length) * Math.PI * 2;
-      const radiusLat = 0.0042 + (idx % 3) * 0.0018;
-      const radiusLng = 0.0052 + (idx % 4) * 0.0016;
+    const kpPoints: UnifiedMapPoint[] = db.units.khu_pho_branches.map((kp) => {
+      const coord = KP_STREET_COORDS[kp.kp_number] ?? {
+        lat: WARD_CENTER[0],
+        lng: WARD_CENTER[1],
+        hint: kp.congress_2026_2027.location,
+      };
       const ov = unitOverrides[kp.code];
       return {
         id: `kp_layer_${kp.code}`,
         name: kp.name,
         category: 'Chi đoàn Khu phố',
-        address: ov?.congressLocation || kp.congress_2026_2027.location,
+        address: `${ov?.congressLocation || kp.congress_2026_2027.location} (${coord.hint})`,
         description: `Sinh hoạt: ${ov?.congressTime || kp.congress_2026_2027.time} • Quân số ${ov?.memberCount ?? kp.member_count} ĐV`,
-        lat: Number((10.8642 + Math.sin(angle) * radiusLat).toFixed(6)),
-        lng: Number((106.6424 + Math.cos(angle) * radiusLng).toFixed(6)),
+        lat: coord.lat,
+        lng: coord.lng,
         unit_code: kp.code,
         imageUrl:
           ov?.avatarDataUrl ||
@@ -323,12 +327,12 @@ function MapPageInner() {
         );
       },
       () => {
-        const fallbackCoords = { lat: 10.8617, lng: 106.6435 };
+        const fallbackCoords = { lat: 10.867211, lng: 106.641876 };
         setUserCoords(fallbackCoords);
         setSortByNearest(true);
-        setCenterTrigger({ ...fallbackCoords, zoom: 15.5, nonce: Date.now() });
+        setCenterTrigger({ ...fallbackCoords, zoom: 15, nonce: Date.now() });
         showToast(
-          'Không lấy được GPS thiết bị — đã dùng tâm Trụ sở phường để tính khoảng cách.',
+          'Không lấy được GPS thiết bị — đã dùng vị trí UBND Phường (226 Trương Thị Hoa).',
           'info'
         );
       },
@@ -338,7 +342,7 @@ function MapPageInner() {
 
   const handleResetCenter = () => {
     setSelectedId(null);
-    setCenterTrigger({ lat: 10.8638, lng: 106.6422, zoom: 15, nonce: Date.now() });
+    setCenterTrigger({ lat: WARD_CENTER[0], lng: WARD_CENTER[1], zoom: 14, nonce: Date.now() });
   };
 
   const handleImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {

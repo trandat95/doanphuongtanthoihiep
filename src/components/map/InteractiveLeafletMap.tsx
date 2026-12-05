@@ -20,6 +20,7 @@ import {
   CATEGORY_HEX,
   TILE_LAYERS,
   WARD_BOUNDARY_POLYGON,
+  WARD_CENTER,
   formatDistance,
   type MapTileStyle,
   type UnifiedMapPoint,
@@ -188,8 +189,8 @@ export default function InteractiveLeafletMap({
       className="relative h-full w-full overflow-hidden rounded-2xl border border-gray-200 bg-slate-100"
     >
       <MapContainer
-        center={[10.8638, 106.6422]}
-        zoom={15}
+        center={WARD_CENTER}
+        zoom={14}
         scrollWheelZoom
         className="h-full w-full z-10"
         style={{ minHeight: '460px' }}
@@ -213,12 +214,18 @@ export default function InteractiveLeafletMap({
             positions={WARD_BOUNDARY_POLYGON}
             pathOptions={{
               color: '#0056A3',
-              weight: 2,
-              dashArray: '6 6',
+              weight: 2.5,
+              dashArray: '6 5',
               fillColor: '#0EA5E9',
-              fillOpacity: 0.05,
+              fillOpacity: 0.06,
             }}
-          />
+          >
+            <Tooltip sticky>
+              <span className="font-sans text-[11px] font-bold text-[#0056A3]">
+                Ranh giới hành chính Phường Tân Thới Hiệp (sau sáp nhập Hiệp Thành + Tân Thới Hiệp)
+              </span>
+            </Tooltip>
+          </Polygon>
         )}
 
         {showRadius && selectedPoint && (

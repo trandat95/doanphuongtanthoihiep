@@ -12,8 +12,8 @@ const SEED_CUSTOM_LOCATIONS: CustomMapLocationRecord[] = [
     address: 'Hẻm 154 Nguyễn Thị Kiểu, Khu phố 13, P. Tân Thới Hiệp',
     description:
       'Công trình camera an ninh + đèn năng lượng mặt trời kết nối Chi đoàn KP 13 và đơn vị kết nghĩa.',
-    lat: 10.8648,
-    lng: 106.6476,
+    lat: 10.867355,
+    lng: 106.644699,
     unit_code: 'TTH.CD.KP13',
     created_by: 'Phạm Hữu Lộc',
   },

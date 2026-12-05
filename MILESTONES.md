@@ -66,7 +66,7 @@ Tài liệu này chia nhỏ lộ trình trong [ROADMAP.md](file:///d:/doanphuong
 
 ---
 
-## Milestone 4: Onboarding Gate, Điều Hành Giao Việc & Điều Lệ XIII (`/tasks`, `/governance`)
+## Milestone 4: Onboarding Gate, Điều Hành Giao Việc, Điểm danh GPS & Điều Lệ XIII (`/tasks`, `/governance`) ✅ DONE (Preview)
 - **Mục tiêu:** Đưa vào vận hành các luồng nghiệp vụ cốt lõi hàng tuần/hàng tháng của Thường trực, BTV, BCH, UBKT và Cơ sở Đoàn.
 - **Step-by-step:**
   - **Step 4.1 — Onboarding Gate (`OnboardingGateModal.tsx`):**

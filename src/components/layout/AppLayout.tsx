@@ -32,11 +32,17 @@ import {
   AlertTriangle,
   Info,
   GitFork,
+  Trophy,
+  Gavel,
+  MessageCircleHeart,
+  KeyRound,
 } from 'lucide-react';
 import CommandPalette from '@/components/layout/CommandPalette';
+import OnboardingGateModal from '@/components/tasks/OnboardingGateModal';
 import { useAuthStore } from '@/store/authStore';
 import { useUnitsStore } from '@/store/unitsStore';
 import { useM3Store } from '@/store/m3Store';
+import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
 import type { RoleCode } from '@/types/database';
@@ -100,36 +106,52 @@ const NAV_ITEMS: NavItem[] = [
     phase: 'ready',
   },
   {
-    id: 'reports',
-    label: 'Nộp báo cáo & Điểm danh',
-    href: '#reports-phase2',
-    icon: ClipboardCheck,
-    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'phase2',
+    id: 'tasks',
+    label: 'Hoạt động, Thi đua & Thiện nguyện',
+    href: '/tasks',
+    icon: Trophy,
+    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
   },
   {
-    id: 'inspection',
-    label: 'Kiểm tra & Giám sát',
-    href: '#inspection-phase2',
-    icon: ShieldCheck,
-    roles: ['UBKT', 'BTV', 'TT'],
-    phase: 'phase2',
+    id: 'feed',
+    label: 'Mạng xã hội Chi đoàn',
+    href: '/feed',
+    icon: MessageCircleHeart,
+    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
+  },
+  {
+    id: 'governance',
+    label: 'Biểu quyết & Điều lệ XIII',
+    href: '/governance',
+    icon: Gavel,
+    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
   },
   {
     id: 'approvals',
     label: 'Phê duyệt minh chứng',
-    href: '#approvals-phase2',
+    href: '/tasks?tab=tasks',
     icon: CheckSquare,
     roles: ['BTV', 'TT'],
-    phase: 'phase2',
+    phase: 'ready',
+  },
+  {
+    id: 'inspection',
+    label: 'Kiểm tra & Giám sát UBKT',
+    href: '/governance?tab=ubkt',
+    icon: ShieldCheck,
+    roles: ['UBKT', 'BTV', 'TT'],
+    phase: 'ready',
   },
   {
     id: 'admin',
-    label: 'Quản trị hệ thống',
-    href: '#admin-phase2',
+    label: 'Quản trị Tài khoản & Mật khẩu',
+    href: '/admin',
     icon: Settings,
-    roles: ['TT'],
-    phase: 'phase2',
+    roles: ['BTV', 'TT'],
+    phase: 'ready',
   },
 ];
 
@@ -159,14 +181,28 @@ interface AppLayoutProps {
 export default function AppLayout({ children, pageTitle = 'Bảng điều khiển' }: AppLayoutProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, login, loginAsGuest, logout } = useAuthStore();
+  const { user, login, loginAsGuest, logout, clearMustChangePassword } = useAuthStore();
   const { paidUnitDues, dbSource, dbRegion, dbSyncing, hydrateFromNhost } = useUnitsStore();
   const hydrateM3 = useM3Store((s) => s.hydrateFromNhost);
+  const hydrateM4 = useM4Store((s) => s.hydrateFromNhost);
+  const onboardingMap = useM4Store((s) => s.onboardingMap);
+  const m4Hydrated = useM4Store((s) => s.m4Hydrated);
+  const pendingSubmissionsCount = useM4Store(
+    (s) => s.submissions.filter((sub) => sub.status === 'Chờ duyệt').length
+  );
   const { toasts, dismissToast } = useToastStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [onboardingManualOpen, setOnboardingManualOpen] = useState(false);
+  const [onboardingWarningDismissed, setOnboardingWarningDismissed] = useState(false);
+  const [changePassOpen, setChangePassOpen] = useState(false);
+  const [cpCurrentPass, setCpCurrentPass] = useState('');
+  const [cpNewPass, setCpNewPass] = useState('');
+  const [cpConfirmPass, setCpConfirmPass] = useState('');
+  const [cpSubmitting, setCpSubmitting] = useState(false);
+  const { showToast } = useToastStore();
   const [phase2Toast, setPhase2Toast] = useState<string | null>(null);
   const [nowText, setNowText] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -186,7 +222,8 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   useEffect(() => {
     void hydrateFromNhost();
     void hydrateM3();
-  }, [hydrateFromNhost, hydrateM3]);
+    void hydrateM4();
+  }, [hydrateFromNhost, hydrateM3, hydrateM4]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -326,7 +363,11 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             (item.href === '/dashboard' && pathname === '/dashboard') ||
             (item.id === 'units' && pathname.startsWith('/units')) ||
             (item.id === 'documents' && pathname.startsWith('/documents')) ||
-            (item.id === 'map' && pathname.startsWith('/map'));
+            (item.id === 'map' && pathname.startsWith('/map')) ||
+            (item.id === 'tasks' && pathname.startsWith('/tasks')) ||
+            (item.id === 'feed' && pathname.startsWith('/feed')) ||
+            (item.id === 'governance' && pathname.startsWith('/governance')) ||
+            (item.id === 'admin' && pathname.startsWith('/admin'));
           return (
             <Link
               key={item.id}
@@ -364,6 +405,19 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
 
       {/* Footer / Logout */}
       <div className="border-t border-white/15 p-3 space-y-2.5">
+        {(currentRole === 'CD' || currentRole === 'LD') && (
+          <button
+            type="button"
+            onClick={() => {
+              setSidebarOpen(false);
+              setOnboardingManualOpen(true);
+            }}
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white/15 px-3 py-2 text-xs font-semibold text-white hover:bg-white/25 transition-colors"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Hồ sơ Onboarding đơn vị</span>
+          </button>
+        )}
         <div className="flex items-center justify-center gap-2.5 py-1">
           <img
             src="/images/logo-doan.webp"
@@ -606,7 +660,9 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                         {user?.name ?? 'Khách tham quan'}
                       </p>
                       <p className="text-[11px] font-semibold text-[#0056A3]">
-                        {user?.roleName ?? 'Khách xem công khai'} ({user?.code ?? 'GUEST'})
+                        {(currentRole === 'TT' || currentRole === 'BTV')
+                          ? `Quản lý Vận hành • ${user?.code}`
+                          : `${user?.roleName ?? 'Khách xem công khai'} (${user?.code ?? 'GUEST'})`}
                       </p>
                     </div>
                     <button
@@ -644,46 +700,68 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                     )}
                   </div>
 
-                  {/* Quick Role Switcher */}
-                  <div className="mt-3 pt-3 border-t border-gray-100">
-                    <p className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 mb-2">
-                      <RefreshCw className="h-3 w-3 text-[#0056A3]" />
-                      <span>Đổi nhanh góc nhìn vai trò:</span>
-                    </p>
-                    <div className="grid grid-cols-3 gap-1.5">
-                      {[
-                        { code: 'btv_01', label: 'TT (Lộc)' },
-                        { code: 'TTH.CD.KP01', label: 'CĐ KP01' },
-                        { code: 'TTH.LD.THNT', label: 'LĐ THNT' },
-                      ].map((item) => (
-                        <button
-                          key={item.code}
-                          type="button"
-                          onClick={() => {
-                            login(item.code);
-                            setProfileOpen(false);
-                          }}
-                          className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
-                            user?.code.toUpperCase() === item.code.toUpperCase()
-                              ? 'border-[#0056A3] bg-[#0056A3] text-white'
-                              : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-sky-50'
-                          }`}
-                        >
-                          {item.label}
-                        </button>
-                      ))}
+                  {/* Quick Role Switcher (chỉ dành cho Cấp Quản lý Vận hành xem thử góc nhìn cơ sở) */}
+                  {(currentRole === 'TT' || currentRole === 'BTV') && (
+                    <div className="mt-3 pt-3 border-t border-gray-100">
+                      <p className="text-[11px] font-semibold text-gray-500 flex items-center gap-1.5 mb-2">
+                        <RefreshCw className="h-3 w-3 text-[#0056A3]" />
+                        <span>Xem nhanh góc nhìn (chỉ Quản lý Vận hành):</span>
+                      </p>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {[
+                          { code: 'pbttt', label: 'PBT TT Đảng ủy' },
+                          { code: 'bithudoan', label: 'Bí thư ĐP (Lộc)' },
+                          { code: 'btv_04', label: 'Ban Thường vụ' },
+                          { code: 'cdkp1', label: 'Chi đoàn KP01' },
+                          { code: 'ldthnt', label: 'Liên đội THNT' },
+                          { code: 'ubkt1', label: 'Ủy ban Kiểm tra' },
+                        ].map((item) => (
+                          <button
+                            key={item.code}
+                            type="button"
+                            onClick={() => {
+                              login(item.code);
+                              setProfileOpen(false);
+                            }}
+                            className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                              (user?.username || user?.code || '').toLowerCase() === item.code.toLowerCase()
+                                ? 'border-[#0056A3] bg-[#0056A3] text-white'
+                                : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-sky-50'
+                            }`}
+                          >
+                            {item.label}
+                          </button>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          loginAsGuest();
+                          setProfileOpen(false);
+                        }}
+                        className="mt-1.5 w-full rounded-lg border border-gray-200 bg-white py-1.5 text-[11px] font-medium text-gray-600 hover:bg-gray-50"
+                      >
+                        Xem dưới góc nhìn Khách (GUEST)
+                      </button>
                     </div>
+                  )}
+
+                  {currentRole !== 'GUEST' && (
                     <button
                       type="button"
                       onClick={() => {
-                        loginAsGuest();
                         setProfileOpen(false);
+                        setCpCurrentPass('');
+                        setCpNewPass('');
+                        setCpConfirmPass('');
+                        setChangePassOpen(true);
                       }}
-                      className="mt-1.5 w-full rounded-lg border border-gray-200 bg-white py-1.5 text-[11px] font-medium text-gray-600 hover:bg-gray-50"
+                      className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-sky-50 py-2 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
                     >
-                      Xem dưới góc nhìn Khách (GUEST)
+                      <KeyRound className="h-3.5 w-3.5" />
+                      <span>Đổi mật khẩu cá nhân</span>
                     </button>
-                  </div>
+                  )}
 
                   <button
                     type="button"
@@ -745,7 +823,44 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
         )}
 
         {/* Main Content (Extra bottom padding on mobile for bottom nav bar) */}
-        <main className="flex-1 p-3.5 pb-24 sm:p-6 lg:p-8 lg:pb-8 flex flex-col">
+        <main className="flex-1 p-3 pb-24 sm:p-6 lg:p-8 lg:pb-8 flex flex-col">
+          {/* Non-blocking Onboarding Warning Banner for CD / LD */}
+          {m4Hydrated &&
+            (currentRole === 'CD' || currentRole === 'LD') &&
+            user?.code &&
+            !onboardingMap[user.code]?.is_onboarded &&
+            !onboardingWarningDismissed && (
+              <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 sm:px-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5 text-xs text-amber-900">
+                  <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold">
+                      Lưu ý Điều lệ XIII: Đơn vị chưa hoàn tất hồ sơ Onboarding ({user.code})
+                    </p>
+                    <p className="text-[11px] text-amber-800/90 mt-0.5">
+                      Bạn vẫn sử dụng toàn bộ hệ thống bình thường. Hãy bổ sung/cập nhật thông tin Bí thư, quân số ĐV và BCH Chi đoàn khi thuận tiện.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setOnboardingWarningDismissed(true)}
+                    className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                  >
+                    Để sau
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOnboardingManualOpen(true)}
+                    className="rounded-xl bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-amber-700"
+                  >
+                    Bổ sung ngay
+                  </button>
+                </div>
+              </div>
+            )}
+
           <div className="flex-1">{children}</div>
 
           {/* Standard Administrative Footer */}
@@ -822,47 +937,48 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                 <span>Tổng quan</span>
               </Link>
               <Link
+                href="/feed"
+                onClick={() => setActiveMobileTab('feed')}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  pathname.startsWith('/feed')
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <MessageCircleHeart className="h-5 w-5" />
+                <span>Mạng XH</span>
+              </Link>
+              <Link
+                href="/tasks?tab=tracking"
+                onClick={() => setActiveMobileTab('tasks')}
+                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
+                  pathname.startsWith('/tasks')
+                    ? 'text-[#0056A3] font-semibold'
+                    : 'text-gray-500'
+                }`}
+              >
+                <div className="relative">
+                  <Trophy className="h-5 w-5" />
+                  {(currentRole === 'TT' || currentRole === 'BTV') &&
+                    pendingSubmissionsCount > 0 && (
+                      <span className="absolute -right-2 -top-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">
+                        {pendingSubmissionsCount}
+                      </span>
+                    )}
+                </div>
+                <span>Thi đua</span>
+              </Link>
+              <Link
                 href="/units"
                 onClick={() => setActiveMobileTab('units')}
                 className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  pathname.startsWith('/units') && activeMobileTab !== 'dues'
+                  pathname.startsWith('/units')
                     ? 'text-[#0056A3] font-semibold'
                     : 'text-gray-500'
                 }`}
               >
                 <Users className="h-5 w-5" />
                 <span>Đơn vị</span>
-              </Link>
-              <Link
-                href="/units?tab=members&subtab=dues"
-                onClick={() => setActiveMobileTab('dues')}
-                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  activeMobileTab === 'dues'
-                    ? 'text-[#0056A3] font-semibold'
-                    : 'text-gray-500'
-                }`}
-              >
-                <div className="relative">
-                  <Wallet className="h-5 w-5" />
-                  {(currentRole === 'TT' || currentRole === 'BTV') && unpaidDuesCount > 0 && (
-                    <span className="absolute -right-2 -top-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">
-                      {unpaidDuesCount}
-                    </span>
-                  )}
-                </div>
-                <span>Đoàn phí</span>
-              </Link>
-              <Link
-                href="/dashboard#events"
-                onClick={() => setActiveMobileTab('events')}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  pathname === '/dashboard' && activeMobileTab === 'events'
-                    ? 'text-[#0056A3] font-semibold'
-                    : 'text-gray-500'
-                }`}
-              >
-                <Calendar className="h-5 w-5" />
-                <span>Sự kiện</span>
               </Link>
               <button
                 type="button"
@@ -882,6 +998,120 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
         onClose={() => setCmdOpen(false)}
         role={currentRole}
       />
+
+      <OnboardingGateModal
+        manualOpen={onboardingManualOpen}
+        onCloseManual={() => setOnboardingManualOpen(false)}
+      />
+
+      {/* Self-Service Change Password Modal */}
+      {changePassOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (cpNewPass.length < 6) {
+                showToast('Mật khẩu mới tối thiểu 6 ký tự', 'warning');
+                return;
+              }
+              if (cpNewPass !== cpConfirmPass) {
+                showToast('Xác nhận mật khẩu mới không khớp', 'warning');
+                return;
+              }
+              setCpSubmitting(true);
+              try {
+                const res = await fetch('/api/auth/change-password', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    username: user?.username || user?.id,
+                    currentPassword: cpCurrentPass,
+                    newPassword: cpNewPass,
+                  }),
+                });
+                const data = (await res.json()) as { ok?: boolean; error?: string };
+                if (!res.ok || !data.ok) {
+                  showToast(data.error || 'Không thể đổi mật khẩu', 'warning');
+                  return;
+                }
+                clearMustChangePassword();
+                setChangePassOpen(false);
+                showToast('Đã đổi mật khẩu thành công trên Nhost Postgres!', 'success');
+              } finally {
+                setCpSubmitting(false);
+              }
+            }}
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <KeyRound className="h-4 w-4 text-[#0056A3]" />
+                Đổi Mật khẩu ({user?.username || user?.code})
+              </h3>
+              <button type="button" onClick={() => setChangePassOpen(false)}>
+                <X className="h-5 w-5 text-slate-400" />
+              </button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Mật khẩu hiện tại *
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={cpCurrentPass}
+                  onChange={(e) => setCpCurrentPass(e.target.value)}
+                  placeholder="Nhập mật khẩu hiện tại (mặc định: 123456)"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Mật khẩu mới (tối thiểu 6 ký tự) *
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={cpNewPass}
+                  onChange={(e) => setCpNewPass(e.target.value)}
+                  className="min-h-[42px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-700 mb-1">
+                  Nhập lại mật khẩu mới *
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={cpConfirmPass}
+                  onChange={(e) => setCpConfirmPass(e.target.value)}
+                  className="min-h-[42px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setChangePassOpen(false)}
+                className="px-4 py-2 text-xs font-semibold text-slate-600 rounded-lg"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={cpSubmitting}
+                className="px-4 py-2 text-xs font-bold bg-[#0056A3] text-white rounded-lg hover:bg-[#004482] disabled:opacity-60"
+              >
+                {cpSubmitting ? 'Đang lưu...' : 'Xác nhận đổi mật khẩu'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
