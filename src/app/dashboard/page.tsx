@@ -1238,9 +1238,18 @@ export default function DashboardPage() {
                   Bản đồ Điểm nóng & Địa chỉ Đỏ
                 </h3>
               </div>
-              <span className="text-xs font-semibold text-[#0056A3]">
-                {filteredLocations.length} điểm
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-[#0056A3]">
+                  {filteredLocations.length} điểm
+                </span>
+                <Link
+                  href="/map"
+                  className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
+                >
+                  Bản đồ số
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
             </div>
 
             <div className="mb-3 flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -1482,6 +1491,13 @@ export default function DashboardPage() {
                     : `Xem tất cả (${filteredDocuments.length})`}
                 </button>
               )}
+              <Link
+                href="/documents"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-[#0056A3] px-3 py-2 text-xs font-semibold text-white hover:bg-[#004482]"
+              >
+                <span>Kho & Soạn NĐ 30</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
 

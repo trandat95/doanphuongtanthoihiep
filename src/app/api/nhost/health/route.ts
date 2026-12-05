@@ -9,6 +9,8 @@ interface HealthAggregateResult {
   union_members_aggregate: { aggregate: { count: number } };
   sister_progress_aggregate: { aggregate: { count: number } };
   nhcsxh_loans_aggregate: { aggregate: { count: number } };
+  documents_custom_aggregate: { aggregate: { count: number } };
+  map_locations_custom_aggregate: { aggregate: { count: number } };
 }
 
 export async function GET() {
@@ -34,6 +36,8 @@ export async function GET() {
         union_members_aggregate { aggregate { count } }
         sister_progress_aggregate { aggregate { count } }
         nhcsxh_loans_aggregate { aggregate { count } }
+        documents_custom_aggregate { aggregate { count } }
+        map_locations_custom_aggregate { aggregate { count } }
       }
     `);
 
@@ -49,6 +53,8 @@ export async function GET() {
         union_members: data.union_members_aggregate.aggregate.count,
         sister_progress: data.sister_progress_aggregate.aggregate.count,
         nhcsxh_loans: data.nhcsxh_loans_aggregate.aggregate.count,
+        documents_custom: data.documents_custom_aggregate.aggregate.count,
+        map_locations_custom: data.map_locations_custom_aggregate.aggregate.count,
       },
       checkedAt: new Date().toISOString(),
     });

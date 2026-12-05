@@ -18,6 +18,7 @@ import {
 import { db } from '@/lib/database';
 import { normalizeVi } from '@/lib/textUtils';
 import { useUnitsStore } from '@/store/unitsStore';
+import { useM3Store } from '@/store/m3Store';
 import type { RoleCode } from '@/types/database';
 
 interface SearchEntry {
@@ -39,6 +40,7 @@ interface CommandPaletteProps {
 export default function CommandPalette({ isOpen, onClose, role }: CommandPaletteProps) {
   const router = useRouter();
   const { unitOverrides } = useUnitsStore();
+  const { customDocs, customLocations } = useM3Store();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -81,6 +83,22 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         subtitle: 'Trang công khai cho thanh niên quét chuyển sinh hoạt',
         searchKeywords: 'qr code the chi doan chuyen sinh hoat',
         href: '/unit-card?code=TTH.CD.KP01',
+      },
+      {
+        id: 'shortcut-documents',
+        category: 'Lối tắt',
+        title: 'Kho Văn bản & Soạn nhanh Word NĐ 30/2020',
+        subtitle: 'Tra cứu văn bản Drive & xuất nhanh file .docx đúng thể thức',
+        searchKeywords: 'van ban docx word nghi dinh 30 cong van thong bao',
+        href: '/documents',
+      },
+      {
+        id: 'shortcut-map',
+        category: 'Lối tắt',
+        title: 'Bản đồ số Leaflet & Chấm tọa độ GPS',
+        subtitle: 'Xem 19+ địa điểm toàn phường & gắn công trình thanh niên',
+        searchKeywords: 'ban do map leaflet gps toa do cong trinh thanh nien',
+        href: '/map',
       },
     ];
 
@@ -170,7 +188,18 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         category: 'Văn bản',
         title: `${doc.doc_number} — ${doc.title}`,
         subtitle: `${doc.type} • ${doc.scope} • ${doc.date}`,
-        href: `/dashboard#documents`,
+        href: `/documents`,
+      });
+    });
+
+    customDocs.forEach((doc) => {
+      if (role === 'GUEST' && doc.scope !== 'Công khai') return;
+      entries.push({
+        id: `custom-doc-${doc.id}`,
+        category: 'Văn bản',
+        title: `${doc.doc_number} — ${doc.title}`,
+        subtitle: `${doc.doc_type} (NĐ 30/2020) • ${doc.scope} • ${doc.date}`,
+        href: `/documents`,
       });
     });
 
@@ -190,12 +219,22 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         category: 'Địa điểm',
         title: loc.name,
         subtitle: `${loc.category} • ${loc.address}`,
-        href: `/dashboard#map`,
+        href: `/map`,
+      });
+    });
+
+    customLocations.forEach((loc) => {
+      entries.push({
+        id: `custom-loc-${loc.id}`,
+        category: 'Địa điểm',
+        title: loc.name,
+        subtitle: `${loc.category} (GPS Nhost) • ${loc.address}`,
+        href: `/map`,
       });
     });
 
     return entries;
-  }, [role, unitOverrides]);
+  }, [role, unitOverrides, customDocs, customLocations]);
 
   const results = useMemo(() => {
     const visible =

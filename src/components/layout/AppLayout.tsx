@@ -36,6 +36,7 @@ import {
 import CommandPalette from '@/components/layout/CommandPalette';
 import { useAuthStore } from '@/store/authStore';
 import { useUnitsStore } from '@/store/unitsStore';
+import { useM3Store } from '@/store/m3Store';
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
 import type { RoleCode } from '@/types/database';
@@ -69,15 +70,15 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: 'map',
     label: 'Bản đồ số địa bàn',
-    href: '/dashboard#map',
+    href: '/map',
     icon: MapPin,
     roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
     phase: 'ready',
   },
   {
     id: 'documents',
-    label: 'Văn bản & Tài liệu',
-    href: '/dashboard#documents',
+    label: 'Văn bản & NĐ 30/2020',
+    href: '/documents',
     icon: FileText,
     roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
     phase: 'ready',
@@ -136,8 +137,8 @@ const MOBILE_QUICK_TABS = [
   { id: 'top', label: 'Tổng quan', href: '/dashboard#top', icon: LayoutDashboard },
   { id: 'kpi', label: 'Chỉ tiêu', href: '/dashboard#kpi', icon: BarChart3 },
   { id: 'events', label: 'Sự kiện', href: '/dashboard#events', icon: Calendar },
-  { id: 'map', label: 'Bản đồ', href: '/dashboard#map', icon: MapPin },
-  { id: 'documents', label: 'Văn bản', href: '/dashboard#documents', icon: FileText },
+  { id: 'map', label: 'Bản đồ', href: '/map', icon: MapPin },
+  { id: 'documents', label: 'Văn bản', href: '/documents', icon: FileText },
 ];
 
 const ROLE_BADGE_STYLES: Record<RoleCode, string> = {
@@ -160,6 +161,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const router = useRouter();
   const { user, login, loginAsGuest, logout } = useAuthStore();
   const { paidUnitDues, dbSource, dbRegion, dbSyncing, hydrateFromNhost } = useUnitsStore();
+  const hydrateM3 = useM3Store((s) => s.hydrateFromNhost);
   const { toasts, dismissToast } = useToastStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -183,7 +185,8 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
 
   useEffect(() => {
     void hydrateFromNhost();
-  }, [hydrateFromNhost]);
+    void hydrateM3();
+  }, [hydrateFromNhost, hydrateM3]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -321,7 +324,9 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
           const Icon = item.icon;
           const isActive =
             (item.href === '/dashboard' && pathname === '/dashboard') ||
-            (item.id === 'units' && pathname.startsWith('/units'));
+            (item.id === 'units' && pathname.startsWith('/units')) ||
+            (item.id === 'documents' && pathname.startsWith('/documents')) ||
+            (item.id === 'map' && pathname.startsWith('/map'));
           return (
             <Link
               key={item.id}
@@ -779,7 +784,12 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             <div className="grid grid-cols-5">
               {MOBILE_QUICK_TABS.map((tab) => {
                 const Icon = tab.icon;
-                const active = pathname === '/dashboard' && activeMobileTab === tab.id;
+                const active =
+                  tab.id === 'map'
+                    ? pathname.startsWith('/map')
+                    : tab.id === 'documents'
+                      ? pathname.startsWith('/documents')
+                      : pathname === '/dashboard' && activeMobileTab === tab.id;
                 return (
                   <Link
                     key={tab.id}

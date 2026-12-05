@@ -49,20 +49,20 @@ Tài liệu này chia nhỏ lộ trình trong [ROADMAP.md](file:///d:/doanphuong
 
 ---
 
-## Milestone 3: Kho Văn Bản, Xuất Word/Google Docs & Bản Đồ Số Leaflet (`/documents`, `/map`)
-- **Mục tiêu:** Số hóa kho tài liệu đồng bộ với Google Drive, soạn nhanh công văn chuẩn NĐ 30/2020 và nâng cấp bản đồ số tương tác.
-- **Step-by-step:**
+## Milestone 3: Kho Văn Bản, Xuất Word/Google Docs & Bản Đồ Số Leaflet (`/documents`, `/map`) (✅ Đã hoàn thành)
+- **Trạng thái:** `DONE` (Đã build, đồng bộ Nhost Postgres & deploy production trên Vercel).
+- **Mục tiêu:** Số hóa kho tài liệu đồng bộ với Google Drive & Nhost Postgres, soạn nhanh công văn chuẩn NĐ 30/2020 và nâng cấp bản đồ số tương tác.
+- **Step-by-step đã triển khai:**
   - **Step 3.1 — Trang Kho Văn bản (`/documents`):**
-    - Tìm kiếm theo số hiệu/trích yếu, lọc theo loại văn bản và phạm vi (`Công khai` / `Nội bộ`).
-    - Mở Drawer xem chi tiết metadata, link xem/tải file gốc trên Google Drive.
-  - **Step 3.2 — Soạn nhanh Văn bản chuẩn Nghị định 30/2020/NĐ-CP:**
-    - Mở khóa nút `+ Soạn nhanh CV / Thông báo` dành riêng cho `BTV` và `TT`.
-    - Form nhập nhanh: Loại văn bản, Số hiệu, Trích yếu, Nội dung, Nơi nhận → Xuất tải ngay file `.docx` (dùng thư viện `docx`) đúng thể thức Quốc hiệu, Tiêu ngữ, chữ ký.
+    - Tích hợp 11 văn bản gốc, các văn bản/kế hoạch nổi bật từ Google Drive (`Lịch Tuần 48/2026`, `Lễ hội Mùa đông 2026`, `Quy chế NGTTB 2026`) và bảng `documents_custom` trên Nhost Postgres (`/api/m3-state`, `useM3Store`).
+    - Tìm kiếm không dấu (`normalizeVi`), lọc theo loại văn bản, phạm vi (`Công khai` / `Nội bộ`) và nguồn; Drawer xem chi tiết, sao chép trích dẫn, mở link gốc Google Drive và tải bản `.docx`.
+  - **Step 3.2 — Soạn nhanh Văn bản chuẩn Nghị định 30/2020/NĐ-CP (`DocxComposerModal.tsx`, `docxExport.ts`):**
+    - Mở khóa nút `+ Soạn nhanh CV / Thông báo (NĐ 30)` dành riêng cho `BTV` và `TT`, kèm 3 mẫu nạp nhanh và xem trước bản A4 trực tiếp (*Thể thức Đoàn TNCS HCM* hoặc *Quốc hiệu NĐ 30/2020*).
+    - Kết xuất file `.docx` thật qua thư viện `docx` chuẩn khổ A4, font Times New Roman 13–14pt, Quốc hiệu/Tiêu ngữ, Nơi nhận và chữ ký, đồng thời lưu đồng bộ lên Nhost Postgres.
   - **Step 3.3 — Trang Bản đồ số Tương tác (`/map`):**
-    - Tích hợp `leaflet` + `react-leaflet` + OpenStreetMap hiển thị 19+ `map_locations` với marker phân màu theo loại.
-    - Nút **Chỉ đường Google Maps** cho từng địa điểm.
-    - Chế độ **Chấm tọa độ GPS** (click trên bản đồ để lấy `lat/lng` và thêm/cập nhật Công trình Thanh niên cho `CD`/`LD`/`BTV`/`TT`).
-- **Definition of Done (DoD):** File `.docx` tải về mở chuẩn trên Microsoft Word / Google Docs; Bản đồ Leaflet hiển thị chính xác 19 điểm và chấm được tọa độ mới.
+    - Tích hợp `leaflet` + `react-leaflet` + OpenStreetMap hiển thị 19 địa điểm nền cùng điểm GPS tùy chỉnh từ bảng `map_locations_custom` trên Nhost Postgres (`InteractiveLeafletMap.tsx`), phân màu theo loại, tìm kiếm không dấu, định vị vị trí người dùng (`Geolocation`) và nút **Chỉ đường Google Maps**.
+    - Chế độ **Chấm tọa độ GPS** (click trực tiếp lên bản đồ để lấy `Lat/Lng`, gắn với Chi đoàn/Liên đội và lưu ngay lên Nhost Postgres cho `CD`/`LD`/`UBKT`/`BCH`/`BTV`/`TT`).
+- **Definition of Done (DoD):** `tsc --noEmit` & `npm run build` pass `0` lỗi; File `.docx` tải về mở chuẩn theo NĐ 30/2020; Bản đồ Leaflet hiển thị chính xác toàn bộ điểm và chấm/lưu được tọa độ mới lên Nhost Postgres.
 
 ---
 

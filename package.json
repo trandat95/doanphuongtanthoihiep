@@ -9,11 +9,15 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@types/leaflet": "^1.9.23",
+    "docx": "^9.16.2",
+    "leaflet": "^1.9.4",
     "lucide-react": "^0.368.0",
     "next": "14.2.3",
     "qrcode": "^1.5.4",
     "react": "^18",
     "react-dom": "^18",
+    "react-leaflet": "^4.2.1",
     "recharts": "^3.11.3",
     "xlsx": "^0.18.5",
     "zustand": "^5.1.0"
