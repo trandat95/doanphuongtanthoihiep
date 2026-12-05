@@ -228,6 +228,18 @@ export interface DatabaseSchema {
   award_nominations_2026: AwardNominations2026;
   initiatives_and_models: InitiativeModel[];
   documents_repository: DocumentItem[];
+  activities_gallery_2026?: Array<{
+    id: string;
+    slug: string;
+    title: string;
+    category: string;
+    unit_code: string;
+    unit_name: string;
+    activity_date: string;
+    location: string;
+    impact_summary: string;
+    image_url: string;
+  }>;
 }
 
 export interface AuthUser {

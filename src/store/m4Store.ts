@@ -2,6 +2,7 @@
 
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
+import activities2026Data from '@/data/activities_2026.json';
 import type {
   CharityGalleryItemM4,
   GovernanceRecordM4,
@@ -94,16 +95,28 @@ const SEED_TASKS: TaskItemM4[] = [
 const SEED_GALLERY: CharityGalleryItemM4[] = [
   {
     id: 'gal_01',
-    title: 'Điểm "Suất ăn 0 đồng – Chia sẻ yêu thương" tại KP17 & KP18',
+    title: 'Ngày hội Hiến máu Tình nguyện "Giọt hồng Tuổi trẻ" Phường Tân Thới Hiệp',
     category: 'Thiện nguyện - An sinh',
     unit_code: 'TTH.CD.KP17',
-    unit_name: 'Chi đoàn KP 17 & Chi đoàn KP 18',
-    activity_date: '2026-12-02',
-    location: '26 HT43 & Hẻm 621/39 Trần Thị Hè',
-    impact_summary: '450 suất ăn miễn phí • 33 ĐVTN phục vụ • Hỗ trợ công nhân & lao động nghèo',
+    unit_name: 'Đoàn phường & Hội Chữ thập đỏ Tân Thới Hiệp',
+    activity_date: '2026-07-12',
+    location: 'Trung tâm Văn hóa & Điểm tiếp nhận Phường Tân Thới Hiệp',
+    impact_summary: 'Đông đảo ĐVTN và người dân hiến máu nhân đạo • Phục vụ nhiệt tình tại điểm tiếp nhận',
     image_url: '/images/act-hienmau.webp',
     is_featured: true,
   },
+  ...activities2026Data.map((a, idx) => ({
+    id: `gal_2026_${a.slug}`,
+    title: a.title,
+    category: (a.category as CharityGalleryItemM4['category']) || 'Truyền thống & Văn hóa',
+    unit_code: a.unit_code,
+    unit_name: a.unit_name,
+    activity_date: a.activity_date,
+    location: a.location,
+    impact_summary: a.impact_summary,
+    image_url: a.image_url,
+    is_featured: idx < 5,
+  })),
   {
     id: 'gal_02',
     title: 'Công trình Thanh niên Công viên Cây Xoài (>500m², 150m² tranh tường)',

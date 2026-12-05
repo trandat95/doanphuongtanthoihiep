@@ -76,18 +76,18 @@ const GALLERY_PHOTOS = [
   },
   {
     src: '/images/act-cayxoai.webp',
-    title: 'Công trình Thanh niên Xanh & An toàn',
-    caption: 'Phối hợp Chi đoàn Điện lực An Phú Đông lắp đặt đèn năng lượng mặt trời phục vụ cộng đồng',
+    title: 'Công trình Công viên Cây Xoài (>500m²)',
+    caption: 'Cải tạo sân chơi công cộng >500m², 150m² tranh tường & lắp đặt thiết bị cộng đồng tại KDC Chợ Cây Xoài',
   },
   {
-    src: '/images/act-nhansu.webp',
-    title: 'Kiện toàn Nhân sự Thường trực',
-    caption: 'Lễ công bố và trao quyết định cán bộ Đoàn phường Tân Thới Hiệp năm 2026',
+    src: '/images/activities-2026/thap-nen-tri-an-27-7.webp',
+    title: 'Lễ Thắp nến Tri ân Liệt sĩ 27/7/2026',
+    caption: 'Đông đảo ĐVTN thắp nến tri ân các Anh hùng Liệt sĩ tại Đài Tưởng niệm Phường Tân Thới Hiệp',
   },
   {
-    src: '/images/act-hienmau.webp',
-    title: 'Ngày hội Hiến máu Tình nguyện',
-    caption: 'Đông đảo đoàn viên, thanh niên và người dân phường tham gia hiến máu nhân đạo',
+    src: '/images/activities-2026/trao-sua-dong-hanh-kham-suc-khoe.webp',
+    title: 'Trao sữa & Đồng hành Khám sức khỏe',
+    caption: 'Chi đoàn và nhóm Thiện nguyện phát sữa dinh dưỡng, hỗ trợ người dân thăm khám sức khỏe cộng đồng',
   },
 ];
 

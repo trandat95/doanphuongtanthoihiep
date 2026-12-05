@@ -17,6 +17,10 @@ interface HealthAggregateResult {
   governance_m4_aggregate: { aggregate: { count: number } };
   social_posts_m4_aggregate: { aggregate: { count: number } };
   auth_users_m4_aggregate: { aggregate: { count: number } };
+  events_m5_aggregate: { aggregate: { count: number } };
+  emulation_m5_aggregate: { aggregate: { count: number } };
+  awards_m5_aggregate: { aggregate: { count: number } };
+  cms_items_m5_aggregate: { aggregate: { count: number } };
 }
 
 export async function GET() {
@@ -50,6 +54,10 @@ export async function GET() {
         governance_m4_aggregate { aggregate { count } }
         social_posts_m4_aggregate { aggregate { count } }
         auth_users_m4_aggregate { aggregate { count } }
+        events_m5_aggregate { aggregate { count } }
+        emulation_m5_aggregate { aggregate { count } }
+        awards_m5_aggregate { aggregate { count } }
+        cms_items_m5_aggregate { aggregate { count } }
       }
     `);
 
@@ -73,6 +81,10 @@ export async function GET() {
         governance_m4: data.governance_m4_aggregate.aggregate.count,
         social_posts_m4: data.social_posts_m4_aggregate.aggregate.count,
         auth_users_m4: data.auth_users_m4_aggregate.aggregate.count,
+        events_m5: data.events_m5_aggregate.aggregate.count,
+        emulation_m5: data.emulation_m5_aggregate.aggregate.count,
+        awards_m5: data.awards_m5_aggregate.aggregate.count,
+        cms_items_m5: data.cms_items_m5_aggregate.aggregate.count,
       },
       checkedAt: new Date().toISOString(),
     });

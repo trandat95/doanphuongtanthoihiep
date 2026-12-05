@@ -11,6 +11,7 @@ const beVietnamPro = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   title: "Tuổi trẻ Tân Thới Hiệp - Hệ thống Điều hành",
   description: "Hệ thống Điều hành Hoạt động Số — Tuổi trẻ Phường Tân Thới Hiệp",
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/images/logo-tth.webp",
     apple: "/images/logo-tth.webp",

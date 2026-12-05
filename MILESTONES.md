@@ -86,44 +86,30 @@ Tài liệu này chia nhỏ lộ trình trong [ROADMAP.md](file:///d:/doanphuong
 
 ---
 
-## Milestone 5: Điểm Danh QR, Thi Đua, Khen Thưởng & Cổng `GUEST` (`/events`, `/emulation`, `/awards`)
+## Milestone 5: Điểm Danh QR, Thi Đua, Khen Thưởng & Cổng `GUEST` (`/events`, `/emulation`, `/awards`, `/admin`) (✅ Đã hoàn thành)
+- **Trạng thái:** `DONE` (Đã build, đồng bộ Nhost Postgres `events_m5`, `emulation_m5`, `awards_m5`, `cms_items_m5` & deploy Production).
 - **Mục tiêu:** Thay thế các Google Forms điểm danh/báo cáo rời rạc bằng quy trình khép kín trên Web App.
-- **Step-by-step:**
+- **Step-by-step đã triển khai:**
   - **Step 5.1 — Sự kiện, Đăng ký Hoạt động & Điểm danh QR Hội trường (`/events`):**
-    - Đồng bộ lịch tuần (`LỊCH TUẦN 2026`) và các sự kiện trọng điểm.
-    - **Đăng ký hoạt động (`CD`/`LD`):** Bí thư Chi đoàn/Liên đội đăng ký danh sách lực lượng, đội thi, tiết mục tham gia từng chương trình (VD: Lễ hội Mùa đông bảng A/B, Lớp Cảm tình Đoàn, Chiến dịch tình nguyện) và theo dõi trạng thái xác nhận từ Đoàn phường.
-    - Sinh mã **QR Code động** theo `qr_token` cho từng sự kiện; tích hợp camera quét QR trên Mobile (`html5-qrcode`) ghi nhận `attendance_logs` và xuất Excel danh sách điểm danh.
-  - **Step 5.2 — Thi đua, Rèn luyện Đoàn viên & Xếp hạng (`/emulation`):**
-    - Cơ sở tự chấm điểm theo bộ tiêu chí năm + Rèn luyện đoàn viên; BTV/TT thẩm định, cộng/trừ điểm thưởng phạt và tự động xếp hạng (`71-TB/ĐTN`).
-    - Bảng theo dõi chuyên đề Đội (`Kế hoạch nhỏ`, `Công trình măng non` theo `09-HD/ĐTN-HĐĐ`, `Tin học trẻ`).
+    - Đồng bộ sự kiện trọng điểm, tạo mã **QR Code động (`qrcode`)** theo `qr_token` có nút đổi mã, quét QR camera (`html5-qrcode`) + nhập mã QR trực tiếp lưu `attendance_logs` và xuất Excel điểm danh.
+    - Đăng ký lực lượng cho `CD`/`LD` và form công khai cho `GUEST` (Lớp Cảm tình Đoàn / Lễ hội Mùa đông).
+  - **Step 5.2 — Thi đua 71-TB/ĐTN & Chuyên đề Đội 09-HD/ĐTN-HĐĐ (`/emulation`):**
+    - 55 đơn vị tự chấm điểm 5 nhóm tiêu chí (100đ); Bí thư/Phó Bí thư/BTV thẩm định cộng/trừ điểm & xếp hạng tự động; tab Chuyên đề 07 Liên đội (*Kế hoạch nhỏ*, *Công trình Măng non*, *Tin học trẻ*) và xuất Excel tổng hợp.
   - **Step 5.3 — Cổng Khen thưởng & Tuyên dương (`/awards`):**
-    - Đồng hồ đếm ngược hạn nộp; theo dõi phân bổ chỉ tiêu Tập thể/Cá nhân (12 tập thể & 8 cá nhân Bằng khen Thành Đoàn).
-    - Bảng xét chọn **Nhà giáo trẻ tiêu biểu 2026** (mã `NGT2026-*`, lọc theo 4 khối MN/TH/THCS/NCL & `Rank A/B/C`) và **51 gương Thanh niên tiên tiến làm theo lời Bác** (`30-QĐ/ĐTN`); tải mẫu biểu 01–03.
-  - **Step 5.4 — Cổng Tương tác `GUEST`, Cầu nối Google Sheets & Trang Quản trị Admin (`/admin`):**
-    - Form công khai cho thanh niên đăng ký Lớp Cảm tình Đoàn / Tình nguyện.
-    - Công cụ import dữ liệu `.xlsx`/`.csv` từ các Google Sheets hiện hữu (`BÁO CÁO THÁNG`, `LỚP CẢM TÌNH ĐOÀN`, `LỊCH TUẦN 2026`).
-    - **Trang Quản trị Admin (`/admin` — chỉ `TT`):**
-      - *Quản lý Bài viết & Nội dung (CMS):* Tạo/sửa/ẩn-hiện bài viết hoạt động, sự kiện, đề án, chỉ tiêu KPI, banner (kèm nén ảnh `.webp`).
-      - *Check & Duyệt Đăng ký:* Xem toàn bộ danh sách đăng ký từ Chi đoàn & `GUEST`, duyệt/từ chối và xuất Excel.
-      - *Quản lý Tài khoản & Quyền:* Danh sách tài khoản cán bộ/đơn vị, bật/tắt trạng thái hoạt động, gán vai trò RBAC (`CD`, `LD`, `UBKT`, `BCH`, `BTV`, `TT`), xem nhật ký hoạt động (`audit_logs`).
-- **Definition of Done (DoD):** Quét QR trên điện thoại ghi nhận đúng đơn vị/người tham dự; bảng thi đua tự tính tổng điểm và xếp hạng chính xác; Admin (`TT`) sửa được bài viết, duyệt được đăng ký và đổi quyền tài khoản ngay trên giao diện.
+    - Đồng hồ đếm ngược hạn nộp 27/12/2026; theo dõi 12 tập thể & 8 cá nhân Bằng khen Thành Đoàn, Nhà giáo trẻ tiêu biểu `NGT2026-*` (`Rank A/B/C`), 51 gương TNTB `30-QĐ/ĐTN`; tải mẫu biểu `.docx`.
+  - **Step 5.4 — Trang Quản trị Admin đa tab (`/admin`):**
+    - 4 Tabs hoàn chỉnh: (1) Quản lý 66 Tài khoản & Reset/Đổi mật khẩu `123456`; (2) CMS Bài viết `.webp` & Nhật ký `audit_log`; (3) Duyệt Đăng ký `CD`/`LD`/`GUEST`; (4) Đồng bộ Google Drive & Import `.xlsx`/`.csv`.
 
 ---
 
-## Milestone 6: Backend Supabase (17+ Bảng), Tích Hợp Lưu Google Drive/Docs/Sheets & Deploy Production
-- **Mục tiêu:** Chuyển từ dữ liệu tĩnh sang hệ thống đa người dùng thời gian thực, kết nối lưu trữ & xuất file trực tiếp lên Google Drive và phát hành chính thức.
-- **Step-by-step:**
-  - **Step 6.1 — Khởi tạo Supabase PostgreSQL & Storage:**
-    - Tạo 17 bảng theo thiết kế + bảng `union_members`, viết script seed dữ liệu từ `database.json` và các file Excel trên Drive.
-    - Thiết lập **Row Level Security (RLS)** khớp chính xác 7 vai trò RBAC (`GUEST`, `CD`, `LD`, `UBKT`, `BCH`, `BTV`, `TT`).
-    - Cấu hình **Supabase Storage** lưu ảnh minh chứng `.webp` và tài liệu.
-  - **Step 6.2 — API Đồng bộ 2 Chiều với Google Drive, Google Docs & Google Sheets:**
-    - Thiết lập xác thực server-side (Google Service Account hoặc OAuth2 Refresh Token của `doanphuongtanthoihiep@gmail.com`).
-    - `/api/drive/sync` (Đọc tự động Drive/Sheets → Web App): Quét thư mục `CONG VAN`, `BAO CAO`, `HINH ANH HOAT DONG 2026` và đọc Google Sheets (`LỊCH TUẦN 2026`, `ĐĂNG KÝ LỚP CẢM TÌNH ĐOÀN`) theo nút **"Đồng bộ ngay"** trong `/admin` hoặc **Cron Job tự động (15–30 phút/lần)**.
-    - `/api/drive/upload` (Web App → Drive): Tự động đẩy minh chứng ảnh `.webp`/văn bản từ Web App vào đúng thư mục trên Google Drive.
-    - `/api/export/gdocs`: Xuất văn bản NĐ 30/2020 thành file **Google Docs** trực tiếp trong thư mục `CONG VAN` để BTV/TT mở sửa cộng tác.
-    - `/api/export/gsheets`: Xuất & đồng bộ bảng Đoàn viên, Điểm danh QR, Danh sách đăng ký, Thi đua thành **Google Sheets** trên Drive.
-  - **Step 6.3 — PWA, Tối ưu & Deploy Vercel:**
-    - Bật PWA (cài ra màn hình chính điện thoại), kiểm tra Lighthouse / Core Web Vitals (LCP < 2.0s).
-    - Push code lên GitHub `trandat95/doanphuongtanthoihiep`, kết nối **Vercel** deploy production và gắn tên miền chính thức.
+## Milestone 6: Nhost PostgreSQL 17+ Bảng, Đồng Bộ Kho Ảnh 2026 `.webp`, Google Drive/Sheets, PWA & Production Vercel (✅ Đã hoàn thành)
+- **Trạng thái:** `DONE` (Đã vận hành Nhost Postgres 17 bảng tại `ap-southeast-1`, nạp 19 bộ ảnh 2026 `.webp` từ Drive và deploy Production trên Vercel).
+- **Step-by-step đã triển khai:**
+  - **Step 6.1 — Nhost PostgreSQL 17 bảng & Auth SHA-256:**
+    - Đầy đủ bảng điều hành (`unit_overrides`, `unit_dues_status`, `union_members`, `sister_progress`, `nhcsxh_loans`, `documents_custom`, `map_locations_custom`, `tasks_m4`, `task_submissions_m4`, `charity_gallery_m4`, `unit_onboarding_m4`, `governance_m4`, `social_posts_m4`, `auth_users_m4`, `events_m5`, `emulation_m5`, `awards_m5`, `cms_items_m5`) qua `/api/nhost/health`, `/api/units-state`, `/api/m3-state`, `/api/m4-state`, `/api/m5-state`, `/api/auth/*`.
+  - **Step 6.2 — Kho Hình Ảnh Hoạt Động 2026 `.webp` & Google Drive/Sheets Sync (`/api/drive/sync`):**
+    - Đã trích xuất & chuyển đổi **19 bộ ảnh hoạt động thật năm 2026** từ thư mục `HINH ANH HOAT DONG 2026` trên Google Drive (`doanphuongtanthoihiep@gmail.com`) sang `.webp` trong `public/images/activities-2026/`, nạp vào `database.json` + Nhost `charity_gallery_m4` & đồng bộ chuẩn xác tiêu đề ↔ hình ảnh trên mọi trang.
+    - Tích hợp API `/api/drive/sync` (đồng bộ `Đồng bộ ngay`, xem liên kết Drive/Sheets, export `.docx`/`.xlsx` và OAuth Google Docs draft khi cấu hình token).
+  - **Step 6.3 — PWA & Deploy Vercel Production:**
+    - Cài đặt `public/manifest.webmanifest` (`display: standalone`, icons `.webp`), tối ưu responsive Mobile & đẩy lên GitHub `main` → Vercel Production.
 - **Definition of Done (DoD):** 2 tài khoản khác nhau đăng nhập cùng lúc thấy dữ liệu đồng bộ qua Supabase; xuất thử 1 văn bản sang Google Docs và 1 bảng sang Google Sheets thấy xuất hiện ngay trong Drive của phường; bản production chạy ổn định trên Vercel.

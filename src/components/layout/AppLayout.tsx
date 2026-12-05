@@ -36,6 +36,8 @@ import {
   Gavel,
   MessageCircleHeart,
   KeyRound,
+  QrCode,
+  Award,
 } from 'lucide-react';
 import CommandPalette from '@/components/layout/CommandPalette';
 import OnboardingGateModal from '@/components/tasks/OnboardingGateModal';
@@ -43,6 +45,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useUnitsStore } from '@/store/unitsStore';
 import { useM3Store } from '@/store/m3Store';
 import { useM4Store } from '@/store/m4Store';
+import { useM5Store } from '@/store/m5Store';
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
 import type { RoleCode } from '@/types/database';
@@ -122,6 +125,30 @@ const NAV_ITEMS: NavItem[] = [
     phase: 'ready',
   },
   {
+    id: 'events',
+    label: 'Sự kiện, QR & Đăng ký',
+    href: '/events',
+    icon: QrCode,
+    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
+  },
+  {
+    id: 'emulation',
+    label: 'Thi đua & Chuyên đề Đội',
+    href: '/emulation',
+    icon: ClipboardCheck,
+    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
+  },
+  {
+    id: 'awards',
+    label: 'Khen thưởng & Tuyên dương',
+    href: '/awards',
+    icon: Award,
+    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
+  },
+  {
     id: 'governance',
     label: 'Biểu quyết & Điều lệ XIII',
     href: '/governance',
@@ -185,6 +212,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const { paidUnitDues, dbSource, dbRegion, dbSyncing, hydrateFromNhost } = useUnitsStore();
   const hydrateM3 = useM3Store((s) => s.hydrateFromNhost);
   const hydrateM4 = useM4Store((s) => s.hydrateFromNhost);
+  const hydrateM5 = useM5Store((s) => s.hydrateFromNhost);
   const onboardingMap = useM4Store((s) => s.onboardingMap);
   const m4Hydrated = useM4Store((s) => s.m4Hydrated);
   const pendingSubmissionsCount = useM4Store(
@@ -223,7 +251,8 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
     void hydrateFromNhost();
     void hydrateM3();
     void hydrateM4();
-  }, [hydrateFromNhost, hydrateM3, hydrateM4]);
+    void hydrateM5();
+  }, [hydrateFromNhost, hydrateM3, hydrateM4, hydrateM5]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -366,6 +395,9 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             (item.id === 'map' && pathname.startsWith('/map')) ||
             (item.id === 'tasks' && pathname.startsWith('/tasks')) ||
             (item.id === 'feed' && pathname.startsWith('/feed')) ||
+            (item.id === 'events' && pathname.startsWith('/events')) ||
+            (item.id === 'emulation' && pathname.startsWith('/emulation')) ||
+            (item.id === 'awards' && pathname.startsWith('/awards')) ||
             (item.id === 'governance' && pathname.startsWith('/governance')) ||
             (item.id === 'admin' && pathname.startsWith('/admin'));
           return (

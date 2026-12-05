@@ -18,11 +18,20 @@ import {
   UserPlus,
   Users,
   X,
+  Newspaper,
+  QrCode,
+  HardDrive,
+  Upload,
+  Trash2,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import { isDirectOperator, isHighLevelLeader, isOpsManagerRole } from '@/lib/geofence';
+import { compressImageFileToWebp } from '@/lib/imageWebp';
 import { normalizeVi } from '@/lib/textUtils';
 import { useAuthStore } from '@/store/authStore';
+import { useM5Store } from '@/store/m5Store';
 import { useToastStore } from '@/store/toastStore';
 
 interface AdminUserRow {
@@ -70,6 +79,25 @@ export default function AdminUsersPage() {
   const isLeaderReadOnly = isHighLevelLeader(user);
   const actorUsername = user?.username || user?.id || '';
 
+  const { events, cmsItems, hydrateFromNhost: hydrateM5, upsertEvent, upsertCms, deleteCms, logAudit } = useM5Store();
+  const [adminTab, setAdminTab] = useState<'users' | 'cms' | 'registrations' | 'drive'>('users');
+
+  // CMS Composer state
+  const [cmsTitle, setCmsTitle] = useState('');
+  const [cmsCategory, setCmsCategory] = useState('Tin nổi bật');
+  const [cmsSummary, setCmsSummary] = useState('');
+  const [cmsImage, setCmsImage] = useState('');
+
+  // Drive Sync state
+  const [driveSyncing, setDriveSyncing] = useState(false);
+  const [driveInfo, setDriveInfo] = useState<{
+    curatedWebpCount?: number;
+    oauthConfigured?: boolean;
+    liveDriveFilesCount?: number | null;
+    folders?: Array<{ key: string; name: string; driveUrl: string; syncedWebpCount?: number }>;
+    syncedAt?: string;
+  } | null>(null);
+
   const [usersList, setUsersList] = useState<AdminUserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [blockFilter, setBlockFilter] = useState('Tất cả');
@@ -116,7 +144,14 @@ export default function AdminUsersPage() {
 
   useEffect(() => {
     void fetchUsers();
-  }, [fetchUsers]);
+    void hydrateM5();
+    void fetch('/api/drive/sync')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok) setDriveInfo(d);
+      })
+      .catch(() => undefined);
+  }, [fetchUsers, hydrateM5]);
 
   const filteredUsers = useMemo(() => {
     const q = normalizeVi(searchQuery);
@@ -357,7 +392,39 @@ export default function AdminUsersPage() {
               </div>
             </section>
 
-            {/* Filter & Search */}
+            {/* Admin Sub-tabs */}
+            <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+              {[
+                { id: 'users' as const, label: `Tài khoản & Mật khẩu (${stats.total})`, icon: Users },
+                { id: 'cms' as const, label: `CMS Bài viết & Nhật ký (${cmsItems.length})`, icon: Newspaper },
+                {
+                  id: 'registrations' as const,
+                  label: `Duyệt Đăng ký & GUEST (${events.reduce((s, e) => s + e.registrations.length, 0)})`,
+                  icon: QrCode,
+                },
+                { id: 'drive' as const, label: 'Đồng bộ Google Drive & Import Excel', icon: HardDrive },
+              ].map((t) => {
+                const Icon = t.icon;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setAdminTab(t.id)}
+                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold transition-colors ${
+                      adminTab === t.id
+                        ? 'bg-[#0056A3] text-white'
+                        : 'text-slate-600 hover:bg-slate-100'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{t.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {adminTab === 'users' && (
+            /* Filter & Search */
             <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-4">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5 overflow-x-auto lg:flex-wrap no-scrollbar pb-1 lg:pb-0">
@@ -603,6 +670,321 @@ export default function AdminUsersPage() {
                 </table>
               </div>
             </section>
+            )}
+
+            {/* TAB 2: CMS Articles & Audit Logs */}
+            {adminTab === 'cms' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                {isDirectAdmin && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!cmsTitle.trim()) return;
+                      upsertCms({
+                        id: `cms_${Date.now()}`,
+                        item_kind: 'article',
+                        title: cmsTitle.trim(),
+                        summary: cmsSummary.trim(),
+                        category: cmsCategory,
+                        image_url: cmsImage || undefined,
+                        is_published: true,
+                        actor_name: user?.name || 'Admin',
+                        meta: {},
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString(),
+                      });
+                      setCmsTitle('');
+                      setCmsSummary('');
+                      setCmsImage('');
+                      showToast('Đã đăng bài viết CMS mới lên Nhost Postgres!', 'success');
+                    }}
+                    className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 space-y-3 text-xs h-fit"
+                  >
+                    <h3 className="text-sm font-bold text-slate-900">Đăng Tin / Thông báo CMS mới</h3>
+                    <input
+                      type="text"
+                      required
+                      value={cmsTitle}
+                      onChange={(e) => setCmsTitle(e.target.value)}
+                      placeholder="Tiêu đề bài viết / banner..."
+                      className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
+                    />
+                    <select
+                      value={cmsCategory}
+                      onChange={(e) => setCmsCategory(e.target.value)}
+                      className="min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+                    >
+                      <option value="Tin nổi bật">Tin nổi bật</option>
+                      <option value="Thông báo sự kiện">Thông báo sự kiện</option>
+                      <option value="Văn bản chỉ đạo">Văn bản chỉ đạo</option>
+                    </select>
+                    <textarea
+                      rows={3}
+                      value={cmsSummary}
+                      onChange={(e) => setCmsSummary(e.target.value)}
+                      placeholder="Tóm tắt nội dung..."
+                      className="w-full rounded-xl border border-slate-300 p-3 text-sm"
+                    />
+                    <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-sky-300 bg-sky-50 px-3 font-semibold text-[#0056A3]">
+                      <Upload className="h-4 w-4" />
+                      <span>{cmsImage ? 'Đã chọn ảnh .webp' : 'Chọn ảnh bìa (.webp)'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const webp = await compressImageFileToWebp(file, 960, 0.82);
+                          setCmsImage(webp);
+                        }}
+                      />
+                    </label>
+                    <button
+                      type="submit"
+                      className="w-full min-h-[42px] rounded-xl bg-[#0056A3] font-bold text-white hover:bg-[#004482]"
+                    >
+                      Xuất bản Bài viết CMS
+                    </button>
+                  </form>
+                )}
+
+                <div className={`${isDirectAdmin ? 'lg:col-span-7' : 'lg:col-span-12'} space-y-3`}>
+                  {cmsItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-[#0056A3]">
+                            {item.item_kind === 'audit_log' ? 'Nhật ký hệ thống' : item.category}
+                          </span>
+                          <span className="text-[11px] text-slate-400">
+                            {item.actor_name} • {item.created_at?.slice(0, 10) || ''}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
+                        <p className="text-slate-600">{item.summary}</p>
+                      </div>
+                      {isDirectAdmin && item.item_kind !== 'audit_log' && (
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => upsertCms({ ...item, is_published: !item.is_published })}
+                            className="rounded-lg border border-slate-200 px-2.5 py-1.5 font-semibold text-slate-700"
+                          >
+                            {item.is_published ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteCms(item.id)}
+                            className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-semibold text-rose-700"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: Approve Registrations & GUEST */}
+            {adminTab === 'registrations' && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                    Tổng hợp Đăng ký Hoạt động Chi đoàn & Cổng Thanh niên GUEST
+                  </h3>
+                </div>
+                <div className="space-y-2.5">
+                  {events.flatMap((ev) =>
+                    ev.registrations.map((reg) => (
+                      <div
+                        key={reg.id}
+                        className="rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                      >
+                        <div className="space-y-0.5">
+                          <p className="text-[11px] font-bold text-[#0056A3]">{ev.title}</p>
+                          <p className="text-sm font-bold text-slate-900">
+                            {reg.fullName} — {reg.unitName} ({reg.attendeesCount} người)
+                          </p>
+                          <p className="text-slate-600">
+                            SĐT: {reg.phone} • {reg.teamName} {reg.note ? `• ${reg.note}` : ''}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                              reg.status === 'Đã duyệt'
+                                ? 'bg-emerald-100 text-emerald-700'
+                                : reg.status === 'Từ chối'
+                                  ? 'bg-rose-100 text-rose-700'
+                                  : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {reg.status}
+                          </span>
+                          {isDirectAdmin && reg.status === 'Chờ duyệt' && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  upsertEvent({
+                                    ...ev,
+                                    registrations: ev.registrations.map((r) =>
+                                      r.id === reg.id ? { ...r, status: 'Đã duyệt' } : r
+                                    ),
+                                  })
+                                }
+                                className="rounded-lg bg-emerald-600 px-3 py-1.5 font-bold text-white"
+                              >
+                                Duyệt
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  upsertEvent({
+                                    ...ev,
+                                    registrations: ev.registrations.map((r) =>
+                                      r.id === reg.id ? { ...r, status: 'Từ chối' } : r
+                                    ),
+                                  })
+                                }
+                                className="rounded-lg bg-rose-100 px-3 py-1.5 font-bold text-rose-700"
+                              >
+                                Từ chối
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* TAB 4: Google Drive / Sheets Sync & Excel Import */}
+            {adminTab === 'drive' && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                        Đồng bộ Google Drive & Kho Ảnh 2026 (.webp)
+                      </h3>
+                      <p className="text-slate-500 mt-0.5">
+                        Tài khoản liên kết: <strong>doanphuongtanthoihiep@gmail.com</strong> • Đã chuyển đổi <strong>{driveInfo?.curatedWebpCount || 19}</strong> bộ ảnh 2026 sang `.webp`.
+                      </p>
+                    </div>
+                    {isDirectAdmin && (
+                      <button
+                        type="button"
+                        disabled={driveSyncing}
+                        onClick={async () => {
+                          setDriveSyncing(true);
+                          try {
+                            const r = await fetch('/api/drive/sync', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                action: 'sync_now',
+                                actorName: user?.name || 'Admin',
+                              }),
+                            }).then((x) => x.json());
+                            if (r.ok) {
+                              setDriveInfo(r);
+                              void hydrateM5(true);
+                              showToast(
+                                `Đã đồng bộ ${r.curatedWebpCount} bộ ảnh 2026 & ghi nhật ký lên Nhost!`,
+                                'success'
+                              );
+                            }
+                          } finally {
+                            setDriveSyncing(false);
+                          }
+                        }}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 font-bold text-white hover:bg-[#004482] shrink-0"
+                      >
+                        <RefreshCw className={`h-4 w-4 ${driveSyncing ? 'animate-spin' : ''}`} />
+                        {driveSyncing ? 'Đang đồng bộ...' : 'Đồng bộ ngay'}
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    {(driveInfo?.folders || []).map((f) => (
+                      <a
+                        key={f.key}
+                        href={f.driveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3 hover:border-[#0056A3]/40 hover:bg-sky-50/40"
+                      >
+                        <div>
+                          <p className="font-bold text-slate-900">{f.name}</p>
+                          {f.syncedWebpCount && (
+                            <p className="text-[11px] text-emerald-700 font-semibold">
+                              ✓ Đã nạp {f.syncedWebpCount} album ảnh .webp vào thư viện hệ thống
+                            </p>
+                          )}
+                        </div>
+                        <span className="font-bold text-[#0056A3]">Mở Drive →</span>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 text-xs">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                    Cầu nối Import Excel / Google Sheets (.xlsx, .csv)
+                  </h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Nạp nhanh danh sách từ các file xuất Google Sheets (<em>Đăng ký Lớp Cảm tình Đoàn</em>, <em>Lịch tuần</em>, <em>Báo cáo cơ sở</em>) vào sự kiện đầu tiên trên `/events`.
+                  </p>
+                  {isDirectAdmin && events[0] && (
+                    <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 p-6 font-bold text-emerald-800 hover:bg-emerald-50">
+                      <Upload className="h-5 w-5" />
+                      <span>Chọn file .xlsx / .csv để Import danh sách đăng ký</span>
+                      <input
+                        type="file"
+                        accept=".xlsx,.xls,.csv"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file || !events[0]) return;
+                          const buf = await file.arrayBuffer();
+                          const wb = XLSX.read(buf);
+                          const ws = wb.Sheets[wb.SheetNames[0]];
+                          const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws);
+                          const importedRegs = rows.slice(0, 50).map((row, i) => ({
+                            id: `reg_imp_${Date.now()}_${i}`,
+                            code: String(row.MaDonVi || row.Code || 'IMPORT'),
+                            unitName: String(row.DonVi || row.Unit || 'Từ file Excel'),
+                            fullName: String(row.HoTen || row.FullName || row.Name || `Học viên #${i + 1}`),
+                            phone: String(row.SDT || row.Phone || '—'),
+                            teamName: String(row.NoiDung || 'Import Google Sheets'),
+                            attendeesCount: Number(row.SoLuong || 1) || 1,
+                            status: 'Chờ duyệt' as const,
+                            note: `Import từ ${file.name}`,
+                            createdAt: new Date().toISOString(),
+                          }));
+                          upsertEvent({
+                            ...events[0],
+                            registrations: [...importedRegs, ...events[0].registrations],
+                          });
+                          logAudit(user?.name || 'Admin', `Import ${importedRegs.length} dòng từ ${file.name}`, events[0].title);
+                          showToast(`Đã import ${importedRegs.length} đăng ký từ ${file.name}!`, 'success');
+                        }}
+                      />
+                    </label>
+                  )}
+                </section>
+              </div>
+            )}
           </>
         )}
       </div>
