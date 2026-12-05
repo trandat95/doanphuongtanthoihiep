@@ -15,12 +15,12 @@ import { useAuthStore } from '@/store/authStore';
 import { db } from '@/lib/database';
 
 const QUICK_ACCOUNTS = [
-  { code: 'btv_01', role: 'TT', label: 'Phạm Hữu Lộc (Thường trực)' },
-  { code: 'btv_04', role: 'BTV', label: 'Huỳnh Công Thắng (BTV)' },
-  { code: 'nguyenthihue3112@gmail.com', role: 'BCH', label: 'Nguyễn Thị Huế (BCH)' },
-  { code: 'TTH.UBKT.01', role: 'UBKT', label: 'Ủy ban Kiểm tra (UBKT)' },
-  { code: 'TTH.CD.KP01', role: 'CD', label: 'Chi đoàn Khu phố 1 (CĐ)' },
-  { code: 'TTH.LD.THNT', role: 'LD', label: 'Liên đội TH Nguyễn Trãi (LĐ)' },
+  { code: 'TTH.PBT.DU', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phó Bí thư TT Đảng ủy phường' },
+  { code: 'btv_01', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Phạm Hữu Lộc (Bí thư Đoàn phường)' },
+  { code: 'btv_04', role: 'QL Vận hành', tier: 'Cấp 1', label: 'Huỳnh Công Thắng (Ban Thường vụ)' },
+  { code: 'TTH.CD.KP01', role: 'Cơ sở (CĐ)', tier: 'Cấp 2', label: 'Chi đoàn Khu phố 1 (CĐ)' },
+  { code: 'TTH.LD.THNT', role: 'Liên đội', tier: 'Cấp 2', label: 'Liên đội TH Nguyễn Trãi (LĐ)' },
+  { code: 'TTH.UBKT.01', role: 'UBKT / BCH', tier: 'Cấp 2', label: 'Ủy ban Kiểm tra (UBKT)' },
 ];
 
 export default function LoginPage() {
@@ -210,9 +210,9 @@ export default function LoginPage() {
             <div className="mt-6">
               <p className="text-xs font-medium text-gray-500 mb-2.5 flex items-center gap-1.5">
                 <Building2 className="h-3.5 w-3.5 text-[#0056A3]" />
-                <span>Chọn nhanh tài khoản mẫu (đủ 6 vai trò nội bộ):</span>
+                <span>Chọn nhanh theo phân cấp (Cấp 1 Quản lý Vận hành & Cấp 2 Cơ sở):</span>
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {QUICK_ACCOUNTS.map((acc) => (
                   <button
                     key={acc.code}
@@ -225,7 +225,13 @@ export default function LoginPage() {
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span className="truncate font-bold text-[#0056A3]">{acc.code}</span>
-                      <span className="shrink-0 rounded bg-[#0056A3]/10 px-1.5 py-0.5 text-[9px] font-bold text-[#0056A3]">
+                      <span
+                        className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold ${
+                          acc.tier === 'Cấp 1'
+                            ? 'bg-sky-100 text-[#0056A3]'
+                            : 'bg-slate-200/80 text-slate-700'
+                        }`}
+                      >
                         {acc.role}
                       </span>
                     </div>

@@ -32,11 +32,15 @@ import {
   AlertTriangle,
   Info,
   GitFork,
+  Trophy,
+  Gavel,
 } from 'lucide-react';
 import CommandPalette from '@/components/layout/CommandPalette';
+import OnboardingGateModal from '@/components/tasks/OnboardingGateModal';
 import { useAuthStore } from '@/store/authStore';
 import { useUnitsStore } from '@/store/unitsStore';
 import { useM3Store } from '@/store/m3Store';
+import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
 import type { RoleCode } from '@/types/database';
@@ -100,36 +104,44 @@ const NAV_ITEMS: NavItem[] = [
     phase: 'ready',
   },
   {
-    id: 'reports',
-    label: 'Nộp báo cáo & Điểm danh',
-    href: '#reports-phase2',
-    icon: ClipboardCheck,
-    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
-    phase: 'phase2',
+    id: 'tasks',
+    label: 'Hoạt động, Thi đua & Thiện nguyện',
+    href: '/tasks',
+    icon: Trophy,
+    roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
   },
   {
-    id: 'inspection',
-    label: 'Kiểm tra & Giám sát',
-    href: '#inspection-phase2',
-    icon: ShieldCheck,
-    roles: ['UBKT', 'BTV', 'TT'],
-    phase: 'phase2',
+    id: 'governance',
+    label: 'Biểu quyết & Điều lệ XIII',
+    href: '/governance',
+    icon: Gavel,
+    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    phase: 'ready',
   },
   {
     id: 'approvals',
     label: 'Phê duyệt minh chứng',
-    href: '#approvals-phase2',
+    href: '/tasks?tab=tasks',
     icon: CheckSquare,
     roles: ['BTV', 'TT'],
-    phase: 'phase2',
+    phase: 'ready',
+  },
+  {
+    id: 'inspection',
+    label: 'Kiểm tra & Giám sát UBKT',
+    href: '/governance?tab=ubkt',
+    icon: ShieldCheck,
+    roles: ['UBKT', 'BTV', 'TT'],
+    phase: 'ready',
   },
   {
     id: 'admin',
-    label: 'Quản trị hệ thống',
-    href: '#admin-phase2',
+    label: 'Điều hành BCH & Hệ thống',
+    href: '/governance?tab=bch',
     icon: Settings,
-    roles: ['TT'],
-    phase: 'phase2',
+    roles: ['BTV', 'TT'],
+    phase: 'ready',
   },
 ];
 
@@ -162,11 +174,16 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   const { user, login, loginAsGuest, logout } = useAuthStore();
   const { paidUnitDues, dbSource, dbRegion, dbSyncing, hydrateFromNhost } = useUnitsStore();
   const hydrateM3 = useM3Store((s) => s.hydrateFromNhost);
+  const hydrateM4 = useM4Store((s) => s.hydrateFromNhost);
+  const pendingSubmissionsCount = useM4Store(
+    (s) => s.submissions.filter((sub) => sub.status === 'Chờ duyệt').length
+  );
   const { toasts, dismissToast } = useToastStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [onboardingManualOpen, setOnboardingManualOpen] = useState(false);
   const [phase2Toast, setPhase2Toast] = useState<string | null>(null);
   const [nowText, setNowText] = useState<string>('');
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -186,7 +203,8 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   useEffect(() => {
     void hydrateFromNhost();
     void hydrateM3();
-  }, [hydrateFromNhost, hydrateM3]);
+    void hydrateM4();
+  }, [hydrateFromNhost, hydrateM3, hydrateM4]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -326,7 +344,9 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
             (item.href === '/dashboard' && pathname === '/dashboard') ||
             (item.id === 'units' && pathname.startsWith('/units')) ||
             (item.id === 'documents' && pathname.startsWith('/documents')) ||
-            (item.id === 'map' && pathname.startsWith('/map'));
+            (item.id === 'map' && pathname.startsWith('/map')) ||
+            (item.id === 'tasks' && pathname.startsWith('/tasks')) ||
+            (item.id === 'governance' && pathname.startsWith('/governance'));
           return (
             <Link
               key={item.id}
@@ -364,6 +384,19 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
 
       {/* Footer / Logout */}
       <div className="border-t border-white/15 p-3 space-y-2.5">
+        {(currentRole === 'CD' || currentRole === 'LD') && (
+          <button
+            type="button"
+            onClick={() => {
+              setSidebarOpen(false);
+              setOnboardingManualOpen(true);
+            }}
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white/15 px-3 py-2 text-xs font-semibold text-white hover:bg-white/25 transition-colors"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Hồ sơ Onboarding đơn vị</span>
+          </button>
+        )}
         <div className="flex items-center justify-center gap-2.5 py-1">
           <img
             src="/images/logo-doan.webp"
@@ -834,23 +867,24 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                 <span>Đơn vị</span>
               </Link>
               <Link
-                href="/units?tab=members&subtab=dues"
-                onClick={() => setActiveMobileTab('dues')}
+                href="/tasks?tab=tracking"
+                onClick={() => setActiveMobileTab('tasks')}
                 className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium ${
-                  activeMobileTab === 'dues'
+                  pathname.startsWith('/tasks')
                     ? 'text-[#0056A3] font-semibold'
                     : 'text-gray-500'
                 }`}
               >
                 <div className="relative">
-                  <Wallet className="h-5 w-5" />
-                  {(currentRole === 'TT' || currentRole === 'BTV') && unpaidDuesCount > 0 && (
-                    <span className="absolute -right-2 -top-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">
-                      {unpaidDuesCount}
-                    </span>
-                  )}
+                  <Trophy className="h-5 w-5" />
+                  {(currentRole === 'TT' || currentRole === 'BTV') &&
+                    pendingSubmissionsCount > 0 && (
+                      <span className="absolute -right-2 -top-1 rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white">
+                        {pendingSubmissionsCount}
+                      </span>
+                    )}
                 </div>
-                <span>Đoàn phí</span>
+                <span>Thi đua</span>
               </Link>
               <Link
                 href="/dashboard#events"
@@ -881,6 +915,11 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
         isOpen={cmdOpen}
         onClose={() => setCmdOpen(false)}
         role={currentRole}
+      />
+
+      <OnboardingGateModal
+        manualOpen={onboardingManualOpen}
+        onCloseManual={() => setOnboardingManualOpen(false)}
       />
     </div>
   );

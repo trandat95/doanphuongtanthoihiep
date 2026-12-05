@@ -57,6 +57,24 @@ export function resolveAccountByIdentifier(rawInput: string): AuthUser | null {
     );
   }
 
+  if (
+    upper === 'TTH.PBT.DU' ||
+    upper === 'PBT_DANGUY' ||
+    upper === 'PBT.DU' ||
+    lower === 'phobithu_danguy'
+  ) {
+    return buildUser(
+      'TTH.PBT.DU',
+      'TTH.PBT.DU',
+      'Phó Bí thư Thường trực Đảng ủy phường',
+      'TT',
+      'Phó Bí thư Thường trực Đảng ủy — Quản lý Vận hành',
+      {
+        unitName: db.metadata.organization,
+      }
+    );
+  }
+
   // 1. Ban Thường vụ / Thường trực (e.g. btv_01, btv_04)
   const btvMatch = db.leadership.ban_thuong_vu.find(
     (m) => m.id.toLowerCase() === lower || m.email.toLowerCase() === lower

@@ -11,6 +11,10 @@ interface HealthAggregateResult {
   nhcsxh_loans_aggregate: { aggregate: { count: number } };
   documents_custom_aggregate: { aggregate: { count: number } };
   map_locations_custom_aggregate: { aggregate: { count: number } };
+  tasks_m4_aggregate: { aggregate: { count: number } };
+  task_submissions_m4_aggregate: { aggregate: { count: number } };
+  charity_gallery_m4_aggregate: { aggregate: { count: number } };
+  governance_m4_aggregate: { aggregate: { count: number } };
 }
 
 export async function GET() {
@@ -38,6 +42,10 @@ export async function GET() {
         nhcsxh_loans_aggregate { aggregate { count } }
         documents_custom_aggregate { aggregate { count } }
         map_locations_custom_aggregate { aggregate { count } }
+        tasks_m4_aggregate { aggregate { count } }
+        task_submissions_m4_aggregate { aggregate { count } }
+        charity_gallery_m4_aggregate { aggregate { count } }
+        governance_m4_aggregate { aggregate { count } }
       }
     `);
 
@@ -55,6 +63,10 @@ export async function GET() {
         nhcsxh_loans: data.nhcsxh_loans_aggregate.aggregate.count,
         documents_custom: data.documents_custom_aggregate.aggregate.count,
         map_locations_custom: data.map_locations_custom_aggregate.aggregate.count,
+        tasks_m4: data.tasks_m4_aggregate.aggregate.count,
+        task_submissions_m4: data.task_submissions_m4_aggregate.aggregate.count,
+        charity_gallery_m4: data.charity_gallery_m4_aggregate.aggregate.count,
+        governance_m4: data.governance_m4_aggregate.aggregate.count,
       },
       checkedAt: new Date().toISOString(),
     });

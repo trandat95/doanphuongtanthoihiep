@@ -19,6 +19,7 @@ import { db } from '@/lib/database';
 import { normalizeVi } from '@/lib/textUtils';
 import { useUnitsStore } from '@/store/unitsStore';
 import { useM3Store } from '@/store/m3Store';
+import { useM4Store } from '@/store/m4Store';
 import type { RoleCode } from '@/types/database';
 
 interface SearchEntry {
@@ -41,6 +42,7 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
   const router = useRouter();
   const { unitOverrides } = useUnitsStore();
   const { customDocs, customLocations } = useM3Store();
+  const { tasks, gallery } = useM4Store();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -100,7 +102,63 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         searchKeywords: 'ban do map leaflet gps toa do cong trinh thanh nien',
         href: '/map',
       },
+      {
+        id: 'shortcut-tasks-emulation',
+        category: 'Lối tắt',
+        title: 'Thi đua 55 Chi đoàn & Ma trận Tham gia Hoạt động',
+        subtitle: 'Theo dõi từng hoạt động Đoàn phường, chấm GPS & bảng xếp hạng',
+        searchKeywords: 'thi dua ma tran diem danh gps hoat dong 55 chi doan',
+        href: '/tasks?tab=tracking',
+      },
+      {
+        id: 'shortcut-thanhdoan',
+        category: 'Lối tắt',
+        title: 'Triển khai Công văn Thành Đoàn TP.HCM',
+        subtitle: '1-tap xác nhận tiếp nhận & theo dõi tiến độ cơ sở',
+        searchKeywords: 'thanh doan cong van chi dao xac nhan',
+        href: '/tasks?tab=thanhdoan',
+        restrictedForGuest: true,
+      },
+      {
+        id: 'shortcut-gallery',
+        category: 'Lối tắt',
+        title: 'Thư viện Hình ảnh Hoạt động & Thiện nguyện (.webp)',
+        subtitle: 'Xem và đăng ảnh suất ăn 0 đồng, công trình thanh niên',
+        searchKeywords: 'anh thien nguyen hoat dong webp suat an 0 dong',
+        href: '/tasks?tab=gallery',
+      },
+      {
+        id: 'shortcut-governance',
+        category: 'Lối tắt',
+        title: 'Biểu quyết Trực tuyến & Điều lệ XIII',
+        subtitle: 'Kỳ họp BCH 15 đ/c, chuyển sinh hoạt 2 chiều & kiểm tra UBKT',
+        searchKeywords: 'bieu quyet dieu le xiii bch chuyen sinh hoat ubkt',
+        href: '/governance',
+        restrictedForGuest: true,
+      },
     ];
+
+    tasks.forEach((t) => {
+      entries.push({
+        id: `m4-task-${t.id}`,
+        category: 'Lối tắt',
+        title: `[Hoạt động] ${t.title}`,
+        subtitle: `${t.source_level} • Hạn ${t.deadline} • ${t.target_scope}`,
+        searchKeywords: `${t.category} ${t.doc_number || ''} ${t.source_level}`,
+        href: '/tasks',
+      });
+    });
+
+    gallery.forEach((g) => {
+      entries.push({
+        id: `m4-gal-${g.id}`,
+        category: 'Lối tắt',
+        title: `[Ảnh Thiện nguyện] ${g.title}`,
+        subtitle: `${g.unit_name} • ${g.activity_date}`,
+        searchKeywords: `${g.category} ${g.location}`,
+        href: '/tasks?tab=gallery',
+      });
+    });
 
     db.units.khu_pho_branches.forEach((kp) => {
       const ov = unitOverrides[kp.code];

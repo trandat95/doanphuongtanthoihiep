@@ -1,0 +1,118 @@
+import type { GeofenceStatus } from '@/types/m4';
+import type { RoleCode } from '@/types/database';
+
+export interface EventZonePreset {
+  id: string;
+  label: string;
+  lat: number;
+  lng: number;
+  radiusM: number;
+}
+
+export const TTH_EVENT_ZONES: EventZonePreset[] = [
+  {
+    id: 'truso',
+    label: 'Trung tâm Chính trị / Trụ sở Đoàn phường - 294 Lê Văn Khương',
+    lat: 10.8698,
+    lng: 106.6472,
+    radiusM: 250,
+  },
+  {
+    id: 'suatan',
+    label: 'Điểm "Suất ăn 0 đồng" (KP17 - 26 HT43 / Trần Thị Hè)',
+    lat: 10.8732,
+    lng: 106.6435,
+    radiusM: 300,
+  },
+  {
+    id: 'cayxoai',
+    label: 'Công viên Cây Xoài / KDC Đỗ Mười',
+    lat: 10.8665,
+    lng: 106.6498,
+    radiusM: 250,
+  },
+  {
+    id: 'thpt_nhc',
+    label: 'Trường THPT Nguyễn Hữu Cầu & Cụm Trường học',
+    lat: 10.8655,
+    lng: 106.6410,
+    radiusM: 300,
+  },
+  {
+    id: 'ward_wide',
+    label: 'Toàn địa bàn Phường Tân Thới Hiệp (các điểm KP / Trường)',
+    lat: 10.8698,
+    lng: 106.6472,
+    radiusM: 1500,
+  },
+];
+
+/**
+ * Haversine distance in meters between two WGS84 lat/lng coordinates.
+ */
+export function haversineDistanceMeters(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number
+): number {
+  const R = 6371000;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(R * c);
+}
+
+export function evaluateGeofence(
+  checkinLat?: number | null,
+  checkinLng?: number | null,
+  eventLat?: number | null,
+  eventLng?: number | null,
+  radiusM = 250
+): { status: GeofenceStatus; distanceMeters: number | null } {
+  if (
+    checkinLat === undefined ||
+    checkinLat === null ||
+    checkinLng === undefined ||
+    checkinLng === null ||
+    Number.isNaN(checkinLat) ||
+    Number.isNaN(checkinLng)
+  ) {
+    return { status: 'no_gps', distanceMeters: null };
+  }
+
+  const targetLat = eventLat ?? 10.8698;
+  const targetLng = eventLng ?? 106.6472;
+  const allowedRadius = radiusM > 0 ? radiusM : 250;
+  const distanceMeters = haversineDistanceMeters(
+    checkinLat,
+    checkinLng,
+    targetLat,
+    targetLng
+  );
+
+  return {
+    status: distanceMeters <= allowedRadius ? 'inside_zone' : 'outside_zone',
+    distanceMeters,
+  };
+}
+
+/**
+ * Shared Operations Management role tier:
+ * Phó Bí thư Thường trực Đảng ủy, Bí thư Đoàn phường & Ban Thường vụ Đoàn phường
+ * operate at the same management permission level.
+ */
+export function isOpsManagerRole(role?: RoleCode | null): boolean {
+  return role === 'TT' || role === 'BTV';
+}
+
+export function isGeoAuditorRole(role?: RoleCode | null): boolean {
+  return role === 'TT' || role === 'BTV' || role === 'UBKT';
+}

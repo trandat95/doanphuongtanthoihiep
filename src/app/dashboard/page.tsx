@@ -41,6 +41,7 @@ import KpiChart from '@/components/dashboard/KpiChart';
 import AwardsModal from '@/components/dashboard/AwardsModal';
 import { useAuthStore } from '@/store/authStore';
 import { useUnitsStore } from '@/store/unitsStore';
+import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
 import {
@@ -94,6 +95,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const { user, isAuthenticated, hasHydrated } = useAuthStore();
   const { paidUnitDues, unitOverrides } = useUnitsStore();
+  const { tasks, submissions, gallery } = useM4Store();
   const { showToast } = useToastStore();
   const [selectedMapCategory, setSelectedMapCategory] = useState<string>('Tất cả');
   const [expandedEvents, setExpandedEvents] = useState<Record<string, boolean>>({});
@@ -256,13 +258,87 @@ export default function DashboardPage() {
     };
   }, [paidUnitDues, unitOverrides]);
 
+  const m4Overview = useMemo(() => {
+    const approvedSubs = submissions.filter((s) => s.status === 'Hoàn thành');
+    const pendingSubs = submissions.filter((s) => s.status === 'Chờ duyệt');
+    const totalAttendees = submissions.reduce((sum, s) => sum + (s.attendees_count || 0), 0);
+
+    const allUnits = [
+      ...db.units.khu_pho_branches.map((u) => ({ code: u.code, name: u.name, block: 'Khu phố' })),
+      ...db.units.school_youth_unions.map((u) => ({ code: u.code, name: u.name, block: 'Trường học' })),
+      ...db.units.hcsn_llvt_dn_units.map((u) => ({ code: u.code, name: u.name, block: 'HCSN - LLVT - DN' })),
+      ...db.units.lien_doi_units.map((u) => ({ code: u.code, name: u.name, block: 'Liên đội' })),
+    ];
+
+    const subMap = new Map<string, (typeof submissions)[number]>();
+    submissions.forEach((s) => subMap.set(`${s.task_id}__${s.unit_code}`, s));
+
+    const unitScores = allUnits
+      .map((u) => {
+        let done = 0;
+        let pending = 0;
+        let score = 0;
+        let attendees = 0;
+        tasks.forEach((t) => {
+          const s = subMap.get(`${t.id}__${u.code}`);
+          if (s?.status === 'Hoàn thành') {
+            done += 1;
+            score += 25 + (s.geofence_status === 'inside_zone' ? 5 : 0);
+          } else if (s?.status === 'Chờ duyệt') {
+            pending += 1;
+            score += 10;
+          }
+          attendees += s?.attendees_count || 0;
+        });
+        score += Math.min(20, Math.floor(attendees / 2));
+        return {
+          ...u,
+          done,
+          pending,
+          participated: done + pending,
+          score,
+          attendees,
+          pct: tasks.length > 0 ? Math.round(((done + pending) / tasks.length) * 100) : 0,
+        };
+      })
+      .sort((a, b) => b.score - a.score || b.participated - a.participated || b.attendees - a.attendees);
+
+    const myCode = user?.code?.toUpperCase() || '';
+    const myParticipated = tasks.filter((t) => {
+      const s = subMap.get(`${t.id}__${myCode}`);
+      return s && (s.status === 'Hoàn thành' || s.status === 'Chờ duyệt');
+    }).length;
+
+    const activityBars = tasks.map((t) => {
+      const activeUnits = submissions.filter(
+        (s) => s.task_id === t.id && (s.status === 'Hoàn thành' || s.status === 'Chờ duyệt')
+      ).length;
+      return {
+        id: t.id,
+        title: t.title,
+        source: t.source_level,
+        activeUnits,
+        pct: Math.round((activeUnits / Math.max(1, allUnits.length)) * 100),
+      };
+    });
+
+    return {
+      approvedCount: approvedSubs.length,
+      pendingCount: pendingSubs.length,
+      totalAttendees,
+      topUnits: unitScores.slice(0, 5),
+      myParticipated,
+      activityBars,
+    };
+  }, [tasks, submissions, user?.code]);
+
   const handleCopyZaloReminder = async () => {
     const missingNames = followUpMetrics.missingSecUnits
       .map((u) => `${u.code} (${u.name})`)
       .join(', ');
     const lines = [
       `[ĐOÀN PHƯỜNG TÂN THỚI HIỆP - ĐÔN ĐỐC CÔNG TÁC]`,
-      `1. Đối soát Đoàn phí 6 tháng: Hiện còn ${followUpMetrics.unpaidCount}/${followUpMetrics.totalUnits} Chi đoàn chưa xác nhận nộp. Đề nghị các cơ sở sớm hoàn tất đối soát.`,
+      `1. Hoạt động & Minh chứng: Hiện có ${m4Overview.pendingCount} hồ sơ điểm danh đang chờ duyệt & ${tasks.length} đợt hoạt động đang triển khai.`,
       followUpMetrics.missingSecUnits.length > 0
         ? `2. Bổ sung thông tin Bí thư (${followUpMetrics.missingSecUnits.length} đơn vị): ${missingNames}.`
         : `2. Nhân sự Bí thư 48 Chi đoàn: Đã cập nhật đủ.`,
@@ -549,15 +625,18 @@ export default function DashboardPage() {
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-sky-100 shadow-2xs">
-                  <p className="text-[11px] text-gray-500 flex items-center gap-1">
-                    <Wallet className="h-3.5 w-3.5 text-[#0056A3]" />
-                    <span>Đoàn phí 6 tháng (48 CĐ)</span>
+                <Link
+                  href="/tasks?tab=tracking"
+                  className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-sky-100 shadow-2xs text-left transition-all hover:border-[#0056A3] hover:shadow-sm"
+                >
+                  <p className="text-[11px] text-gray-500 flex items-center justify-between gap-1">
+                    <span>Thi đua & Điểm danh</span>
+                    <span className="font-semibold text-[#0056A3]">Mở →</span>
                   </p>
                   <p className="mt-1 text-base sm:text-lg font-extrabold text-gray-900">
-                    {executiveSummary.totalDues.toLocaleString('vi-VN')} đ
+                    {m4Overview.totalAttendees} ĐVTN • {m4Overview.approvedCount} đạt
                   </p>
-                </div>
+                </Link>
                 <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-sky-100 shadow-2xs">
                   <p className="text-[11px] text-gray-500">Lịch Đại hội 2026–2027</p>
                   <p className="mt-1 text-base sm:text-lg font-extrabold text-emerald-700">
@@ -605,10 +684,10 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-amber-900">
-                    Bảng &ldquo;Cần đôn đốc ngay&rdquo; (Thường trực & BTV)
+                    Bảng &ldquo;Cần đôn đốc ngay&rdquo; (Quản lý Vận hành)
                   </h3>
                   <p className="text-[11px] text-amber-800/80">
-                    Tự động tổng hợp từ Sổ Chi đoàn, hồ sơ đối soát đoàn phí & lịch sự kiện sắp tới
+                    Tự động tổng hợp tiến độ hoạt động, nhân sự cơ sở & lịch sự kiện sắp tới
                   </p>
                 </div>
               </div>
@@ -636,29 +715,29 @@ export default function DashboardPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-              {/* Item 1: Unverified Dues */}
+              {/* Item 1: Pending Activity & Geo Check-in Verification */}
               <div className="flex flex-col justify-between rounded-xl border border-amber-200/80 bg-white p-3.5 shadow-2xs">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                      Tài chính Đoàn
+                      Hoạt động & GPS
                     </span>
                     <span className="text-xs font-extrabold text-amber-700">
-                      {followUpMetrics.unpaidCount}/{followUpMetrics.totalUnits} đơn vị
+                      {m4Overview.pendingCount} hồ sơ chờ
                     </span>
                   </div>
                   <p className="mt-2 text-xs font-bold text-gray-900">
-                    Chưa đối soát đoàn phí 6 tháng
+                    Duyệt minh chứng ảnh & xác thực vị trí GPS
                   </p>
                   <p className="mt-1 text-[11px] text-gray-500">
-                    Tổng thu định mức 48 Chi đoàn: {executiveSummary.totalDues.toLocaleString('vi-VN')} đ. Cần xác nhận thu từ cơ sở.
+                    {tasks.length} hoạt động đang mở ({m4Overview.totalAttendees} lượt ĐVTN điểm danh). Kiểm tra tọa độ check-in tại đơn vị.
                   </p>
                 </div>
                 <Link
-                  href="/units?tab=members&subtab=dues"
+                  href="/tasks"
                   className="mt-3 inline-flex items-center justify-between rounded-lg bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-900 hover:bg-amber-100"
                 >
-                  <span>Đối soát & cập nhật đoàn phí</span>
+                  <span>Duyệt minh chứng & điểm danh</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -826,10 +905,16 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-emerald-100">
-                    <p className="text-[11px] text-gray-500">Đoàn phí 6 tháng</p>
+                    <p className="text-[11px] text-gray-500">Tham gia Hoạt động Phường</p>
                     <p className="mt-1 text-base sm:text-lg font-extrabold text-[#0056A3]">
-                      {(myUnitDetails.dues6m ?? 0).toLocaleString('vi-VN')} đ
+                      {m4Overview.myParticipated}/{tasks.length} hoạt động
                     </p>
+                    <Link
+                      href="/tasks"
+                      className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline"
+                    >
+                      Điểm danh ảnh & GPS ngay →
+                    </Link>
                   </div>
                   <div className="rounded-xl bg-white/90 backdrop-blur-xs p-3 border border-emerald-100">
                     <p className="text-[11px] text-gray-500">{myUnitDetails.extraLabel}</p>
@@ -902,6 +987,99 @@ export default function DashboardPage() {
               <p className="mt-0.5 text-xs sm:text-sm font-bold text-amber-700">
                 21.158 đội viên, thiếu nhi
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Visual Emulation Leaderboard & Per-Activity Tracking Preview */}
+        <section className="rounded-2xl border border-gray-200/80 bg-white p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <Trophy className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                  Thi đua Các Chi đoàn & Theo dõi Hoạt động Đoàn phường
+                </h3>
+                <p className="text-xs text-gray-500">
+                  Xếp hạng Chi đoàn năng động và tỷ lệ đơn vị đã tham gia từng hoạt động / công văn Thành Đoàn
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/tasks?tab=tracking"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#004482] shrink-0"
+            >
+              <span>Xem Ma trận 55 Chi đoàn × Hoạt động</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {/* Top 5 Chi doan */}
+            <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Top 5 Chi đoàn Dẫn đầu Thi đua Hoạt động
+              </p>
+              <div className="space-y-2">
+                {m4Overview.topUnits.map((u, idx) => (
+                  <div
+                    key={u.code}
+                    className="flex items-center justify-between gap-2 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                          idx === 0
+                            ? 'bg-amber-400 text-amber-950'
+                            : idx === 1
+                              ? 'bg-slate-200 text-slate-800'
+                              : idx === 2
+                                ? 'bg-orange-200 text-orange-900'
+                                : 'bg-sky-100 text-[#0056A3]'
+                        }`}
+                      >
+                        #{idx + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-bold text-gray-900 truncate">{u.name}</p>
+                        <p className="text-[10px] text-gray-500">
+                          Tham gia {u.participated}/{tasks.length} hoạt động ({u.pct}%) • {u.attendees} ĐVTN
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-md bg-sky-50 px-2.5 py-1 font-bold text-[#0056A3]">
+                      {u.score}đ
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Per-Activity Rollout Progress Bars */}
+            <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Tiến độ Hưởng ứng Từng Hoạt động Đoàn phường
+              </p>
+              <div className="space-y-3">
+                {m4Overview.activityBars.map((act) => (
+                  <div key={act.id} className="space-y-1 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-gray-800 truncate">{act.title}</span>
+                      <span className="shrink-0 font-bold text-[#0056A3]">
+                        {act.activeUnits}/55 ĐV ({act.pct}%)
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#0056A3] to-emerald-500 transition-all"
+                        style={{ width: `${Math.min(100, Math.max(4, act.pct))}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -1372,10 +1550,17 @@ export default function DashboardPage() {
                   Dấu ấn Đại hội 2026–2027 & Thư viện Ảnh Hoạt động
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Bấm vào từng ảnh để xem kích thước lớn (tối ưu chuẩn .webp từ Google Drive)
+                  Bấm vào từng ảnh để xem kích thước lớn (tối ưu chuẩn .webp)
                 </p>
               </div>
             </div>
+            <Link
+              href="/tasks?tab=gallery"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#0056A3]/30 bg-sky-50 px-3.5 py-2 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
+            >
+              <span>Thư viện Thiện nguyện & Đăng ảnh ({gallery.length})</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
