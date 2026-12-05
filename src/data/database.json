@@ -1,0 +1,1771 @@
+{
+  "metadata": {
+    "system_name": "Hệ thống Điều hành Hoạt động Số — Tuổi trẻ Phường Tân Thới Hiệp",
+    "organization": "Đoàn TNCS Hồ Chí Minh Phường Tân Thới Hiệp",
+    "parent_organization": "Thành Đoàn TP. Hồ Chí Minh",
+    "address": "Số 226 đường Trương Thị Hoa, Khu phố 9, Phường Tân Thới Hiệp, TP. Hồ Chí Minh",
+    "email": "doanphuongtanthoihiep@gmail.com",
+    "fanpage": {
+      "name": "Tuổi trẻ Tân Thới Hiệp",
+      "followers": 4358,
+      "posts_2026": 850,
+      "views_2026": 2000000,
+      "interactions_2026": 31200
+    },
+    "administrative_context": {
+      "reorganization_date": "2026-07-01",
+      "description": "Sắp xếp đơn vị hành chính theo mô hình chính quyền địa phương 2 cấp; sáp nhập 75 khu phố cũ thành 26 khu phố mới.",
+      "total_union_members": 3205,
+      "total_subordinate_units": 55,
+      "total_pioneers_and_children": 21158,
+      "total_youth_union_members_lhtn": 798
+    },
+    "generated_at": "2026-12-05T09:28:00+07:00",
+    "schema_reference": "architecture_doan_phuong_tan_thoi_hiep.md (17 tables)"
+  },
+  "rbac_roles": [
+    {
+      "role_code": "GUEST",
+      "name": "Khách xem công khai",
+      "prefix": "GUEST",
+      "scope": "Trang Tổng quan, Lịch công khai, Bản đồ số, Văn bản công khai"
+    },
+    {
+      "role_code": "CD",
+      "name": "Cơ sở Đoàn trực thuộc",
+      "prefix": "TTH.CD.*",
+      "scope": "Hồ sơ & Chi đoàn trực thuộc đơn vị mình (bắt buộc Onboarding Gate)"
+    },
+    {
+      "role_code": "LD",
+      "name": "Liên đội trực thuộc",
+      "prefix": "TTH.LD.*",
+      "scope": "Hồ sơ Liên đội & Chi đội trực thuộc trường (bắt buộc Onboarding Gate)"
+    },
+    {
+      "role_code": "UBKT",
+      "name": "Ủy ban Kiểm tra",
+      "prefix": "TTH.UBKT.*",
+      "scope": "Kiểm tra định kỳ, sinh hoạt Chi đoàn, Đại hội, điểm danh, kỷ luật & khiếu nại"
+    },
+    {
+      "role_code": "BCH",
+      "name": "Ủy viên Ban Chấp hành",
+      "prefix": "TTH.BCH.*",
+      "scope": "Hoạt động, lịch, nhiệm vụ, tham gia biểu quyết BCH, gửi đề xuất chỉnh sửa"
+    },
+    {
+      "role_code": "BTV",
+      "name": "Ủy viên Ban Thường vụ",
+      "prefix": "TTH.BTV.*",
+      "scope": "Duyệt minh chứng toàn phường, tạo phiên biểu quyết, xem văn bản nội bộ, soạn nhanh CV/Thông báo (.doc) chuẩn NĐ 30/2020"
+    },
+    {
+      "role_code": "TT",
+      "name": "Thường trực Đoàn phường",
+      "prefix": "TTH.TT.*",
+      "scope": "Quản trị tối cao (Full Access), phân quyền, giao nhiệm vụ mới, tạo kỳ họp BCH, phân bổ chỉ tiêu khen thưởng"
+    }
+  ],
+  "leadership": {
+    "ban_thuong_vu": [
+      {
+        "id": "btv_01",
+        "full_name": "Phạm Hữu Lộc",
+        "dob": "1992-12-02",
+        "gender": "Nam",
+        "hometown": "TP. Hồ Chí Minh",
+        "role_code": "TT",
+        "position": "Bí thư Đoàn phường; Phó Chủ tịch Ủy ban MTTQ Việt Nam phường; Chủ tịch Hội đồng Đội phường; Phó ban kiêm nhiệm Ban Kinh tế - Ngân sách HĐND phường",
+        "phone": "0935794634",
+        "email": "doanphuongtanthoihiep@gmail.com",
+        "kpi_2026": 95.19
+      },
+      {
+        "id": "btv_02",
+        "full_name": "Võ Thị Thùy Dương",
+        "dob": "1999-06-22",
+        "gender": "Nữ",
+        "hometown": "Phường Trần Phú, tỉnh Hà Tĩnh",
+        "role_code": "TT",
+        "position": "Phó Bí thư Đoàn phường; Phó Chủ tịch Hội LHTN Việt Nam phường; Chuyên viên Ủy ban MTTQ Việt Nam phường",
+        "phone": "0359939225",
+        "email": "doanphuongtanthoihiep@gmail.com",
+        "responsibility": "Phụ trách hồ sơ thi đua, khen thưởng và công tác Hội"
+      },
+      {
+        "id": "btv_03",
+        "full_name": "Huỳnh Công Luận",
+        "dob": "1996-11-14",
+        "gender": "Nam",
+        "hometown": "Phường Tân Thới Hiệp, TP. Hồ Chí Minh",
+        "role_code": "TT",
+        "position": "Phó Bí thư Đoàn phường; Chủ tịch Hội LHTN Việt Nam phường; Phó Chánh Văn phòng HĐND và UBND phường",
+        "phone": "",
+        "email": ""
+      },
+      {
+        "id": "btv_04",
+        "full_name": "Huỳnh Công Thắng",
+        "dob": "2001-01-08",
+        "gender": "Nam",
+        "hometown": "Xã Nam Phước, TP. Đà Nẵng",
+        "role_code": "BTV",
+        "position": "Ủy viên Ban Thường vụ Đoàn phường; Phó Chủ tịch Hội LHTN Việt Nam phường",
+        "phone": "",
+        "email": ""
+      },
+      {
+        "id": "btv_05",
+        "full_name": "Phạm Hồng Huy",
+        "dob": "",
+        "gender": "Nam",
+        "hometown": "",
+        "role_code": "BTV",
+        "position": "Ủy viên Ban Thường vụ Đoàn phường",
+        "phone": "",
+        "email": ""
+      }
+    ],
+    "hoi_dong_doi_thuong_truc": [
+      {
+        "full_name": "Phạm Hữu Lộc",
+        "position": "Chủ tịch Hội đồng Đội phường",
+        "phone": "0935794634"
+      },
+      {
+        "full_name": "Võ Quốc Duy",
+        "position": "ĐUV, Trưởng phòng Văn hóa – Xã hội phường, Phó Chủ tịch Hội đồng Đội phường",
+        "phone": "0965110248"
+      },
+      {
+        "full_name": "Đinh Thị Quỳnh An",
+        "position": "Phó Giám đốc Trung tâm Cung ứng dịch vụ công phường, Phó Chủ tịch Hội đồng Đội phường",
+        "phone": "0902975667"
+      }
+    ],
+    "notable_bch_members": [
+      {
+        "full_name": "Nguyễn Thị Huế",
+        "dob": "1994-12-31",
+        "position": "Ủy viên BCH Đoàn phường, Bí thư Chi đoàn Trường TH Lê Văn Thọ, Đại biểu HĐND phường",
+        "phone": "0931144508",
+        "email": "nguyenthihue3112@gmail.com"
+      },
+      {
+        "full_name": "Nguyễn Hữu Trường Thi",
+        "dob": "2003-03-03",
+        "position": "Ủy viên BCH Đoàn phường, Bí thư Chi đoàn Khu phố 17",
+        "phone": "0902422410",
+        "email": "nguyenhuutruongthi2003@gmail.com"
+      },
+      {
+        "full_name": "Lê Trung Kiên",
+        "dob": "2005-07-21",
+        "position": "Ủy viên BCH Đoàn phường, Bí thư Chi đoàn Khu phố 18",
+        "phone": "0979025410",
+        "email": ""
+      },
+      {
+        "full_name": "Trần Bá Minh",
+        "position": "Ủy viên Hội đồng Đội phường, TPT Đội Trường TH Nguyễn Thái Bình (UV Hội đồng Huấn luyện công tác Đội TP.HCM)",
+        "phone": "",
+        "email": ""
+      }
+    ]
+  },
+  "units": {
+    "khu_pho_branches": [
+      {
+        "kp_number": 1,
+        "code": "TTH.CD.KP01",
+        "name": "Chi đoàn Khu phố 1",
+        "member_count": 7,
+        "congress_member_count": 8,
+        "dues_6m_vnd": 28000,
+        "secretary": {
+          "name": "Lương Gia Huy",
+          "dob": "2004-06-11",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Cử nhân Hutech",
+          "political_level": "Không",
+          "religion": "Công Giáo",
+          "phone": "0938154403",
+          "bank_account": "15061106200220",
+          "bank": "Techcombank",
+          "address": "82/1F1 Khu phố 1, phường Tân Thới Hiệp"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 1",
+          "time": "18h ngày 31/10/2026"
+        }
+      },
+      {
+        "kp_number": 2,
+        "code": "TTH.CD.KP02",
+        "name": "Chi đoàn Khu phố 2",
+        "member_count": 8,
+        "congress_member_count": 8,
+        "dues_6m_vnd": 32000,
+        "secretary": {
+          "name": "Nguyễn Thanh Trúc",
+          "dob": "2002-02-27",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Cử nhân Sư phạm Lịch sử",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "0793463215",
+          "bank_account": "7793463215",
+          "bank": "Techcombank",
+          "address": "22/3A Khu phố 5, phường Tân Thới Hiệp"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 2",
+          "time": "18h ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 3,
+        "code": "TTH.CD.KP03",
+        "name": "Chi đoàn Khu phố 3",
+        "member_count": 8,
+        "congress_member_count": 8,
+        "dues_6m_vnd": 32000,
+        "secretary": {
+          "name": "Vũ Thị Hoài Thư",
+          "dob": "2005-03-29",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Sinh viên năm 3 ngành Kế toán",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "0355295216",
+          "bank_account": "6140218003262",
+          "bank": "Agribank",
+          "address": "73/2A đường TTH06, Khu phố 3, phường Tân Thới Hiệp"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 3",
+          "time": "18h ngày 23/10/2026"
+        }
+      },
+      {
+        "kp_number": 4,
+        "code": "TTH.CD.KP04",
+        "name": "Chi đoàn Khu phố 4",
+        "member_count": 6,
+        "congress_member_count": 5,
+        "dues_6m_vnd": 24000,
+        "secretary": {
+          "name": "Nguyễn Bảo Ngọc",
+          "dob": "2002-04-14",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Năm 1 ngành Quản trị kinh doanh",
+          "political_level": "Không",
+          "religion": "Công Giáo",
+          "phone": "0812128561",
+          "bank_account": "6140215017855",
+          "bank": "Agribank",
+          "address": "89/31 đường TTH20, Khu phố 4, phường Tân Thới Hiệp"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 4",
+          "time": "18h ngày 29/10/2026"
+        }
+      },
+      {
+        "kp_number": 5,
+        "code": "TTH.CD.KP05",
+        "name": "Chi đoàn Khu phố 5",
+        "member_count": 6,
+        "congress_member_count": 9,
+        "dues_6m_vnd": 24000,
+        "secretary": {
+          "name": "Bùi Đức Thiện",
+          "dob": "2007-08-09",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Sinh viên năm 2 ĐH Công Thương",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0369336608",
+          "bank_account": "1038565805",
+          "bank": "Vietcombank",
+          "address": "141/13 đường Tân Thới Hiệp 20, Khu phố 5"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 5",
+          "time": "14h30 ngày 01/11/2026"
+        }
+      },
+      {
+        "kp_number": 6,
+        "code": "TTH.CD.KP06",
+        "name": "Chi đoàn Khu phố 6",
+        "member_count": 5,
+        "congress_member_count": 8,
+        "dues_6m_vnd": 20000,
+        "secretary": {
+          "name": "Vũ Thị Xuân Anh",
+          "dob": "2003-10-20",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Cử nhân Luật",
+          "political_level": "6 bài LLCB",
+          "religion": "Không",
+          "phone": "0326773538",
+          "bank_account": "0326773538",
+          "bank": "VPBank",
+          "address": "111/25 đường Tân Thới Hiệp 13, Khu phố 6"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng KP 6, 7",
+          "time": "8h30 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 7,
+        "code": "TTH.CD.KP07",
+        "name": "Chi đoàn Khu phố 7",
+        "member_count": 6,
+        "congress_member_count": 6,
+        "dues_6m_vnd": 24000,
+        "secretary": {
+          "name": "Huỳnh Trung Tín",
+          "dob": "2004-01-28",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Kỹ sư công nghệ",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "0934002047",
+          "bank_account": "6140220000000",
+          "bank": "Agribank",
+          "address": "187/10/11 KP7, Nguyễn Thị Đặng, phường Tân Thới Hiệp"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng KP 6, 7",
+          "time": "19h ngày 29/10/2026"
+        }
+      },
+      {
+        "kp_number": 8,
+        "code": "TTH.CD.KP08",
+        "name": "Chi đoàn Khu phố 8",
+        "member_count": 5,
+        "congress_member_count": 5,
+        "dues_6m_vnd": 20000,
+        "secretary": {
+          "name": "Phạm Quỳnh Như",
+          "dob": "2006-06-04",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Sinh viên năm 3 ĐH",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0522184754",
+          "bank_account": "124567890406",
+          "bank": "MB Bank",
+          "address": "287/10 đường Trương Thị Hoa, KP8, phường Tân Thới Hiệp"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng KP 8",
+          "time": "18h ngày 28/10/2026"
+        }
+      },
+      {
+        "kp_number": 9,
+        "code": "TTH.CD.KP09",
+        "name": "Chi đoàn Khu phố 9",
+        "member_count": 12,
+        "congress_member_count": 12,
+        "dues_6m_vnd": 48000,
+        "secretary": {
+          "name": "Nguyễn Hữu Tiến",
+          "dob": "2000-03-11",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Cử nhân Quản trị nhân sự",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "0369839817",
+          "bank_account": "0369839817",
+          "bank": "MB Bank",
+          "address": "22/12A hẻm 22 đường Trương Thị Hoa, Khu phố 9"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 9",
+          "time": "18h ngày 01/11/2026"
+        }
+      },
+      {
+        "kp_number": 10,
+        "code": "TTH.CD.KP10",
+        "name": "Chi đoàn Khu phố 10",
+        "member_count": 8,
+        "congress_member_count": 5,
+        "dues_6m_vnd": 32000,
+        "secretary": {
+          "name": "Đặng Hoàng Phát",
+          "dob": "2007-11-19",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Sinh viên năm 2 Học viện Thanh thiếu niên",
+          "political_level": "Các bài LLCT",
+          "religion": "Không",
+          "phone": "0909517439",
+          "bank_account": "1051939137",
+          "bank": "Vietcombank",
+          "address": "365/34 đường Nguyễn Thị Kiểu, KP10"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 10",
+          "time": "17h30 ngày 31/10/2026"
+        }
+      },
+      {
+        "kp_number": 11,
+        "code": "TTH.CD.KP11",
+        "name": "Chi đoàn Khu phố 11",
+        "member_count": 5,
+        "congress_member_count": 5,
+        "dues_6m_vnd": 20000,
+        "secretary": {
+          "name": "Dương Thị Thanh",
+          "dob": "1993-08-20",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Cử nhân Mạng máy tính truyền thông",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0936779568",
+          "bank_account": "5601210000000",
+          "bank": "Agribank",
+          "address": "382/8 hẻm 356 đường Nguyễn Thị Đặng, KP11"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 11",
+          "time": "15h ngày 01/11/2026"
+        }
+      },
+      {
+        "kp_number": 12,
+        "code": "TTH.CD.KP12",
+        "name": "Chi đoàn Khu phố 12",
+        "member_count": 14,
+        "congress_member_count": 12,
+        "dues_6m_vnd": 56000,
+        "secretary": {
+          "name": "Võ Nhật Minh",
+          "dob": "2008-05-20",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0966200508",
+          "bank_account": "8893225609",
+          "bank": "BIDV",
+          "address": "6 Đường HT45, Khu phố 12"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 12",
+          "time": "18h ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 13,
+        "code": "TTH.CD.KP13",
+        "name": "Chi đoàn Khu phố 13",
+        "member_count": 8,
+        "congress_member_count": 8,
+        "dues_6m_vnd": 32000,
+        "secretary": {
+          "name": "Trần Thị Như Ý",
+          "dob": "2004-10-19",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Cao đẳng",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0327148289",
+          "bank_account": "0569282907",
+          "bank": "MB Bank",
+          "address": "36/4A đường Chung Thị Minh, Khu phố 13"
+        },
+        "deputy_secretary": "Trần Thị Như Quỳnh (SN 05/09/2008)",
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 12",
+          "time": "18h ngày 31/10/2026"
+        }
+      },
+      {
+        "kp_number": 14,
+        "code": "TTH.CD.KP14",
+        "name": "Chi đoàn Khu phố 14",
+        "member_count": 7,
+        "congress_member_count": 7,
+        "dues_6m_vnd": 28000,
+        "secretary": {
+          "name": "Nguyễn Trương Duy Thịnh",
+          "dob": "2008-10-30",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Sinh viên năm 1 ĐH Nguyễn Tất Thành",
+          "political_level": "Các bài LLCT",
+          "religion": "Không",
+          "phone": "0909489445",
+          "bank_account": "39949247",
+          "bank": "ACB",
+          "address": "90B/2 Nguyễn Trị Tràng, Khu phố 14"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 14",
+          "time": "15h30 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 15,
+        "code": "TTH.CD.KP15",
+        "name": "Chi đoàn Khu phố 15",
+        "member_count": 8,
+        "congress_member_count": 10,
+        "dues_6m_vnd": 32000,
+        "secretary": {
+          "name": "Tô Thị Lan Anh",
+          "dob": "2007-07-02",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Sinh viên năm 2 ĐH Lao động - Xã hội CS2",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0376244027",
+          "bank_account": "9283840207",
+          "bank": "MB Bank",
+          "address": "15/33A Hẻm 15 Nguyễn Văn Vân, KP15"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 15",
+          "time": "8h00 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 16,
+        "code": "TTH.CD.KP16",
+        "name": "Chi đoàn Khu phố 16",
+        "member_count": 10,
+        "congress_member_count": 10,
+        "dues_6m_vnd": 40000,
+        "secretary": {
+          "name": "Nguyễn Trần Linh Phương",
+          "dob": "2005-12-29",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Sinh viên năm 4 ngành Luật kinh tế",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0767483928",
+          "bank_account": "0896470828",
+          "bank": "MB Bank",
+          "address": "35/3A hẻm 260 Nguyễn Thị Búp, Khu phố 16"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 16",
+          "time": "18h30 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 17,
+        "code": "TTH.CD.KP17",
+        "name": "Chi đoàn Khu phố 17",
+        "member_count": 8,
+        "congress_member_count": 8,
+        "dues_6m_vnd": 32000,
+        "secretary": {
+          "name": "Nguyễn Hữu Trường Thi",
+          "dob": "2003-03-03",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Cử nhân Quản lý Nhà nước",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "0902422410",
+          "bank_account": "19035000000000",
+          "bank": "Techcombank",
+          "address": "79L đường HT06, Khu phố 17"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 17",
+          "time": "19h30 ngày 17/10/2026"
+        }
+      },
+      {
+        "kp_number": 18,
+        "code": "TTH.CD.KP18",
+        "name": "Chi đoàn Khu phố 18",
+        "member_count": 12,
+        "congress_member_count": 9,
+        "dues_6m_vnd": 48000,
+        "secretary": {
+          "name": "Lê Trung Kiên",
+          "dob": "2005-07-21",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Sinh viên năm 4 ngành Quản lý Nhà nước",
+          "political_level": "",
+          "religion": "Không",
+          "phone": "0979025410",
+          "bank_account": "0979025410",
+          "bank": "MB Bank",
+          "address": "Khu phố 18"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 19",
+          "time": "19h00 ngày 26/10/2026"
+        }
+      },
+      {
+        "kp_number": 19,
+        "code": "TTH.CD.KP19",
+        "name": "Chi đoàn Khu phố 19",
+        "merged_from": [
+          "KP 51",
+          "KP 52",
+          "KP 53"
+        ],
+        "member_count": 21,
+        "congress_member_count": 21,
+        "dues_6m_vnd": 84000,
+        "secretary": {
+          "name": "Phạm Vũ Minh Anh",
+          "dob": "2008-01-14",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Sinh viên năm 1 ngành Luật",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0983976820",
+          "bank_account": "0983976820",
+          "bank": "MB Bank",
+          "address": "97 đường HT12, Khu phố 19"
+        },
+        "former_secretary": "Nguyễn Đình Tấn Phát (SN 14/09/2003)",
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 19",
+          "time": "19h00 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 20,
+        "code": "TTH.CD.KP20",
+        "name": "Chi đoàn Khu phố 20",
+        "member_count": 11,
+        "congress_member_count": 11,
+        "dues_6m_vnd": 44000,
+        "secretary": {
+          "name": "Mai Thị Huyền Trang",
+          "dob": "2005-02-08",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Sinh viên năm 3 ngành Dược ĐH Nguyễn Tất Thành",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0967658143",
+          "bank_account": "6320630000000",
+          "bank": "Agribank",
+          "address": "389/39 đường Lê Văn Khương, Khu phố 20"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 20",
+          "time": "18h30 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 21,
+        "code": "TTH.CD.KP21",
+        "name": "Chi đoàn Khu phố 21",
+        "member_count": 9,
+        "congress_member_count": 9,
+        "dues_6m_vnd": 36000,
+        "secretary": {
+          "name": "Trần Văn Tùng",
+          "dob": "",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "",
+          "bank_account": "8888980000000",
+          "bank": "Agribank",
+          "address": "Khu phố 21"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 21",
+          "time": "18h30 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 22,
+        "code": "TTH.CD.KP22",
+        "name": "Chi đoàn Khu phố 22",
+        "member_count": 5,
+        "congress_member_count": 5,
+        "dues_6m_vnd": 20000,
+        "secretary": {
+          "name": "Phạm Hà Trang",
+          "dob": "2001-10-16",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Cử nhân Tài chính ngân hàng",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "0913112534",
+          "bank_account": "6320220000000",
+          "bank": "Agribank",
+          "address": "389/48/41 Lê Văn Khương, Khu phố 22"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 22",
+          "time": "15h ngày 24/10/2026"
+        }
+      },
+      {
+        "kp_number": 23,
+        "code": "TTH.CD.KP23",
+        "name": "Chi đoàn Khu phố 23",
+        "member_count": 5,
+        "congress_member_count": 5,
+        "dues_6m_vnd": 20000,
+        "secretary": {
+          "name": "Nguyễn Đặng Thành Phúc",
+          "dob": "2003-11-09",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Cử nhân Luật",
+          "political_level": "Sơ cấp",
+          "religion": "Không",
+          "phone": "0932018543",
+          "bank_account": "6320210000000",
+          "bank": "Agribank",
+          "address": "57/3 Đường Liên Khu 2-5, Khu phố 23"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 23",
+          "time": "8h30 ngày 25/10/2026"
+        }
+      },
+      {
+        "kp_number": 24,
+        "code": "TTH.CD.KP24",
+        "name": "Chi đoàn Khu phố 24",
+        "merged_from": [
+          "KP 67",
+          "KP 68",
+          "KP 69"
+        ],
+        "member_count": 22,
+        "congress_member_count": 20,
+        "dues_6m_vnd": 88000,
+        "secretary": {
+          "name": "Cao Đỗ Vinh",
+          "dob": "2005-12-08",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Sinh viên năm 4",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0325248904",
+          "bank_account": "4630009999",
+          "bank": "Techcombank",
+          "address": "551/319 HT13, Khu phố 24"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 26",
+          "time": "15h ngày 18/10/2026"
+        }
+      },
+      {
+        "kp_number": 25,
+        "code": "TTH.CD.KP25",
+        "name": "Chi đoàn Khu phố 25",
+        "merged_from": [
+          "KP 70",
+          "KP 71",
+          "KP 72"
+        ],
+        "member_count": 6,
+        "congress_member_count": 15,
+        "dues_6m_vnd": 24000,
+        "secretary": {
+          "name": "Võ Hải Đăng",
+          "dob": "2001-10-17",
+          "gender": "Nam",
+          "education": "12/12",
+          "degree": "Cao đẳng công nghệ ô tô",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0329420291",
+          "bank_account": "0329420291",
+          "bank": "OCB",
+          "address": "362/87 HT13, Khu phố 25"
+        },
+        "congress_2026_2027": {
+          "location": "500/93/8 hẻm 163 mới Hương lộ 80B",
+          "time": "18h15 ngày 18/10/2026"
+        }
+      },
+      {
+        "kp_number": 26,
+        "code": "TTH.CD.KP26",
+        "name": "Chi đoàn Khu phố 26",
+        "member_count": 6,
+        "congress_member_count": 5,
+        "dues_6m_vnd": 24000,
+        "secretary": {
+          "name": "Lê Thị Xuân Hương",
+          "dob": "2000-07-14",
+          "gender": "Nữ",
+          "education": "12/12",
+          "degree": "Kỹ sư Quản lý Tài nguyên và Môi trường",
+          "political_level": "Không",
+          "religion": "Không",
+          "phone": "0764568080",
+          "bank_account": "6320205785934",
+          "bank": "Agribank",
+          "address": "567/80 đường Lê Văn Khương, Khu phố 26"
+        },
+        "congress_2026_2027": {
+          "location": "Văn phòng Khu phố 26",
+          "time": "9h00 ngày 25/10/2026"
+        }
+      }
+    ],
+    "school_youth_unions": [
+      {
+        "code": "TTH.CD.MNSC6",
+        "name": "Chi đoàn Trường Mầm non Sơn Ca 6",
+        "level": "Mầm non",
+        "member_count": 8,
+        "dues_6m_vnd": 80000,
+        "secretary": "Nguyễn Thị Ngọc Xuân (0961983008)"
+      },
+      {
+        "code": "TTH.CD.MNHD",
+        "name": "Chi đoàn Trường Mầm non Hoa Đào",
+        "level": "Mầm non",
+        "member_count": 19,
+        "dues_6m_vnd": 190000,
+        "secretary": "Lê Công Sự (0963209213)"
+      },
+      {
+        "code": "TTH.CD.MNHM2",
+        "name": "Chi đoàn Trường Mầm non Họa Mi 2",
+        "level": "Mầm non",
+        "member_count": 8,
+        "dues_6m_vnd": 80000
+      },
+      {
+        "code": "TTH.CD.MNHMAI2",
+        "name": "Chi đoàn Trường Mầm non Hoa Mai 2",
+        "level": "Mầm non",
+        "member_count": 13,
+        "dues_6m_vnd": 130000
+      },
+      {
+        "code": "TTH.CD.MNSM2",
+        "name": "Chi đoàn Trường Mầm non Sao Mai 2",
+        "level": "Mầm non",
+        "member_count": 6,
+        "dues_6m_vnd": 60000
+      },
+      {
+        "code": "TTH.CD.MNAK",
+        "name": "Chi đoàn Trường Mầm non Anh Kiệt",
+        "level": "Mầm non",
+        "member_count": 3,
+        "dues_6m_vnd": 30000
+      },
+      {
+        "code": "TTH.CD.THLVT",
+        "name": "Chi đoàn Giáo viên Trường Tiểu học Lê Văn Thọ",
+        "level": "Tiểu học",
+        "member_count": 11,
+        "dues_6m_vnd": 110000,
+        "secretary": "Nguyễn Thị Huế (0931144508)"
+      },
+      {
+        "code": "TTH.CD.THNT",
+        "name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Trãi",
+        "level": "Tiểu học",
+        "member_count": 17,
+        "dues_6m_vnd": 170000,
+        "secretary": "Đỗ Khoa Bảo Ngọc (0902602363)"
+      },
+      {
+        "code": "TTH.CD.THNTB",
+        "name": "Chi đoàn Giáo viên Trường Tiểu học Nguyễn Thái Bình",
+        "level": "Tiểu học",
+        "member_count": 24,
+        "dues_6m_vnd": 240000,
+        "secretary": "Nguyễn Lư Hải (0938165295)"
+      },
+      {
+        "code": "TTH.CD.THVTS",
+        "name": "Chi đoàn Giáo viên Trường Tiểu học Võ Thị Sáu",
+        "level": "Tiểu học",
+        "member_count": 26,
+        "dues_6m_vnd": 260000,
+        "secretary": "Võ Trần Lâm (0353988015)"
+      },
+      {
+        "code": "TTH.CD.THCSNCT",
+        "name": "Chi đoàn Giáo viên Trường THCS Nguyễn Chí Thanh",
+        "level": "THCS",
+        "member_count": 29,
+        "dues_6m_vnd": 290000,
+        "deputy_secretary": "Nguyễn Văn Nam (0968963987)"
+      },
+      {
+        "code": "TTH.CD.THCSNHI",
+        "name": "Chi đoàn Giáo viên Trường THCS Nguyễn Hiền",
+        "level": "THCS",
+        "member_count": 13,
+        "dues_6m_vnd": 130000,
+        "secretary": "Phan Thị Thùy Linh (0967498893)"
+      },
+      {
+        "code": "TTH.CD.THCSNHU",
+        "name": "Chi đoàn Giáo viên Trường THCS Nguyễn Huệ",
+        "level": "THCS",
+        "member_count": 19,
+        "dues_6m_vnd": 190000,
+        "deputy_secretary": "Trần Thị Hà (0326084160)"
+      },
+      {
+        "code": "TTH.CD.GVTHPTVTT",
+        "name": "Chi đoàn Giáo viên Trường THPT Võ Trường Toản",
+        "level": "THPT (Giáo viên)",
+        "member_count": 3,
+        "dues_6m_vnd": 30000
+      },
+      {
+        "code": "TTH.DT.THPTVTT",
+        "name": "Đoàn Trường THPT Võ Trường Toản",
+        "level": "THPT",
+        "member_count": 1389,
+        "dues_6m_vnd": 1852000,
+        "deputy_secretary": "Dư Trương Lan Ngọc (0776123043)"
+      },
+      {
+        "code": "TTH.DT.THPTVA",
+        "name": "Đoàn Trường THPT Việt Âu",
+        "level": "THPT",
+        "member_count": 732,
+        "dues_6m_vnd": 976000
+      }
+    ],
+    "hcsn_llvt_dn_units": [
+      {
+        "code": "TTH.CD.TTCUDVC",
+        "name": "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+        "address": "493 Dương Thị Mười, P. Tân Thới Hiệp",
+        "member_count": 11,
+        "party_members": 4,
+        "dues_6m_vnd": 110000,
+        "established_decision": "29-QĐ/ĐTN ngày 17/03/2026"
+      },
+      {
+        "code": "TTH.CD.DVCI",
+        "name": "Chi đoàn Công ty TNHH MTV Dịch vụ Công ích Quận 12",
+        "member_count": 6,
+        "dues_6m_vnd": 60000,
+        "secretary": "Nguyễn Hùng Vĩ"
+      },
+      {
+        "code": "TTH.CD.BQLDA",
+        "name": "Chi đoàn Ban Quản lý dự án đầu tư xây dựng",
+        "member_count": 5,
+        "dues_6m_vnd": 50000
+      },
+      {
+        "code": "TTH.CD.QUANSU",
+        "name": "Chi đoàn Quân sự phường Tân Thới Hiệp",
+        "member_count": 47,
+        "dues_6m_vnd": 470000
+      },
+      {
+        "code": "TTH.CD.CONGAN",
+        "name": "Chi đoàn Công an phường Tân Thới Hiệp",
+        "member_count": 23,
+        "dues_6m_vnd": 230000
+      },
+      {
+        "code": "TTH.DT.THIENLOC",
+        "name": "Đoàn Công ty Cổ phần Giày Thiên Lộc",
+        "member_count": 106,
+        "total_workers": 2100,
+        "secretary": "Nguyễn Ngọc Luôn"
+      }
+    ],
+    "lien_doi_units": [
+      {
+        "code": "TTH.LD.THNT",
+        "name": "Liên đội Trường Tiểu học Nguyễn Trãi",
+        "pioneers_count": 1262,
+        "children_count": 1867,
+        "chi_doi_count": 27,
+        "tpt_teachers": 1
+      },
+      {
+        "code": "TTH.LD.THLVT",
+        "name": "Liên đội Trường Tiểu học Lê Văn Thọ",
+        "pioneers_count": 1591,
+        "children_count": 2353,
+        "chi_doi_count": 34,
+        "tpt_teachers": 1
+      },
+      {
+        "code": "TTH.LD.THNTB",
+        "name": "Liên đội Trường Tiểu học Nguyễn Thái Bình",
+        "pioneers_count": 1373,
+        "children_count": 2220,
+        "chi_doi_count": 28,
+        "tpt_teachers": 1,
+        "tpt_name": "Trần Bá Minh"
+      },
+      {
+        "code": "TTH.LD.THVTS",
+        "name": "Liên đội Trường Tiểu học Võ Thị Sáu",
+        "pioneers_count": 419,
+        "children_count": 630,
+        "chi_doi_count": 12,
+        "tpt_teachers": 1
+      },
+      {
+        "code": "TTH.LD.THCSNHI",
+        "name": "Liên đội Trường THCS Nguyễn Hiền",
+        "pioneers_count": 4127,
+        "children_count": 0,
+        "chi_doi_count": 84,
+        "tpt_fulltime": 1
+      },
+      {
+        "code": "TTH.LD.THCSNHU",
+        "name": "Liên đội Trường THCS Nguyễn Huệ",
+        "pioneers_count": 3761,
+        "children_count": 0,
+        "chi_doi_count": 79,
+        "tpt_teachers": 1,
+        "tpt_name": "Trần Thị Hà"
+      },
+      {
+        "code": "TTH.LD.THCSNCT",
+        "name": "Liên đội Trường THCS Nguyễn Chí Thanh",
+        "pioneers_count": 1555,
+        "children_count": 0,
+        "chi_doi_count": 45,
+        "tpt_teachers": 1,
+        "tpt_name": "Nguyễn Văn Nam"
+      }
+    ],
+    "clubs_and_teams": [
+      {
+        "name": "Câu lạc bộ Sức Trẻ",
+        "type": "Sở thích & Tình nguyện"
+      },
+      {
+        "name": "Câu lạc bộ Kiến Lam",
+        "type": "Sở thích & Văn hóa"
+      },
+      {
+        "name": "Câu lạc bộ Phụ trách thiếu nhi",
+        "type": "Công tác Đội địa bàn dân cư"
+      },
+      {
+        "name": "Câu lạc bộ Phòng chống tội phạm",
+        "type": "An ninh trật tự"
+      },
+      {
+        "name": "Câu lạc bộ Phản ứng nhanh",
+        "type": "An ninh trật tự & Giao thông"
+      },
+      {
+        "name": "Câu lạc bộ Sức sống mới",
+        "type": "Cảm hóa, tái hòa nhập cộng đồng"
+      },
+      {
+        "name": "Đội hình Mùa hè số",
+        "type": "Chuyển đổi số & Bình dân học vụ số"
+      }
+    ],
+    "sister_units_2027": [
+      {
+        "name": "Đoàn Trường Đại học Nguyễn Tất Thành",
+        "doc_code": "KHLT-ĐTN-NTT-TTH",
+        "focus": "Chăm lo thiếu nhi 3 đợt/năm, tặng 10 máy tính cũ, 01 công trình 10 triệu, hướng nghiệp, mô hình 1+1 hỗ trợ Liên đội"
+      },
+      {
+        "name": "Chi đoàn Agribank – Chi nhánh Tây Sài Gòn",
+        "doc_code": "KHLT-ĐTN-AGR-TTH",
+        "focus": "Học bổng 7 Liên đội (70 suất/năm), hỗ trợ lớp phổ cập Ngọc Việt & 4 trường, học bổng tới hết lớp 12"
+      },
+      {
+        "name": "Chi đoàn Công ty Cấp nước Trung An",
+        "doc_code": "KHLT-ĐTN-TA-TTH",
+        "focus": "An sinh xã hội, công trình thanh niên và nguồn nước sạch"
+      },
+      {
+        "name": "Chi đoàn Công ty Điện lực An Phú Đông",
+        "doc_code": "KHLT-ĐTN-APD-TTH",
+        "focus": "Tuyến hẻm ánh sáng, an toàn điện hộ khó khăn"
+      },
+      {
+        "name": "Đoàn Trung tâm 286 – Bộ Tư lệnh 86",
+        "doc_code": "KHLT-ĐTN-286-TTH",
+        "focus": "Chuyển đổi số, Ngày Chủ nhật xanh, gian hàng 0 đồng, giáo dục truyền thống quân đội"
+      },
+      {
+        "name": "Đoàn Tiểu đoàn 2-4, Lữ đoàn 77",
+        "doc_code": "KHLT-ĐTN-L77-TTH",
+        "focus": "Kết nghĩa quân dân, giao lưu truyền thống, hỗ trợ hoạt động hè & an sinh"
+      },
+      {
+        "name": "Đoàn Trung đoàn Tên lửa 276",
+        "doc_code": "KHLT-ĐTN-276-TTH",
+        "focus": "Giao lưu thể thao, Ngày Chủ nhật xanh, chăm lo thiếu nhi"
+      }
+    ]
+  },
+  "kpi_targets_2026": [
+    {
+      "id": 1,
+      "target_name": "Học tập, quán triệt nghị quyết Đảng, Đoàn, pháp luật",
+      "planned": "100% CB, ĐV; 85% TN",
+      "actual": "100% CB, ĐV (3.205/3.205) và 84% TN",
+      "rate": "100%"
+    },
+    {
+      "id": 2,
+      "target_name": "Lượt đoàn viên, thanh niên tham gia tình nguyện",
+      "planned": "1.500 lượt",
+      "actual": "6.000 lượt",
+      "rate": "400%"
+    },
+    {
+      "id": 3,
+      "target_name": "Nâng cao năng lực số, DVC trực tuyến & thanh toán số",
+      "planned": "80% năng lực số; 70% DVC; 70% thanh toán số",
+      "actual": "100% năng lực số; 72% DVC; 82% thanh toán số",
+      "rate": "Đạt và vượt"
+    },
+    {
+      "id": 4,
+      "target_name": "Đề xuất và hiện thực hóa ý tưởng sáng tạo",
+      "planned": "2.000 ý tưởng; 20 hiện thực hóa",
+      "actual": "2.050 ý tưởng; 20 hiện thực hóa",
+      "rate": "102.5% / 100%"
+    },
+    {
+      "id": 5,
+      "target_name": "Tư vấn hướng nghiệp và giới thiệu việc làm",
+      "planned": "500 lượt tư vấn; 200 việc làm",
+      "actual": "1.100 lượt tư vấn; 215 việc làm",
+      "rate": "220% / 107.5%"
+    },
+    {
+      "id": 6,
+      "target_name": "Hỗ trợ vay vốn NHCSXH giải quyết việc làm",
+      "planned": "1,0 tỷ đồng",
+      "actual": "1,8 tỷ đồng (tổng dư nợ 1,95 tỷ đồng)",
+      "rate": "180%"
+    },
+    {
+      "id": 7,
+      "target_name": "Chăm lo, hỗ trợ thanh thiếu nhi hoàn cảnh khó khăn",
+      "planned": "300 em",
+      "actual": "385 em",
+      "rate": "128.3%"
+    },
+    {
+      "id": 8,
+      "target_name": "Cảm hóa, giáo dục thanh niên hoàn lương, sau cai nghiện",
+      "planned": "04 thanh niên",
+      "actual": "04 thanh niên",
+      "rate": "100%"
+    },
+    {
+      "id": 9,
+      "target_name": "Hoạt động nâng cao ngoại ngữ, hội nhập quốc tế",
+      "planned": "500 lượt",
+      "actual": "620 lượt",
+      "rate": "124%"
+    },
+    {
+      "id": 10,
+      "target_name": "Công trình thanh niên cấp cơ sở trở lên",
+      "planned": "95 công trình",
+      "actual": "95 công trình",
+      "rate": "100%"
+    },
+    {
+      "id": 11,
+      "target_name": "Kết nạp đoàn viên mới",
+      "planned": "500 đoàn viên",
+      "actual": "570 đoàn viên (170 dân cư, 400 trường học)",
+      "rate": "114%"
+    },
+    {
+      "id": 12,
+      "target_name": "Giới thiệu ĐV ưu tú và kết nạp Đảng",
+      "planned": "70 giới thiệu; 21 kết nạp",
+      "actual": "91 giới thiệu; 32 kết nạp Đảng",
+      "rate": "130% / 152%"
+    },
+    {
+      "id": 13,
+      "target_name": "Mô hình Điểm hỗ trợ dịch vụ công trực tuyến",
+      "planned": "01 mô hình",
+      "actual": "Duy trì hiệu quả tại Cụm KP 61–66",
+      "rate": "100%"
+    },
+    {
+      "id": 14,
+      "target_name": "Công trình ứng dụng KH-CN, CĐS & Bình dân học vụ số",
+      "planned": "01 công trình",
+      "actual": "Bình dân học vụ số, truyền thông AI, Cổng NGTTB trực tuyến",
+      "rate": "100%"
+    },
+    {
+      "id": 15,
+      "target_name": "Cải tạo điểm đen ô nhiễm thành mảng xanh/sân chơi",
+      "planned": "01 công trình",
+      "actual": "Công viên Cây Xoài (>500m², 6 máy tập, 150m² tranh tường)",
+      "rate": "100%"
+    },
+    {
+      "id": 16,
+      "target_name": "Đào tạo, bồi dưỡng cán bộ Đoàn - Hội - Đội",
+      "planned": "50 cán bộ",
+      "actual": "65 cán bộ (210 lượt tập huấn)",
+      "rate": "130%"
+    }
+  ],
+  "events_schedule": [
+    {
+      "id": "evt_01",
+      "title": "Chương trình Lễ hội Mùa đông năm 2026",
+      "start_at": "2026-12-19T14:00:00+07:00",
+      "end_at": "2026-12-19T18:00:00+07:00",
+      "location": "Trung tâm Chính trị phường (347 Trương Thị Hoa, P. Tân Thới Hiệp)",
+      "organizer": "Ban Thường trực UB.MTTQ Việt Nam phường & Các đoàn thể",
+      "is_public": true,
+      "activities": [
+        "Trang trí bánh kem Giáng sinh an lành (26 KP)",
+        "Trang trí cây thông vật liệu tái chế (Trường học)",
+        "Trình diễn thời trang mùa đông (Bảng A: 26 KP; Bảng B: Trường học, HCSN, LLVT)"
+      ]
+    },
+    {
+      "id": "evt_02",
+      "title": "Hạn nộp 03 báo cáo tham luận Hội nghị Tổng kết Đoàn 2026",
+      "start_at": "2026-12-27T17:00:00+07:00",
+      "location": "Văn phòng Đoàn phường (226 Trương Thị Hoa)",
+      "is_public": false,
+      "assigned_units": [
+        {
+          "unit": "Chi đoàn Khu phố 24",
+          "topic": "Phương thức tập hợp thanh niên, đoàn viên qua các hoạt động phong trào cùng đoàn, thể và khu phố"
+        },
+        {
+          "unit": "Chi đoàn Trung tâm Cung ứng dịch vụ công",
+          "topic": "Đổi mới hình thức tuyên truyền trực quan, trực tuyến với các hoạt động của địa phương và của đoàn"
+        },
+        {
+          "unit": "Chi đoàn Khu phố 3",
+          "topic": "Giáo dục đoàn viên thanh niên bằng việc phát huy di tích lịch sử, cơ sở tín ngưỡng trên địa bàn"
+        }
+      ]
+    },
+    {
+      "id": "evt_03",
+      "title": "Hội nghị Tổng kết công tác Đoàn và phong trào thanh thiếu nhi phường Tân Thới Hiệp năm 2026",
+      "start_at": "2026-12-30T18:00:00+07:00",
+      "end_at": "2026-12-30T21:00:00+07:00",
+      "location": "Hội trường UBND phường Tân Thới Hiệp (Số 226 đường Trương Thị Hoa, KP9)",
+      "expected_attendees": 150,
+      "is_public": true,
+      "agenda": [
+        "Văn nghệ đầu giờ, tuyên bố lý do, giới thiệu đại biểu",
+        "Báo cáo tổng kết năm 2026 & phương hướng trọng tâm năm 2027",
+        "Tham luận và thảo luận",
+        "Phát biểu chỉ đạo của Thành Đoàn và Thường trực Đảng ủy phường",
+        "Ký kết liên tịch với 07 đơn vị kết nghĩa, đồng hành năm 2027",
+        "Khen thưởng tập thể, cá nhân xuất sắc năm 2026 & phát động thi đua năm 2027"
+      ]
+    }
+  ],
+  "map_locations": [
+    {
+      "id": "loc_01",
+      "name": "Trụ sở UBND & BCH Đoàn phường Tân Thới Hiệp",
+      "category": "Trụ sở hành chính",
+      "address": "226 Trương Thị Hoa, Khu phố 9, P. Tân Thới Hiệp",
+      "lat": 10.8617,
+      "lng": 106.6435
+    },
+    {
+      "id": "loc_02",
+      "name": "Trung tâm Chính trị phường Tân Thới Hiệp",
+      "category": "Thiết chế văn hóa - chính trị",
+      "address": "347 Trương Thị Hoa, P. Tân Thới Hiệp",
+      "lat": 10.8632,
+      "lng": 106.6412
+    },
+    {
+      "id": "loc_03",
+      "name": "Trung tâm Cung ứng Dịch vụ công phường",
+      "category": "Cơ sở Đoàn",
+      "address": "493 Dương Thị Mười, P. Tân Thới Hiệp",
+      "lat": 10.8685,
+      "lng": 106.6348
+    },
+    {
+      "id": "loc_04",
+      "name": "Công viên Cây Xoài (Công trình Thanh niên 2026)",
+      "category": "Công trình TN",
+      "address": "Khu dân cư Chợ Cây Xoài, P. Tân Thới Hiệp",
+      "description": "Diện tích >500m², 6 máy tập thể dục, 150m² tranh tường tuyên truyền",
+      "lat": 10.8598,
+      "lng": 106.645
+    },
+    {
+      "id": "loc_05",
+      "name": "Điểm hỗ trợ Dịch vụ công trực tuyến Cụm KP 61–66",
+      "category": "Chuyển đổi số",
+      "address": "Văn phòng Cụm KP 61–66, P. Tân Thới Hiệp",
+      "lat": 10.865,
+      "lng": 106.639
+    },
+    {
+      "id": "loc_06",
+      "name": "Điểm Suất ăn 0 đồng – Chia sẻ yêu thương (KP17)",
+      "category": "An sinh xã hội",
+      "address": "Số 26 đường HT43, P. Tân Thới Hiệp",
+      "lat": 10.871,
+      "lng": 106.642
+    },
+    {
+      "id": "loc_07",
+      "name": "Điểm Suất ăn 0 đồng – Chia sẻ yêu thương (KP18)",
+      "category": "An sinh xã hội",
+      "address": "Hẻm 621/39 đường Trần Thị Hè, P. Tân Thới Hiệp",
+      "lat": 10.8735,
+      "lng": 106.6465
+    },
+    {
+      "id": "loc_08",
+      "name": "Tu viện Vĩnh Nghiêm",
+      "category": "Cơ sở Tôn giáo",
+      "address": "Số 9 đường HT31 (Chung Thị Minh), KP 33, P. Tân Thới Hiệp",
+      "representative": "Thượng tọa Thích Giác Dũng",
+      "lat": 10.8672,
+      "lng": 106.6488
+    },
+    {
+      "id": "loc_09",
+      "name": "Giáo xứ Tân Hưng",
+      "category": "Cơ sở Tôn giáo",
+      "address": "Số 1C Quốc lộ 1A, KP 11, P. Tân Thới Hiệp",
+      "representative": "Linh mục Phanxicô Xaviê Đậu Nguyễn Hoàng Linh",
+      "lat": 10.8565,
+      "lng": 106.6425
+    },
+    {
+      "id": "loc_10",
+      "name": "Đình Tân Hưng",
+      "category": "Di tích - Tín ngưỡng",
+      "address": "Khu phố 6, P. Tân Thới Hiệp",
+      "lat": 10.8582,
+      "lng": 106.6441
+    },
+    {
+      "id": "loc_11",
+      "name": "Miếu Bà Ngũ Hành",
+      "category": "Di tích - Tín ngưỡng",
+      "address": "Khu phố 3, P. Tân Thới Hiệp",
+      "lat": 10.8605,
+      "lng": 106.646
+    },
+    {
+      "id": "loc_12",
+      "name": "Trường THPT Võ Trường Toản",
+      "category": "Cơ sở Đoàn trường học",
+      "address": "482 Nguyễn Thị Đặng, P. Tân Thới Hiệp",
+      "lat": 10.8702,
+      "lng": 106.6385
+    },
+    {
+      "id": "loc_13",
+      "name": "Trường THCS Nguyễn Hiền",
+      "category": "Liên đội",
+      "address": "P. Tân Thới Hiệp",
+      "lat": 10.8645,
+      "lng": 106.637
+    },
+    {
+      "id": "loc_14",
+      "name": "Trường THCS Nguyễn Huệ",
+      "category": "Liên đội",
+      "address": "P. Tân Thới Hiệp",
+      "lat": 10.869,
+      "lng": 106.644
+    },
+    {
+      "id": "loc_15",
+      "name": "Trường THCS Nguyễn Chí Thanh",
+      "category": "Liên đội",
+      "address": "P. Tân Thới Hiệp",
+      "lat": 10.8588,
+      "lng": 106.6395
+    },
+    {
+      "id": "loc_16",
+      "name": "Trường Tiểu học Nguyễn Trãi",
+      "category": "Liên đội",
+      "address": "P. Tân Thới Hiệp",
+      "lat": 10.862,
+      "lng": 106.647
+    },
+    {
+      "id": "loc_17",
+      "name": "Trường Tiểu học Lê Văn Thọ",
+      "category": "Liên đội",
+      "address": "P. Tân Thới Hiệp",
+      "lat": 10.866,
+      "lng": 106.6415
+    },
+    {
+      "id": "loc_18",
+      "name": "Trường Tiểu học Nguyễn Thái Bình",
+      "category": "Liên đội",
+      "address": "P. Tân Thới Hiệp",
+      "lat": 10.8635,
+      "lng": 106.6455
+    },
+    {
+      "id": "loc_19",
+      "name": "Trường Tiểu học Võ Thị Sáu",
+      "category": "Liên đội",
+      "address": "P. Tân Thới Hiệp",
+      "lat": 10.8575,
+      "lng": 106.641
+    }
+  ],
+  "award_nominations_2026": {
+    "thanh_doan_commendation_collectives": [
+      "Đoàn TNCS Hồ Chí Minh phường Tân Thới Hiệp (Cấp phường)",
+      "Chi đoàn Khu phố 3",
+      "Chi đoàn Khu phố 6",
+      "Chi đoàn Khu phố 13",
+      "Chi đoàn Khu phố 19",
+      "Chi đoàn Khu phố 24",
+      "Chi đoàn Khu phố 25",
+      "Đoàn Công ty Cổ phần Giày Thiên Lộc",
+      "Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+      "Chi đoàn Quân sự phường",
+      "Chi đoàn Công an phường",
+      "Chi đoàn Công ty TNHH MTV Dịch vụ Công ích Quận 12"
+    ],
+    "thanh_doan_commendation_individuals": [
+      {
+        "name": "Phạm Hữu Lộc",
+        "role": "Bí thư Đoàn phường, Chủ tịch Hội đồng Đội phường"
+      },
+      {
+        "name": "Huỳnh Công Luận",
+        "role": "Phó Bí thư Đoàn phường, Chủ tịch Hội LHTN phường"
+      },
+      {
+        "name": "Võ Thị Thùy Dương",
+        "role": "Phó Bí thư Đoàn phường, Phó Chủ tịch Hội LHTN phường"
+      },
+      {
+        "name": "Huỳnh Công Thắng",
+        "role": "Ủy viên BTV Đoàn phường, Phó Chủ tịch Hội LHTN phường"
+      },
+      {
+        "name": "Lê Trung Kiên",
+        "role": "Ủy viên BCH Đoàn phường, Bí thư Chi đoàn Khu phố 18"
+      },
+      {
+        "name": "Nguyễn Hữu Trường Thi",
+        "role": "Ủy viên BCH Đoàn phường, Bí thư Chi đoàn Khu phố 17"
+      },
+      {
+        "name": "Nguyễn Đình Tấn Phát",
+        "role": "Nguyên Bí thư Chi đoàn Khu phố 19"
+      },
+      {
+        "name": "Trần Thị Như Quỳnh",
+        "role": "Phó Bí thư Chi đoàn Khu phố 13"
+      }
+    ],
+    "nha_giao_tre_tieu_bieu_2026_candidates": [
+      {
+        "code": "NGT2026-MN-00328",
+        "name": "Trần Thị Thúy Tiên",
+        "dob": "1995-05-26",
+        "school": "Trường Mầm non Hoa Đào",
+        "phone": "0397215858",
+        "rank": "C"
+      },
+      {
+        "code": "NGT2026-MN-00330",
+        "name": "Lê Thị Trúc Phương",
+        "dob": "1994-06-09",
+        "school": "Trường Mầm non Hoa Đào",
+        "phone": "0365291815",
+        "rank": "C"
+      },
+      {
+        "code": "NGT2026-THCS-00783",
+        "name": "Nguyễn Lư Hải",
+        "dob": "1999-11-25",
+        "school": "Trường Tiểu học Nguyễn Thái Bình",
+        "phone": "0938165295",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-MN-00331",
+        "name": "Phạm Mai Dung",
+        "dob": "1995-03-27",
+        "school": "Trường Mầm non Hoa Đào",
+        "phone": "0961564257",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-00993",
+        "name": "Võ Trần Lâm",
+        "dob": "1996-12-14",
+        "school": "Trường Tiểu học Võ Thị Sáu",
+        "phone": "0353988015",
+        "rank": "C"
+      },
+      {
+        "code": "NGT2026-THCS-00994",
+        "name": "Phạm Lê Xuân Yến",
+        "dob": "2001-12-11",
+        "school": "Trường Tiểu học Võ Thị Sáu",
+        "phone": "0865897112",
+        "rank": "C"
+      },
+      {
+        "code": "NGT2026-THCS-01050",
+        "name": "Nguyễn Thị Huế",
+        "dob": "1994-12-31",
+        "school": "Trường Tiểu học Lê Văn Thọ",
+        "phone": "0931144508",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-01039",
+        "name": "Nguyễn Thị Kim Ngân",
+        "dob": "1993-08-04",
+        "school": "Trường Tiểu học Nguyễn Thái Bình",
+        "phone": "0975521148",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-01020",
+        "name": "Nguyễn Hoàng Khánh Linh",
+        "dob": "1994-02-10",
+        "school": "Trường Tiểu học Nguyễn Thái Bình",
+        "phone": "0338028263",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-01014",
+        "name": "Lê Ngọc Quyền",
+        "dob": "1994-10-08",
+        "school": "Trường Tiểu học Nguyễn Thái Bình",
+        "phone": "0773059179",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-01012",
+        "name": "Đỗ Khoa Bảo Ngọc",
+        "dob": "2001-07-07",
+        "school": "Trường Tiểu học Nguyễn Trãi",
+        "phone": "0902602363",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-01011",
+        "name": "Mai Hồng Hân",
+        "dob": "1994-04-13",
+        "school": "Trường Tiểu học Nguyễn Trãi",
+        "phone": "0784164123",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-MN-00332",
+        "name": "Nguyễn Thị Hiệp",
+        "dob": "",
+        "school": "Trường Mầm non Hoa Đào",
+        "phone": "0965899342",
+        "rank": "C"
+      },
+      {
+        "code": "NGT2026-MN-00333",
+        "name": "Lê Công Sự",
+        "dob": "1994-07-27",
+        "school": "Trường Mầm non Hoa Đào",
+        "phone": "0963209213",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-MN-00329",
+        "name": "Phan Tuyết Thùy Vân",
+        "dob": "1994-11-27",
+        "school": "Trường Mầm non Hoa Đào",
+        "phone": "0906838610",
+        "rank": "C"
+      },
+      {
+        "code": "NGT2026-MN-00327",
+        "name": "Nguyễn Hồng Ngân",
+        "dob": "1996-09-22",
+        "school": "Trường Mầm non Hoa Đào",
+        "phone": "0789776716",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-01008",
+        "name": "Trần Thị Hà",
+        "dob": "",
+        "school": "Trường THCS Nguyễn Huệ",
+        "phone": "0326084160",
+        "rank": "A"
+      },
+      {
+        "code": "NGT2026-THCS-01004",
+        "name": "Nguyễn Văn Nam",
+        "dob": "1994-09-29",
+        "school": "Trường THCS Nguyễn Chí Thanh",
+        "phone": "0968963987",
+        "rank": "C"
+      }
+    ]
+  },
+  "initiatives_and_models": [
+    {
+      "name": "Lớp tập huấn Trang bị kỹ năng số cho đoàn viên thanh niên (Bình dân học vụ số)",
+      "field": "Chuyển đổi số",
+      "period": "2026-03-01 đến 2026-12-31",
+      "authors": [
+        "Phạm Hữu Lộc (50%)",
+        "Võ Thị Thùy Dương (25%)",
+        "Huỳnh Công Luận (25%)"
+      ],
+      "metrics": "4 buổi học, 478 lượt người dân & đảng viên tham gia, 52 ĐVTN hỗ trợ, 1.228 lượt hướng dẫn VNeID/DVC trực tuyến, 331 người tự thao tác thành thạo (69,2%)"
+    },
+    {
+      "name": "Điểm hỗ trợ tư vấn, hướng dẫn sử dụng dịch vụ công trực tuyến",
+      "location": "Cụm Khu phố 61–66",
+      "metrics": "Hỗ trợ >1.000 lượt người dân/tuần tiếp cận tiện ích số và thanh toán không dùng tiền mặt"
+    },
+    {
+      "name": "Đề án Câu chuyện thời hoa lửa",
+      "field": "Giáo dục truyền thống & Số hóa",
+      "metrics": "Hơn 1.800 sản phẩm số hóa ký ức nhân chứng lịch sử"
+    },
+    {
+      "name": "Không gian văn hóa Hồ Chí Minh trên nền tảng số",
+      "field": "Tuyên truyền & Giáo dục",
+      "metrics": "100% chi đoàn, Liên đội, Chi đội triển khai; Chi đoàn Trung tâm Cung ứng DVC đạt Giải Nhất cấp phường"
+    }
+  ],
+  "documents_repository": [
+    {
+      "doc_number": "33-BC/ĐTN",
+      "date": "2026-11-02",
+      "title": "Báo cáo Tổng kết công tác Đoàn và phong trào thanh thiếu nhi năm 2026",
+      "scope": "Công khai",
+      "type": "Báo cáo"
+    },
+    {
+      "doc_number": "35-BC/ĐTN",
+      "date": "2026-12-02",
+      "title": "Báo cáo Công tác Đoàn và phong trào thanh thiếu nhi tháng 11/2026",
+      "scope": "Nội bộ",
+      "type": "Báo cáo"
+    },
+    {
+      "doc_number": "04-CTr/ĐTN",
+      "date": "2026-09-25",
+      "title": "Chương trình Công tác Đoàn và phong trào thanh niên khu vực Trường học năm học 2026 - 2027",
+      "scope": "Công khai",
+      "type": "Chương trình"
+    },
+    {
+      "doc_number": "42-KH/ĐTN",
+      "date": "2026-08-18",
+      "title": "Kế hoạch Tổ chức các hoạt động hưởng ứng phòng, chống vi phạm pháp luật về ma túy năm 2026",
+      "scope": "Công khai",
+      "type": "Kế hoạch"
+    },
+    {
+      "doc_number": "09-HD/ĐTN-HĐĐ",
+      "date": "2026-11-26",
+      "title": "Hướng dẫn thực hiện phong trào Kế hoạch nhỏ và Công trình măng non giai đoạn 2026 - 2030",
+      "scope": "Công khai",
+      "type": "Hướng dẫn"
+    },
+    {
+      "doc_number": "69-TB/ĐTN-HĐĐ",
+      "date": "2026-11-16",
+      "title": "Thông báo giới thiệu mẫu con dấu, chữ ký và chức danh Hội đồng Đội phường Tân Thới Hiệp",
+      "scope": "Công khai",
+      "type": "Thông báo"
+    },
+    {
+      "doc_number": "71-TB/ĐTN",
+      "date": "2026-11-16",
+      "title": "Thông báo Kết quả đánh giá, xếp loại cơ sở Đoàn trực thuộc năm 2026",
+      "scope": "Nội bộ",
+      "type": "Thông báo"
+    },
+    {
+      "doc_number": "89-QĐ/ĐTN",
+      "date": "2025-09-24",
+      "title": "Quyết định thành lập Hội đồng Đội TNTP Hồ Chí Minh phường Tân Thới Hiệp",
+      "scope": "Công khai",
+      "type": "Quyết định"
+    },
+    {
+      "doc_number": "19-QĐ/ĐTN",
+      "date": "2026-01-27",
+      "title": "Quyết định kiện toàn nhân sự Thường trực Hội đồng Đội phường khóa I (2025 - 2030)",
+      "scope": "Công khai",
+      "type": "Quyết định"
+    },
+    {
+      "doc_number": "29-QĐ/ĐTN",
+      "date": "2026-03-17",
+      "title": "Quyết định đổi tên Chi đoàn Trung tâm Cung ứng dịch vụ công phường",
+      "scope": "Nội bộ",
+      "type": "Quyết định"
+    },
+    {
+      "doc_number": "30-QĐ/ĐTN",
+      "date": "2026-03-23",
+      "title": "Quyết định tuyên dương 51 gương Thanh niên tiên tiến làm theo lời Bác năm 2026",
+      "scope": "Công khai",
+      "type": "Quyết định"
+    }
+  ]
+}
