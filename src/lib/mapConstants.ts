@@ -67,16 +67,11 @@ export const BASE_LOCATION_IMAGES: Record<string, string> = {
   loc_10: '/images/act-kgvhhcm.webp',
 };
 
-// Khu vực bao quanh địa bàn Phường Tân Thới Hiệp sau sáp nhập 01/07/2026
-export const WARD_BOUNDARY_POLYGON: Array<[number, number]> = [
-  [10.8758, 106.6328],
-  [10.8764, 106.6435],
-  [10.8752, 106.6512],
-  [10.8655, 106.6520],
-  [10.8550, 106.6488],
-  [10.8546, 106.6382],
-  [10.8602, 106.6330],
-];
+export {
+  WARD_BOUNDARY_POLYGON,
+  WARD_CENTER,
+  KP_STREET_COORDS,
+} from '@/lib/wardBoundary';
 
 export function haversineMeters(
   lat1: number,

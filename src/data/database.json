@@ -1317,24 +1317,24 @@
       "name": "Trụ sở UBND & BCH Đoàn phường Tân Thới Hiệp",
       "category": "Trụ sở hành chính",
       "address": "226 Trương Thị Hoa, Khu phố 9, P. Tân Thới Hiệp",
-      "lat": 10.8617,
-      "lng": 106.6435
+      "lat": 10.867211,
+      "lng": 106.641876
     },
     {
       "id": "loc_02",
       "name": "Trung tâm Chính trị phường Tân Thới Hiệp",
       "category": "Thiết chế văn hóa - chính trị",
       "address": "347 Trương Thị Hoa, P. Tân Thới Hiệp",
-      "lat": 10.8632,
-      "lng": 106.6412
+      "lat": 10.867757,
+      "lng": 106.639507
     },
     {
       "id": "loc_03",
       "name": "Trung tâm Cung ứng Dịch vụ công phường",
       "category": "Cơ sở Đoàn",
       "address": "493 Dương Thị Mười, P. Tân Thới Hiệp",
-      "lat": 10.8685,
-      "lng": 106.6348
+      "lat": 10.873806,
+      "lng": 106.638493
     },
     {
       "id": "loc_04",
@@ -1342,32 +1342,32 @@
       "category": "Công trình TN",
       "address": "Khu dân cư Chợ Cây Xoài, P. Tân Thới Hiệp",
       "description": "Diện tích >500m², 6 máy tập thể dục, 150m² tranh tường tuyên truyền",
-      "lat": 10.8598,
-      "lng": 106.645
+      "lat": 10.85985,
+      "lng": 106.6451
     },
     {
       "id": "loc_05",
       "name": "Điểm hỗ trợ Dịch vụ công trực tuyến Cụm KP 61–66",
       "category": "Chuyển đổi số",
       "address": "Văn phòng Cụm KP 61–66, P. Tân Thới Hiệp",
-      "lat": 10.865,
-      "lng": 106.639
+      "lat": 10.88052,
+      "lng": 106.64095
     },
     {
       "id": "loc_06",
       "name": "Điểm Suất ăn 0 đồng – Chia sẻ yêu thương (KP17)",
       "category": "An sinh xã hội",
       "address": "Số 26 đường HT43, P. Tân Thới Hiệp",
-      "lat": 10.871,
-      "lng": 106.642
+      "lat": 10.875713,
+      "lng": 106.631333
     },
     {
       "id": "loc_07",
       "name": "Điểm Suất ăn 0 đồng – Chia sẻ yêu thương (KP18)",
       "category": "An sinh xã hội",
       "address": "Hẻm 621/39 đường Trần Thị Hè, P. Tân Thới Hiệp",
-      "lat": 10.8735,
-      "lng": 106.6465
+      "lat": 10.878839,
+      "lng": 106.629843
     },
     {
       "id": "loc_08",
@@ -1375,8 +1375,8 @@
       "category": "Cơ sở Tôn giáo",
       "address": "Số 9 đường HT31 (Chung Thị Minh), KP 33, P. Tân Thới Hiệp",
       "representative": "Thượng tọa Thích Giác Dũng",
-      "lat": 10.8672,
-      "lng": 106.6488
+      "lat": 10.874388,
+      "lng": 106.646244
     },
     {
       "id": "loc_09",
@@ -1384,88 +1384,88 @@
       "category": "Cơ sở Tôn giáo",
       "address": "Số 1C Quốc lộ 1A, KP 11, P. Tân Thới Hiệp",
       "representative": "Linh mục Phanxicô Xaviê Đậu Nguyễn Hoàng Linh",
-      "lat": 10.8565,
-      "lng": 106.6425
+      "lat": 10.856554,
+      "lng": 106.638681
     },
     {
       "id": "loc_10",
       "name": "Đình Tân Hưng",
       "category": "Di tích - Tín ngưỡng",
       "address": "Khu phố 6, P. Tân Thới Hiệp",
-      "lat": 10.8582,
-      "lng": 106.6441
+      "lat": 10.861863,
+      "lng": 106.643514
     },
     {
       "id": "loc_11",
       "name": "Miếu Bà Ngũ Hành",
       "category": "Di tích - Tín ngưỡng",
       "address": "Khu phố 3, P. Tân Thới Hiệp",
-      "lat": 10.8605,
-      "lng": 106.646
+      "lat": 10.86152,
+      "lng": 106.64135
     },
     {
       "id": "loc_12",
       "name": "Trường THPT Võ Trường Toản",
       "category": "Cơ sở Đoàn trường học",
       "address": "482 Nguyễn Thị Đặng, P. Tân Thới Hiệp",
-      "lat": 10.8702,
-      "lng": 106.6385
+      "lat": 10.872473,
+      "lng": 106.645339
     },
     {
       "id": "loc_13",
       "name": "Trường THCS Nguyễn Hiền",
       "category": "Liên đội",
       "address": "P. Tân Thới Hiệp",
-      "lat": 10.8645,
-      "lng": 106.637
+      "lat": 10.86766,
+      "lng": 106.638825
     },
     {
       "id": "loc_14",
       "name": "Trường THCS Nguyễn Huệ",
       "category": "Liên đội",
       "address": "P. Tân Thới Hiệp",
-      "lat": 10.869,
-      "lng": 106.644
+      "lat": 10.86865,
+      "lng": 106.64235
     },
     {
       "id": "loc_15",
       "name": "Trường THCS Nguyễn Chí Thanh",
       "category": "Liên đội",
       "address": "P. Tân Thới Hiệp",
-      "lat": 10.8588,
-      "lng": 106.6395
+      "lat": 10.87789,
+      "lng": 106.634414
     },
     {
       "id": "loc_16",
       "name": "Trường Tiểu học Nguyễn Trãi",
       "category": "Liên đội",
       "address": "P. Tân Thới Hiệp",
-      "lat": 10.862,
-      "lng": 106.647
+      "lat": 10.874164,
+      "lng": 106.648215
     },
     {
       "id": "loc_17",
       "name": "Trường Tiểu học Lê Văn Thọ",
       "category": "Liên đội",
       "address": "P. Tân Thới Hiệp",
-      "lat": 10.866,
-      "lng": 106.6415
+      "lat": 10.868294,
+      "lng": 106.643278
     },
     {
       "id": "loc_18",
       "name": "Trường Tiểu học Nguyễn Thái Bình",
       "category": "Liên đội",
       "address": "P. Tân Thới Hiệp",
-      "lat": 10.8635,
-      "lng": 106.6455
+      "lat": 10.876931,
+      "lng": 106.634805
     },
     {
       "id": "loc_19",
       "name": "Trường Tiểu học Võ Thị Sáu",
       "category": "Liên đội",
       "address": "P. Tân Thới Hiệp",
-      "lat": 10.8575,
-      "lng": 106.641
+      "lat": 10.874089,
+      "lng": 106.63351
     }
   ],
   "award_nominations_2026": {
