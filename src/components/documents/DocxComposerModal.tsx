@@ -10,9 +10,17 @@ import {
   Eye,
   Edit3,
   CheckCircle2,
+  Printer,
+  QrCode,
+  ExternalLink,
+  Wand2,
 } from 'lucide-react';
+import QRCode from 'qrcode';
 import type { CustomDocumentRecord } from '@/app/api/m3-state/route';
-import { downloadDecree30Docx } from '@/lib/docxExport';
+import {
+  downloadDecree30Docx,
+  suggestNextDocNumber,
+} from '@/lib/docxExport';
 import { useAuthStore } from '@/store/authStore';
 import { useM3Store } from '@/store/m3Store';
 import { useToastStore } from '@/store/toastStore';
@@ -21,6 +29,7 @@ interface DocxComposerModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialDoc?: CustomDocumentRecord | null;
+  existingDocNumbers?: string[];
 }
 
 const DOC_TYPES = [
@@ -35,7 +44,6 @@ const DOC_TYPES = [
 const QUICK_TEMPLATES: Array<{
   label: string;
   docType: string;
-  docNumber: string;
   title: string;
   recipientHeader: string;
   bodyContent: string;
@@ -44,7 +52,6 @@ const QUICK_TEMPLATES: Array<{
   {
     label: 'Thông báo Giao ban',
     docType: 'Thông báo',
-    docNumber: '75-TB/ĐTN',
     title: 'Về việc triệu tập Hội nghị Giao ban công tác Đoàn và phong trào thanh thiếu nhi tháng 12/2026',
     recipientHeader: 'Ban Chấp hành Đoàn phường và Bí thư 48 cơ sở Đoàn trực thuộc',
     bodyContent: `Thực hiện Chương trình công tác Đoàn và phong trào thanh thiếu nhi năm 2026 của Ban Chấp hành Đoàn phường Tân Thới Hiệp; Ban Thường vụ Đoàn phường thông báo triệu tập Hội nghị Giao ban tháng 12/2026 với các nội dung cụ thể như sau:
@@ -64,7 +71,6 @@ const QUICK_TEMPLATES: Array<{
   {
     label: 'Công văn KHLT',
     docType: 'Công văn',
-    docNumber: '112-CV/ĐTN',
     title: 'V/v phối hợp tổ chức các hoạt động an sinh xã hội và chuyển đổi số cộng đồng',
     recipientHeader: 'Ban Thường vụ Đoàn Trường / Đơn vị kết nghĩa',
     bodyContent: `Thực hiện Kế hoạch liên tịch giữa Đoàn TNCS Hồ Chí Minh phường Tân Thới Hiệp và các đơn vị kết nghĩa giai đoạn 2026 - 2027;
@@ -80,7 +86,6 @@ Rất mong nhận được sự quan tâm, phối hợp của Quý đơn vị đ
   {
     label: 'Kế hoạch Ra quân',
     docType: 'Kế hoạch',
-    docNumber: '48-KH/ĐTN',
     title: 'Tổ chức Ngày Chủ nhật xanh và xây dựng Tuyến hẻm Văn minh - An toàn năm 2026',
     recipientHeader: '48 cơ sở Đoàn và 07 Liên đội trực thuộc',
     bodyContent: `I. MỤC ĐÍCH, YÊU CẦU:
@@ -101,13 +106,15 @@ export default function DocxComposerModal({
   isOpen,
   onClose,
   initialDoc,
+  existingDocNumbers = [],
 }: DocxComposerModalProps) {
   const { user } = useAuthStore();
   const { upsertDocument } = useM3Store();
   const { showToast } = useToastStore();
 
   const [docType, setDocType] = useState('Thông báo');
-  const [docNumber, setDocNumber] = useState('76-TB/ĐTN');
+  const [docNumber, setDocNumber] = useState('72-TB/ĐTN');
+  const [numberEditedManually, setNumberEditedManually] = useState(false);
   const [date, setDate] = useState('2026-12-05');
   const [scope, setScope] = useState<'Công khai' | 'Nội bộ'>('Công khai');
   const [formatStyle, setFormatStyle] = useState<'doan' | 'hanhchinh'>('doan');
@@ -119,6 +126,9 @@ export default function DocxComposerModal({
   );
   const [signerTitle, setSignerTitle] = useState('BÍ THƯ');
   const [signerName, setSignerName] = useState('Phạm Hữu Lộc');
+  const [driveUrl, setDriveUrl] = useState('');
+  const [includeQr, setIncludeQr] = useState(true);
+  const [qrPreviewUrl, setQrPreviewUrl] = useState<string>('');
   const [mobileTab, setMobileTab] = useState<'form' | 'preview'>('form');
   const [exporting, setExporting] = useState(false);
 
@@ -127,6 +137,7 @@ export default function DocxComposerModal({
     if (initialDoc) {
       setDocType(initialDoc.doc_type);
       setDocNumber(initialDoc.doc_number);
+      setNumberEditedManually(true);
       setDate(initialDoc.date);
       setScope(initialDoc.scope);
       setFormatStyle(initialDoc.format_style);
@@ -139,10 +150,13 @@ export default function DocxComposerModal({
       );
       setSignerTitle(initialDoc.signer_title || 'BÍ THƯ');
       setSignerName(initialDoc.signer_name || 'Phạm Hữu Lộc');
+      setDriveUrl(initialDoc.drive_url || '');
     } else {
       const tpl = QUICK_TEMPLATES[0];
+      const nextNum = suggestNextDocNumber(tpl.docType, existingDocNumbers);
       setDocType(tpl.docType);
-      setDocNumber(tpl.docNumber);
+      setDocNumber(nextNum);
+      setNumberEditedManually(false);
       setDate(new Date().toISOString().slice(0, 10));
       setScope('Công khai');
       setFormatStyle('doan');
@@ -152,14 +166,42 @@ export default function DocxComposerModal({
       setRecipients(tpl.recipients);
       setSignerTitle(user?.role === 'BTV' ? 'PHÓ BÍ THƯ' : 'BÍ THƯ');
       setSignerName(user?.name || 'Phạm Hữu Lộc');
+      setDriveUrl('');
     }
-  }, [isOpen, initialDoc, user]);
+  }, [isOpen, initialDoc, user, existingDocNumbers]);
+
+  useEffect(() => {
+    if (!isOpen || !includeQr) {
+      setQrPreviewUrl('');
+      return;
+    }
+    const payload =
+      driveUrl.trim() ||
+      `Doan Phuong Tan Thoi Hiep | ${docNumber} | ${date} | ${title || docType}`;
+    void QRCode.toDataURL(payload, {
+      width: 120,
+      margin: 1,
+      color: { dark: '#0056A3', light: '#FFFFFF' },
+    })
+      .then((url) => setQrPreviewUrl(url))
+      .catch(() => setQrPreviewUrl(''));
+  }, [isOpen, includeQr, driveUrl, docNumber, date, title, docType]);
 
   if (!isOpen) return null;
 
+  const handleDocTypeChange = (nextType: string) => {
+    setDocType(nextType);
+    if (!initialDoc && !numberEditedManually) {
+      setDocNumber(suggestNextDocNumber(nextType, existingDocNumbers));
+    }
+  };
+
   const applyTemplate = (tpl: (typeof QUICK_TEMPLATES)[number]) => {
     setDocType(tpl.docType);
-    setDocNumber(tpl.docNumber);
+    if (!initialDoc) {
+      setDocNumber(suggestNextDocNumber(tpl.docType, existingDocNumbers));
+      setNumberEditedManually(false);
+    }
     setTitle(tpl.title);
     setRecipientHeader(tpl.recipientHeader);
     setBodyContent(tpl.bodyContent);
@@ -169,7 +211,7 @@ export default function DocxComposerModal({
 
   const buildRecord = (): CustomDocumentRecord => ({
     id: initialDoc?.id || `doc_m3_${Date.now()}`,
-    doc_number: docNumber.trim() || '76-TB/ĐTN',
+    doc_number: docNumber.trim() || suggestNextDocNumber(docType, existingDocNumbers),
     doc_type: docType,
     date: date || new Date().toISOString().slice(0, 10),
     title: title.trim() || 'Văn bản điều hành công tác Đoàn phường',
@@ -180,6 +222,7 @@ export default function DocxComposerModal({
     signer_name: signerName.trim() || 'Phạm Hữu Lộc',
     signer_title: signerTitle.trim() || 'BÍ THƯ',
     format_style: formatStyle,
+    drive_url: driveUrl.trim() || undefined,
     created_by: user?.name || 'Ban Thường trực',
     updated_at: new Date().toISOString(),
   });
@@ -215,6 +258,8 @@ export default function DocxComposerModal({
         signerTitle: rec.signer_title,
         signerName: rec.signer_name,
         formatStyle: rec.format_style,
+        includeQr,
+        qrUrl: rec.drive_url,
       });
       showToast(`Đã lưu Nhost Postgres & tải xuống ${fileName}`, 'success');
       onClose();
@@ -226,6 +271,14 @@ export default function DocxComposerModal({
     } finally {
       setExporting(false);
     }
+  };
+
+  const handlePrintA4 = () => {
+    if (!title.trim()) {
+      showToast('Vui lòng nhập Trích yếu trước khi in.', 'warning');
+      return;
+    }
+    window.print();
   };
 
   const dateMatch = date.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -247,19 +300,30 @@ export default function DocxComposerModal({
                 Soạn nhanh Văn bản chuẩn Nghị định 30/2020/NĐ-CP
               </h2>
               <p className="text-[11px] text-sky-100">
-                Thể thức A4 Times New Roman • Tự động lưu Nhost Postgres & Xuất file .docx
+                Tự đánh số văn thư • QR tra cứu • In A4 PDF & Xuất file Word (.docx)
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
-            aria-label="Đóng"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://docs.google.com/document/u/0/create"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-white/25"
+            >
+              Mở Google Docs
+              <ExternalLink className="h-3 w-3" />
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
+              aria-label="Đóng"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Mobile Form / Preview Toggle */}
@@ -359,7 +423,7 @@ export default function DocxComposerModal({
                 </label>
                 <select
                   value={docType}
-                  onChange={(e) => setDocType(e.target.value)}
+                  onChange={(e) => handleDocTypeChange(e.target.value)}
                   className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-xs text-gray-800 focus:border-[#0056A3] focus:bg-white focus:outline-none"
                 >
                   {DOC_TYPES.map((t) => (
@@ -370,14 +434,31 @@ export default function DocxComposerModal({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-semibold text-gray-700">
-                  Số ký hiệu
-                </label>
+                <div className="mb-1 flex items-center justify-between">
+                  <label className="text-[11px] font-semibold text-gray-700">
+                    Số ký hiệu
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDocNumber(suggestNextDocNumber(docType, existingDocNumbers));
+                      setNumberEditedManually(false);
+                    }}
+                    className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#0056A3] hover:underline"
+                    title="Gợi ý số văn bản kế tiếp"
+                  >
+                    <Wand2 className="h-2.5 w-2.5" />
+                    Số mới
+                  </button>
+                </div>
                 <input
                   type="text"
                   value={docNumber}
-                  onChange={(e) => setDocNumber(e.target.value)}
-                  placeholder="76-TB/ĐTN"
+                  onChange={(e) => {
+                    setDocNumber(e.target.value);
+                    setNumberEditedManually(true);
+                  }}
+                  placeholder="72-TB/ĐTN"
                   className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-xs text-gray-800 focus:border-[#0056A3] focus:bg-white focus:outline-none"
                 />
               </div>
@@ -440,12 +521,39 @@ export default function DocxComposerModal({
                 Nội dung chi tiết *
               </label>
               <textarea
-                rows={7}
+                rows={6}
                 value={bodyContent}
                 onChange={(e) => setBodyContent(e.target.value)}
                 placeholder="Nhập nội dung từng đoạn (mỗi dòng trống tách đoạn chuẩn NĐ 30/2020)..."
                 className="w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs leading-relaxed text-gray-800 focus:border-[#0056A3] focus:bg-white focus:outline-none"
               />
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-gray-700">
+                  Link Google Drive / Docs đính kèm (tùy chọn)
+                </label>
+                <input
+                  type="url"
+                  value={driveUrl}
+                  onChange={(e) => setDriveUrl(e.target.value)}
+                  placeholder="https://drive.google.com/file/d/..."
+                  className="min-h-[38px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-xs text-gray-800 focus:border-[#0056A3] focus:bg-white focus:outline-none"
+                />
+              </div>
+              <div className="flex items-end">
+                <label className="flex min-h-[38px] w-full cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 text-xs font-medium text-gray-700 hover:bg-sky-50/50">
+                  <input
+                    type="checkbox"
+                    checked={includeQr}
+                    onChange={(e) => setIncludeQr(e.target.checked)}
+                    className="h-4 w-4 rounded border-gray-300 text-[#0056A3] focus:ring-[#0056A3]"
+                  />
+                  <QrCode className="h-4 w-4 text-[#0056A3]" />
+                  <span>Kèm mã QR tra cứu trên .docx & bản in</span>
+                </label>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -496,7 +604,8 @@ export default function DocxComposerModal({
             }`}
           >
             <div
-              className="mx-auto max-w-[540px] rounded-md border border-gray-300 bg-white p-7 text-gray-900 shadow-md"
+              id="nd30-print-sheet"
+              className="mx-auto max-w-[560px] rounded-md border border-gray-300 bg-white p-7 text-gray-900 shadow-md"
               style={{ fontFamily: '"Times New Roman", Times, serif' }}
             >
               <div className="grid grid-cols-12 gap-2 text-center text-[11px] leading-snug">
@@ -513,6 +622,13 @@ export default function DocxComposerModal({
                   </p>
                   <div className="mx-auto my-1 h-[1px] w-16 bg-gray-800" />
                   <p className="text-[11px]">Số: {docNumber || '.../CV-ĐTN'}</p>
+                  {includeQr && qrPreviewUrl && (
+                    <img
+                      src={qrPreviewUrl}
+                      alt="QR tra cứu văn bản"
+                      className="mx-auto mt-1.5 h-12 w-12 border border-gray-200 p-0.5"
+                    />
+                  )}
                 </div>
                 <div className="col-span-7">
                   <p className="font-bold">
@@ -581,13 +697,23 @@ export default function DocxComposerModal({
 
         {/* Footer Actions */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 bg-gray-50 px-4 py-3 sm:px-6">
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-[40px] rounded-xl border border-gray-200 bg-white px-4 text-xs font-semibold text-gray-700 hover:bg-gray-100"
-          >
-            Hủy
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[40px] rounded-xl border border-gray-200 bg-white px-4 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+            >
+              Hủy
+            </button>
+            <button
+              type="button"
+              onClick={handlePrintA4}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+            >
+              <Printer className="h-4 w-4 text-[#0056A3]" />
+              In A4 / PDF
+            </button>
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"

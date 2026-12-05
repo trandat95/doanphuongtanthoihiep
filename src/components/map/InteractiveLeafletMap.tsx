@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
@@ -9,11 +9,21 @@ import {
   Marker,
   Popup,
   CircleMarker,
+  Circle,
+  Polygon,
   useMap,
   useMapEvents,
 } from 'react-leaflet';
+import { Maximize2, Minimize2 } from 'lucide-react';
+import {
+  CATEGORY_HEX,
+  TILE_LAYERS,
+  WARD_BOUNDARY_POLYGON,
+  formatDistance,
+  type MapTileStyle,
+  type UnifiedMapPoint,
+} from '@/lib/mapConstants';
 
-import { CATEGORY_HEX, type UnifiedMapPoint } from '@/lib/mapConstants';
 export type { UnifiedMapPoint };
 
 interface InteractiveLeafletMapProps {
@@ -138,10 +148,40 @@ export default function InteractiveLeafletMap({
   userCoords,
   centerTrigger,
 }: InteractiveLeafletMapProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [tileStyle, setTileStyle] = useState<MapTileStyle>('osm');
+  const [showBoundary, setShowBoundary] = useState(true);
+  const [showRadius, setShowRadius] = useState(true);
+  const [showLegend, setShowLegend] = useState(false);
+  const [isFs, setIsFs] = useState(false);
+
   const draftIcon = useMemo(() => createDraftPinIcon(), []);
+  const selectedPoint = useMemo(
+    () => points.find((p) => p.id === selectedId) ?? null,
+    [points, selectedId]
+  );
+
+  useEffect(() => {
+    const onFs = () => setIsFs(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      void containerRef.current?.requestFullscreen();
+    } else {
+      void document.exitFullscreen();
+    }
+  };
+
+  const activeTile = TILE_LAYERS[tileStyle];
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-gray-200">
+    <div
+      ref={containerRef}
+      className="relative h-full w-full overflow-hidden rounded-2xl border border-gray-200 bg-slate-100"
+    >
       <MapContainer
         center={[10.8638, 106.6422]}
         zoom={15}
@@ -150,8 +190,9 @@ export default function InteractiveLeafletMap({
         style={{ minHeight: '460px' }}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          key={tileStyle}
+          attribution={activeTile.attribution}
+          url={activeTile.url}
         />
 
         <MapBehaviorController
@@ -161,6 +202,33 @@ export default function InteractiveLeafletMap({
           onPickCoords={onPickCoords}
           centerTrigger={centerTrigger}
         />
+
+        {showBoundary && (
+          <Polygon
+            positions={WARD_BOUNDARY_POLYGON}
+            pathOptions={{
+              color: '#0056A3',
+              weight: 2,
+              dashArray: '6 6',
+              fillColor: '#0EA5E9',
+              fillOpacity: 0.05,
+            }}
+          />
+        )}
+
+        {showRadius && selectedPoint && (
+          <Circle
+            center={[selectedPoint.lat, selectedPoint.lng]}
+            radius={500}
+            pathOptions={{
+              color: '#059669',
+              weight: 1.5,
+              dashArray: '4 4',
+              fillColor: '#10B981',
+              fillOpacity: 0.09,
+            }}
+          />
+        )}
 
         {points.map((point) => {
           const hex = CATEGORY_HEX[point.category] || '#0056A3';
@@ -176,8 +244,15 @@ export default function InteractiveLeafletMap({
                 click: () => onSelectPoint(point),
               }}
             >
-              <Popup minWidth={230} maxWidth={290}>
+              <Popup minWidth={240} maxWidth={300}>
                 <div className="space-y-1.5 font-sans text-xs">
+                  {point.imageUrl && (
+                    <img
+                      src={point.imageUrl}
+                      alt={point.name}
+                      className="h-28 w-full rounded-lg object-cover border border-gray-200"
+                    />
+                  )}
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
                       className="rounded px-1.5 py-0.5 text-[10px] font-bold text-white"
@@ -190,6 +265,11 @@ export default function InteractiveLeafletMap({
                         Chấm GPS Nhost
                       </span>
                     )}
+                    {point.distanceMeters !== undefined && (
+                      <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                        Cách {formatDistance(point.distanceMeters)}
+                      </span>
+                    )}
                   </div>
                   <p className="text-sm font-bold text-gray-900 leading-snug">
                     {point.name}
@@ -198,6 +278,13 @@ export default function InteractiveLeafletMap({
                   {point.description && (
                     <p className="rounded bg-slate-50 p-1.5 text-[11px] text-gray-700 leading-relaxed">
                       {point.description}
+                    </p>
+                  )}
+                  {point.secretaryName && (
+                    <p className="text-[11px] text-gray-700">
+                      <span className="font-semibold">Bí thư:</span>{' '}
+                      {point.secretaryName}
+                      {point.secretaryPhone ? ` (${point.secretaryPhone})` : ''}
                     </p>
                   )}
                   {point.representative && (
@@ -265,8 +352,84 @@ export default function InteractiveLeafletMap({
         )}
       </MapContainer>
 
+      {/* Top-Right Tile Switcher & Fullscreen Control */}
+      <div className="absolute right-2.5 top-2.5 z-[400] flex flex-wrap items-center gap-1.5">
+        <div className="flex items-center rounded-xl border border-gray-200 bg-white/95 p-0.5 shadow-md backdrop-blur">
+          {(Object.keys(TILE_LAYERS) as MapTileStyle[]).map((style) => (
+            <button
+              key={style}
+              type="button"
+              onClick={() => setTileStyle(style)}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                tileStyle === style
+                  ? 'bg-[#0056A3] text-white'
+                  : 'text-gray-600 hover:bg-gray-100'
+              }`}
+            >
+              {TILE_LAYERS[style].label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          title={isFs ? 'Thu nhỏ bản đồ' : 'Mở bản đồ toàn màn hình'}
+          className="rounded-xl border border-gray-200 bg-white/95 p-2 text-gray-700 shadow-md hover:bg-sky-50 hover:text-[#0056A3]"
+        >
+          {isFs ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+        </button>
+      </div>
+
+      {/* Bottom-Left Overlay Toggles + Legend */}
+      <div className="absolute bottom-2.5 left-2.5 z-[400] flex flex-col items-start gap-1.5">
+        {showLegend && (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-xl border border-gray-200 bg-white/95 p-2.5 text-[10px] shadow-lg backdrop-blur">
+            {Object.entries(CATEGORY_HEX).map(([label, color]) => (
+              <div key={label} className="flex items-center gap-1.5">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full border border-white shadow-xs"
+                  style={{ backgroundColor: color }}
+                />
+                <span className="text-gray-700 truncate max-w-[130px]">{label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setShowBoundary((p) => !p)}
+            className={`rounded-lg border px-2.5 py-1 text-[10px] font-semibold shadow-sm backdrop-blur ${
+              showBoundary
+                ? 'border-[#0056A3]/40 bg-sky-50/95 text-[#0056A3]'
+                : 'border-gray-200 bg-white/90 text-gray-600'
+            }`}
+          >
+            {showBoundary ? '✓ Ranh vùng phường' : 'Ranh vùng phường'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowRadius((p) => !p)}
+            className={`rounded-lg border px-2.5 py-1 text-[10px] font-semibold shadow-sm backdrop-blur ${
+              showRadius
+                ? 'border-emerald-300 bg-emerald-50/95 text-emerald-700'
+                : 'border-gray-200 bg-white/90 text-gray-600'
+            }`}
+          >
+            {showRadius ? '✓ Vòng 500m' : 'Vòng 500m'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowLegend((p) => !p)}
+            className="rounded-lg border border-gray-200 bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-gray-700 shadow-sm hover:bg-gray-50"
+          >
+            {showLegend ? 'Ẩn chú giải' : 'Chú giải màu'}
+          </button>
+        </div>
+      </div>
+
       {isPickMode && (
-        <div className="pointer-events-none absolute left-1/2 top-3 z-[400] -translate-x-1/2 rounded-full border border-amber-300 bg-amber-50/95 px-4 py-1.5 text-xs font-bold text-amber-900 shadow-md">
+        <div className="pointer-events-none absolute left-1/2 top-12 sm:top-3 z-[400] -translate-x-1/2 rounded-full border border-amber-300 bg-amber-50/95 px-4 py-1.5 text-xs font-bold text-amber-900 shadow-md">
           Nhấn trực tiếp lên bản đồ để lấy tọa độ GPS
         </div>
       )}

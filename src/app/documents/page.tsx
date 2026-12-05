@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import * as XLSX from 'xlsx';
 import {
   FileText,
   Search,
@@ -19,6 +20,9 @@ import {
   FolderOpen,
   Sparkles,
   ArrowLeft,
+  FileSpreadsheet,
+  MessageSquare,
+  Eye,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import DocxComposerModal from '@/components/documents/DocxComposerModal';
@@ -29,7 +33,11 @@ import {
   NGTTB_REGULATION_DRIVE_URL,
   WINTER_FESTIVAL_PLAN_DRIVE_URL,
 } from '@/lib/driveExtras';
-import { downloadDecree30Docx } from '@/lib/docxExport';
+import {
+  buildDocumentShareText,
+  downloadDecree30Docx,
+  toGoogleDrivePreviewUrl,
+} from '@/lib/docxExport';
 import { normalizeVi } from '@/lib/textUtils';
 import { useAuthStore } from '@/store/authStore';
 import { useM3Store } from '@/store/m3Store';
@@ -73,6 +81,7 @@ export default function DocumentsPage() {
   const [sourceFilter, setSourceFilter] = useState<'Tất cả' | 'Drive' | 'NĐ 30/2020'>('Tất cả');
 
   const [selectedDoc, setSelectedDoc] = useState<UnifiedDocItem | null>(null);
+  const [drawerTab, setDrawerTab] = useState<'info' | 'drive_preview'>('info');
   const [composerOpen, setComposerOpen] = useState(false);
   const [editingDoc, setEditingDoc] = useState<CustomDocumentRecord | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -81,6 +90,10 @@ export default function DocumentsPage() {
   useEffect(() => {
     void hydrateFromNhost();
   }, [hydrateFromNhost]);
+
+  useEffect(() => {
+    setDrawerTab('info');
+  }, [selectedDoc?.id]);
 
   const allDocuments = useMemo<UnifiedDocItem[]>(() => {
     const customList: UnifiedDocItem[] = customDocs.map((d) => ({
@@ -144,6 +157,11 @@ export default function DocumentsPage() {
     );
   }, [customDocs]);
 
+  const existingDocNumbers = useMemo(
+    () => allDocuments.map((d) => d.doc_number),
+    [allDocuments]
+  );
+
   const docTypes = useMemo(() => {
     const types = Array.from(new Set(allDocuments.map((d) => d.type)));
     return ['Tất cả', ...types];
@@ -193,6 +211,46 @@ export default function DocumentsPage() {
     }
   };
 
+  const handleCopyZalo = async (doc: UnifiedDocItem) => {
+    const msg = buildDocumentShareText({
+      docNumber: doc.doc_number,
+      docType: doc.type,
+      date: doc.date,
+      title: doc.title,
+      driveUrl: doc.driveUrl,
+    });
+    try {
+      await navigator.clipboard.writeText(msg);
+      showToast(`Đã chép tin nhắn Zalo triển khai ${doc.doc_number}`, 'success');
+    } catch {
+      showToast('Không thể sao chép tin Zalo', 'warning');
+    }
+  };
+
+  const handleExportExcel = () => {
+    const rows = visibleDocuments.map((doc, idx) => ({
+      STT: idx + 1,
+      'Số hiệu': doc.doc_number,
+      'Loại văn bản': doc.type,
+      'Ngày ban hành': doc.date,
+      'Trích yếu nội dung': doc.title,
+      'Phạm vi': doc.scope,
+      'Nguồn':
+        doc.source === 'nhost_custom'
+          ? 'Soạn NĐ 30 (Nhost)'
+          : doc.driveUrl
+            ? 'Google Drive'
+            : 'Kho hệ thống',
+      'Link Google Drive': doc.driveUrl || '',
+    }));
+
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'So_Van_Ban_2026');
+    XLSX.writeFile(wb, 'So-Van-Ban-Doan-Phuong-TTH-2026.xlsx');
+    showToast(`Đã xuất Excel Sổ văn bản (${rows.length} dòng)`, 'success');
+  };
+
   const handleDownloadWord = async (doc: UnifiedDocItem) => {
     setDownloadingId(doc.id);
     try {
@@ -217,6 +275,8 @@ export default function DocumentsPage() {
         signerTitle: cr?.signer_title || 'BÍ THƯ',
         signerName: cr?.signer_name || 'Phạm Hữu Lộc',
         formatStyle: cr?.format_style || 'doan',
+        includeQr: true,
+        qrUrl: doc.driveUrl,
       });
       showToast(`Đã tải bản Word (.docx): ${fileName}`, 'success');
     } catch (err) {
@@ -228,6 +288,10 @@ export default function DocumentsPage() {
       setDownloadingId(null);
     }
   };
+
+  const previewEmbedUrl = selectedDoc
+    ? toGoogleDrivePreviewUrl(selectedDoc.driveUrl)
+    : null;
 
   return (
     <AppLayout pageTitle="Kho Văn bản & Soạn thảo NĐ 30/2020">
@@ -245,18 +309,26 @@ export default function DocumentsPage() {
                   Tổng quan
                 </Link>
                 <span className="rounded-full bg-emerald-400/20 border border-emerald-300/30 px-2.5 py-1 text-[11px] font-semibold text-emerald-100">
-                  Kho dữ liệu số • Liên kết Google Drive & Nhost
+                  Sổ Công văn số • Google Drive Preview & Nhost
                 </span>
               </div>
               <h2 className="text-lg sm:text-2xl font-bold tracking-tight">
                 Kho Văn bản Điều hành & Soạn nhanh chuẩn NĐ 30/2020/NĐ-CP
               </h2>
               <p className="max-w-2xl text-xs sm:text-sm text-sky-100/90">
-                Tra cứu toàn bộ Quyết định, Kế hoạch, Thông báo, Báo cáo của Đoàn phường Tân Thới Hiệp; mở file gốc trên Google Drive hoặc soạn thảo & tải ngay file Word (.docx) đúng thể thức.
+                Tra cứu toàn bộ Quyết định, Kế hoạch, Thông báo, Báo cáo; xem trước trực tiếp Google Drive, tự đánh số văn thư, chèn QR tra cứu, in A4 hoặc tải file Word (.docx).
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleExportExcel}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
+              >
+                <FileSpreadsheet className="h-4 w-4" />
+                Xuất Sổ Excel
+              </button>
               {canCompose ? (
                 <button
                   type="button"
@@ -501,6 +573,15 @@ export default function DocumentsPage() {
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleCopyZalo(doc)}
+                              title="Chép thông báo gửi nhóm Zalo"
+                              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-gray-600 hover:border-sky-300 hover:text-[#0056A3]"
+                            >
+                              <MessageSquare className="h-3 w-3" />
+                              Zalo
+                            </button>
                             {doc.driveUrl && (
                               <a
                                 href={doc.driveUrl}
@@ -540,7 +621,7 @@ export default function DocumentsPage() {
           onClick={() => setSelectedDoc(null)}
         >
           <div
-            className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
+            className="flex h-full w-full max-w-2xl flex-col bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3 border-b border-gray-200 bg-slate-50 px-5 py-4">
@@ -579,57 +660,98 @@ export default function DocumentsPage() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-4">
-              <div className="grid grid-cols-2 gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-xs">
-                <div>
-                  <p className="text-[11px] text-gray-500">Ngày ban hành</p>
-                  <p className="font-semibold text-gray-900">{selectedDoc.date}</p>
-                </div>
-                <div>
-                  <p className="text-[11px] text-gray-500">Nguồn lưu trữ</p>
-                  <p className="font-semibold text-gray-900">
-                    {selectedDoc.source === 'nhost_custom'
-                      ? 'Nhost Postgres (Soạn NĐ 30)'
-                      : selectedDoc.driveUrl
-                        ? 'Google Drive Phường Tân Thới Hiệp'
-                        : 'Hệ thống số Đoàn phường'}
-                  </p>
-                </div>
-                {selectedDoc.customRecord && (
-                  <>
-                    <div>
-                      <p className="text-[11px] text-gray-500">Người ký</p>
-                      <p className="font-semibold text-gray-900">
-                        {selectedDoc.customRecord.signer_title} —{' '}
-                        {selectedDoc.customRecord.signer_name}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] text-gray-500">Người soạn</p>
-                      <p className="font-semibold text-gray-900">
-                        {selectedDoc.customRecord.created_by || 'Ban Thường trực'}
-                      </p>
-                    </div>
-                  </>
-                )}
+            {previewEmbedUrl && (
+              <div className="flex border-b border-gray-200 bg-white px-5 pt-2 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setDrawerTab('info')}
+                  className={`border-b-2 pb-2 text-xs font-semibold transition-colors ${
+                    drawerTab === 'info'
+                      ? 'border-[#0056A3] text-[#0056A3]'
+                      : 'border-transparent text-gray-500 hover:text-gray-800'
+                  }`}
+                >
+                  Thông tin & Toàn văn
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDrawerTab('drive_preview')}
+                  className={`inline-flex items-center gap-1.5 border-b-2 pb-2 text-xs font-semibold transition-colors ${
+                    drawerTab === 'drive_preview'
+                      ? 'border-[#0056A3] text-[#0056A3]'
+                      : 'border-transparent text-gray-500 hover:text-gray-800'
+                  }`}
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  Xem trước Google Drive
+                </button>
               </div>
+            )}
 
-              {selectedDoc.customRecord ? (
-                <div className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                    Nội dung văn bản NĐ 30/2020
-                  </h4>
-                  <div className="whitespace-pre-wrap rounded-xl border border-gray-200 bg-white p-4 text-xs leading-relaxed text-gray-800 font-serif">
-                    {selectedDoc.customRecord.body_content}
-                  </div>
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
+              {drawerTab === 'drive_preview' && previewEmbedUrl ? (
+                <div className="h-[520px] w-full overflow-hidden rounded-xl border border-gray-200 bg-slate-50">
+                  <iframe
+                    src={previewEmbedUrl}
+                    title={`Xem trước ${selectedDoc.doc_number}`}
+                    className="h-full w-full"
+                    allow="autoplay"
+                  />
                 </div>
               ) : (
-                <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-xs text-sky-900 space-y-1.5">
-                  <p className="font-bold">Thông tin lưu trữ & Kết xuất nhanh</p>
-                  <p className="leading-relaxed">
-                    Văn bản thuộc hồ sơ điều hành chính thức năm 2026 của Đoàn TNCS Hồ Chí Minh phường Tân Thới Hiệp. Bạn có thể mở bản gốc trên Google Drive (nếu có) hoặc xuất nhanh bản dự thảo Word (`.docx`) chuẩn thể thức Nghị định 30/2020/NĐ-CP để chỉnh sửa, trình ký.
-                  </p>
-                </div>
+                <>
+                  <div className="grid grid-cols-2 gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-xs">
+                    <div>
+                      <p className="text-[11px] text-gray-500">Ngày ban hành</p>
+                      <p className="font-semibold text-gray-900">{selectedDoc.date}</p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] text-gray-500">Nguồn lưu trữ</p>
+                      <p className="font-semibold text-gray-900">
+                        {selectedDoc.source === 'nhost_custom'
+                          ? 'Nhost Postgres (Soạn NĐ 30)'
+                          : selectedDoc.driveUrl
+                            ? 'Google Drive Phường Tân Thới Hiệp'
+                            : 'Hệ thống số Đoàn phường'}
+                      </p>
+                    </div>
+                    {selectedDoc.customRecord && (
+                      <>
+                        <div>
+                          <p className="text-[11px] text-gray-500">Người ký</p>
+                          <p className="font-semibold text-gray-900">
+                            {selectedDoc.customRecord.signer_title} —{' '}
+                            {selectedDoc.customRecord.signer_name}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[11px] text-gray-500">Người soạn</p>
+                          <p className="font-semibold text-gray-900">
+                            {selectedDoc.customRecord.created_by || 'Ban Thường trực'}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {selectedDoc.customRecord ? (
+                    <div className="space-y-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                        Nội dung văn bản NĐ 30/2020
+                      </h4>
+                      <div className="whitespace-pre-wrap rounded-xl border border-gray-200 bg-white p-4 text-xs leading-relaxed text-gray-800 font-serif">
+                        {selectedDoc.customRecord.body_content}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-xs text-sky-900 space-y-1.5">
+                      <p className="font-bold">Thông tin lưu trữ & Kết xuất nhanh</p>
+                      <p className="leading-relaxed">
+                        Văn bản thuộc hồ sơ điều hành chính thức năm 2026 của Đoàn TNCS Hồ Chí Minh phường Tân Thới Hiệp. Bạn có thể chuyển sang tab &ldquo;Xem trước Google Drive&rdquo; (nếu có), mở tab ngoài hoặc xuất nhanh bản dự thảo Word (`.docx`) chuẩn thể thức Nghị định 30/2020/NĐ-CP kèm mã QR tra cứu.
+                      </p>
+                    </div>
+                  )}
+                </>
               )}
             </div>
 
@@ -652,23 +774,33 @@ export default function DocumentsPage() {
                   className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0056A3] px-3 text-xs font-semibold text-white hover:bg-[#004482]"
                 >
                   <FileDown className="h-4 w-4" />
-                  Tải bản Word (.docx)
+                  Tải bản Word (.docx) + QR
                 </button>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => handleCopyCitation(selectedDoc)}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-200"
-                >
-                  {copiedId === selectedDoc.id ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5" />
-                  )}
-                  Copy trích dẫn
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyCitation(selectedDoc)}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-200"
+                  >
+                    {copiedId === selectedDoc.id ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    Copy trích dẫn
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyZalo(selectedDoc)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-2.5 py-1.5 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    Copy tin Zalo
+                  </button>
+                </div>
 
                 {canCompose && selectedDoc.customRecord && (
                   <div className="flex items-center gap-2">
@@ -711,6 +843,7 @@ export default function DocumentsPage() {
           setEditingDoc(null);
         }}
         initialDoc={editingDoc}
+        existingDocNumbers={existingDocNumbers}
       />
     </AppLayout>
   );

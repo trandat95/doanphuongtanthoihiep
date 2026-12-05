@@ -31,6 +31,7 @@ export interface CustomMapLocationRecord {
   lat: number;
   lng: number;
   unit_code?: string;
+  image_data_url?: string;
   created_by?: string;
   updated_at?: string;
 }
@@ -63,6 +64,7 @@ interface M3QueryResult {
     lat: number;
     lng: number;
     unit_code: string | null;
+    image_data_url: string | null;
     created_by: string | null;
     updated_at: string;
   }>;
@@ -108,6 +110,7 @@ export async function GET() {
           lat
           lng
           unit_code
+          image_data_url
           created_by
           updated_at
         }
@@ -142,6 +145,7 @@ export async function GET() {
       lat: Number(l.lat),
       lng: Number(l.lng),
       unit_code: l.unit_code || undefined,
+      image_data_url: l.image_data_url || undefined,
       created_by: l.created_by || undefined,
       updated_at: l.updated_at,
     }));
@@ -259,7 +263,7 @@ export async function POST(req: NextRequest) {
                 constraint: map_locations_custom_pkey,
                 update_columns: [
                   name, category, address, description, representative,
-                  lat, lng, unit_code, created_by, updated_at
+                  lat, lng, unit_code, image_data_url, created_by, updated_at
                 ]
               }
             ) {
@@ -277,6 +281,7 @@ export async function POST(req: NextRequest) {
               lat: l.lat,
               lng: l.lng,
               unit_code: l.unit_code || null,
+              image_data_url: l.image_data_url || null,
               created_by: l.created_by || null,
               updated_at: nowIso,
             },
