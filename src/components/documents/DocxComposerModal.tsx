@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   X,
   FileDown,
@@ -14,6 +14,9 @@ import {
   QrCode,
   ExternalLink,
   Wand2,
+  ZoomIn,
+  ZoomOut,
+  Stamp,
 } from 'lucide-react';
 import QRCode from 'qrcode';
 import type { CustomDocumentRecord } from '@/app/api/m3-state/route';
@@ -128,9 +131,20 @@ export default function DocxComposerModal({
   const [signerName, setSignerName] = useState('Phạm Hữu Lộc');
   const [driveUrl, setDriveUrl] = useState('');
   const [includeQr, setIncludeQr] = useState(true);
+  const [showStamp, setShowStamp] = useState(true);
+  const [previewZoom, setPreviewZoom] = useState<'fit' | 'large'>('fit');
   const [qrPreviewUrl, setQrPreviewUrl] = useState<string>('');
   const [mobileTab, setMobileTab] = useState<'form' | 'preview'>('form');
   const [exporting, setExporting] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -186,6 +200,12 @@ export default function DocxComposerModal({
       .then((url) => setQrPreviewUrl(url))
       .catch(() => setQrPreviewUrl(''));
   }, [isOpen, includeQr, driveUrl, docNumber, date, title, docType]);
+
+  const wordStats = useMemo(() => {
+    const words = bodyContent.trim() ? bodyContent.trim().split(/\s+/).length : 0;
+    const estimatedPages = Math.max(1, Math.ceil(words / 420));
+    return { words, estimatedPages };
+  }, [bodyContent]);
 
   if (!isOpen) return null;
 
@@ -319,7 +339,7 @@ export default function DocxComposerModal({
               type="button"
               onClick={onClose}
               className="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
-              aria-label="Đóng"
+              aria-label="Đóng (Esc)"
             >
               <X className="h-5 w-5" />
             </button>
@@ -599,13 +619,55 @@ export default function DocxComposerModal({
 
           {/* Right Live A4 Preview */}
           <div
-            className={`bg-slate-100 p-4 sm:p-6 lg:col-span-6 lg:overflow-y-auto ${
+            className={`bg-slate-100 p-4 sm:p-5 lg:col-span-6 lg:overflow-y-auto ${
               mobileTab === 'form' ? 'hidden lg:block' : 'block'
             }`}
           >
+            {/* Preview Mini Toolbar */}
+            <div className="mx-auto mb-3 flex max-w-[600px] flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-[11px] shadow-xs">
+              <span className="font-semibold text-gray-600">
+                {wordStats.words} từ • ~{wordStats.estimatedPages} trang A4
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowStamp((p) => !p)}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold transition-colors ${
+                    showStamp
+                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                      : 'bg-gray-100 text-gray-600'
+                  }`}
+                >
+                  <Stamp className="h-3 w-3" />
+                  Dấu mộc minh họa
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPreviewZoom((z) => (z === 'fit' ? 'large' : 'fit'))
+                  }
+                  className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 font-semibold text-gray-700 hover:bg-gray-100"
+                >
+                  {previewZoom === 'fit' ? (
+                    <>
+                      <ZoomIn className="h-3 w-3" />
+                      100%
+                    </>
+                  ) : (
+                    <>
+                      <ZoomOut className="h-3 w-3" />
+                      Vừa khung
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
             <div
               id="nd30-print-sheet"
-              className="mx-auto max-w-[560px] rounded-md border border-gray-300 bg-white p-7 text-gray-900 shadow-md"
+              className={`mx-auto rounded-md border border-gray-300 bg-white p-7 text-gray-900 shadow-md transition-all ${
+                previewZoom === 'large' ? 'max-w-[680px]' : 'max-w-[540px]'
+              }`}
               style={{ fontFamily: '"Times New Roman", Times, serif' }}
             >
               <div className="grid grid-cols-12 gap-2 text-center text-[11px] leading-snug">
@@ -684,10 +746,21 @@ export default function DocxComposerModal({
                       </p>
                     ))}
                 </div>
-                <div className="col-span-6 text-center text-[11px]">
+                <div className="relative col-span-6 text-center text-[11px]">
                   <p className="font-bold">TM. BAN THƯỜNG VỤ ĐOÀN PHƯỜNG</p>
                   <p className="font-bold uppercase">{signerTitle || 'BÍ THƯ'}</p>
-                  <div className="h-12" />
+                  <div className="relative flex h-14 items-center justify-center">
+                    {showStamp && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none select-none flex h-16 w-16 -rotate-12 items-center justify-center rounded-full border-2 border-dashed border-rose-600/75 text-center text-[7px] font-bold uppercase leading-tight text-rose-600/80"
+                      >
+                        BCH ĐOÀN
+                        <br />
+                        P. TÂN THỚI HIỆP
+                      </div>
+                    )}
+                  </div>
                   <p className="font-bold">{signerName || 'Phạm Hữu Lộc'}</p>
                 </div>
               </div>

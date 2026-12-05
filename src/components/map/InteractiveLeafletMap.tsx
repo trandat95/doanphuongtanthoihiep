@@ -11,6 +11,7 @@ import {
   CircleMarker,
   Circle,
   Polygon,
+  Tooltip,
   useMap,
   useMapEvents,
 } from 'react-leaflet';
@@ -35,6 +36,8 @@ interface InteractiveLeafletMapProps {
   onPickCoords: (lat: number, lng: number) => void;
   userCoords: { lat: number; lng: number } | null;
   centerTrigger: { lat: number; lng: number; zoom: number; nonce: number } | null;
+  activeCategory?: string;
+  onSelectCategory?: (category: string) => void;
 }
 
 function createPinIcon(color: string, isSelected: boolean, isCustom?: boolean): L.DivIcon {
@@ -147,6 +150,8 @@ export default function InteractiveLeafletMap({
   onPickCoords,
   userCoords,
   centerTrigger,
+  activeCategory = 'Tất cả',
+  onSelectCategory,
 }: InteractiveLeafletMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tileStyle, setTileStyle] = useState<MapTileStyle>('osm');
@@ -244,6 +249,11 @@ export default function InteractiveLeafletMap({
                 click: () => onSelectPoint(point),
               }}
             >
+              <Tooltip direction="top" offset={[0, -10]} opacity={0.95}>
+                <span className="font-sans text-[11px] font-semibold text-gray-800">
+                  {point.name}
+                </span>
+              </Tooltip>
               <Popup minWidth={240} maxWidth={300}>
                 <div className="space-y-1.5 font-sans text-xs">
                   {point.imageUrl && (
@@ -383,16 +393,30 @@ export default function InteractiveLeafletMap({
       {/* Bottom-Left Overlay Toggles + Legend */}
       <div className="absolute bottom-2.5 left-2.5 z-[400] flex flex-col items-start gap-1.5">
         {showLegend && (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-xl border border-gray-200 bg-white/95 p-2.5 text-[10px] shadow-lg backdrop-blur">
-            {Object.entries(CATEGORY_HEX).map(([label, color]) => (
-              <div key={label} className="flex items-center gap-1.5">
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full border border-white shadow-xs"
-                  style={{ backgroundColor: color }}
-                />
-                <span className="text-gray-700 truncate max-w-[130px]">{label}</span>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 gap-1 rounded-xl border border-gray-200 bg-white/95 p-2 text-[10px] shadow-lg backdrop-blur">
+            {Object.entries(CATEGORY_HEX).map(([label, color]) => {
+              const selected = activeCategory === label;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() =>
+                    onSelectCategory?.(selected ? 'Tất cả' : label)
+                  }
+                  className={`flex items-center gap-1.5 rounded-md px-1.5 py-1 text-left transition-colors ${
+                    selected
+                      ? 'bg-sky-100 font-bold text-[#0056A3]'
+                      : 'hover:bg-gray-100 text-gray-700'
+                  }`}
+                >
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-white shadow-xs"
+                    style={{ backgroundColor: color }}
+                  />
+                  <span className="truncate max-w-[125px]">{label}</span>
+                </button>
+              );
+            })}
           </div>
         )}
         <div className="flex flex-wrap items-center gap-1.5">

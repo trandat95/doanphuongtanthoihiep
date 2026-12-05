@@ -188,18 +188,19 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         category: 'Văn bản',
         title: `${doc.doc_number} — ${doc.title}`,
         subtitle: `${doc.type} • ${doc.scope} • ${doc.date}`,
-        href: `/documents`,
+        href: `/documents?doc=${encodeURIComponent(doc.doc_number)}`,
       });
     });
 
     customDocs.forEach((doc) => {
+      if (doc.doc_type === '__DRIVE_LINK__') return;
       if (role === 'GUEST' && doc.scope !== 'Công khai') return;
       entries.push({
         id: `custom-doc-${doc.id}`,
         category: 'Văn bản',
         title: `${doc.doc_number} — ${doc.title}`,
         subtitle: `${doc.doc_type} (NĐ 30/2020) • ${doc.scope} • ${doc.date}`,
-        href: `/documents`,
+        href: `/documents?doc=${encodeURIComponent(doc.doc_number)}`,
       });
     });
 
@@ -219,7 +220,7 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         category: 'Địa điểm',
         title: loc.name,
         subtitle: `${loc.category} • ${loc.address}`,
-        href: `/map`,
+        href: `/map?loc=${encodeURIComponent(loc.id)}`,
       });
     });
 
@@ -229,7 +230,7 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         category: 'Địa điểm',
         title: loc.name,
         subtitle: `${loc.category} (GPS Nhost) • ${loc.address}`,
-        href: `/map`,
+        href: `/map?loc=${encodeURIComponent(loc.id)}`,
       });
     });
 

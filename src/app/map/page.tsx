@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
   MapPin,
   Search,
@@ -19,6 +20,10 @@ import {
   X,
   ImagePlus,
   ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
+  List,
+  Map as MapIcon,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import {
@@ -83,7 +88,11 @@ async function compressImageToWebp(file: File): Promise<string> {
   return canvas.toDataURL('image/webp', 0.78);
 }
 
-export default function MapPage() {
+function MapPageInner() {
+  const searchParams = useSearchParams();
+  const locParam = searchParams.get('loc');
+  const unitParam = searchParams.get('unit');
+
   const { user } = useAuthStore();
   const { customLocations, hydrateFromNhost, upsertLocation, deleteLocation } = useM3Store();
   const { unitOverrides } = useUnitsStore();
@@ -102,6 +111,7 @@ export default function MapPage() {
   const [selectedCategory, setSelectedCategory] = useState('Tất cả');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [mobilePane, setMobilePane] = useState<'map' | 'list'>('map');
   const [isPickMode, setIsPickMode] = useState(false);
   const [draftCoords, setDraftCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
@@ -113,7 +123,6 @@ export default function MapPage() {
     nonce: number;
   } | null>(null);
 
-  // Layer switches
   const [layers, setLayers] = useState<{
     core: boolean;
     gps: boolean;
@@ -137,6 +146,20 @@ export default function MapPage() {
   useEffect(() => {
     void hydrateFromNhost();
   }, [hydrateFromNhost]);
+
+  // Deep-link ?loc=... or ?unit=...
+  useEffect(() => {
+    if (unitParam) {
+      if (unitParam.toUpperCase().includes('TTH.CD.KP')) {
+        setLayers((prev) => ({ ...prev, kp: true }));
+        setSelectedId(`kp_layer_${unitParam.toUpperCase()}`);
+      }
+      return;
+    }
+    if (locParam) {
+      setSelectedId(locParam);
+    }
+  }, [locParam, unitParam]);
 
   const unitOptions = useMemo(() => {
     return [
@@ -162,7 +185,6 @@ export default function MapPage() {
       layerGroup: 'gps',
     }));
 
-    // Deterministic spread for 26 KP offices around ward center so secretaries can pin exact GPS later
     const kpPoints: UnifiedMapPoint[] = db.units.khu_pho_branches.map((kp, idx) => {
       const angle = (idx / db.units.khu_pho_branches.length) * Math.PI * 2;
       const radiusLat = 0.0042 + (idx % 3) * 0.0018;
@@ -177,7 +199,9 @@ export default function MapPage() {
         lat: Number((10.8642 + Math.sin(angle) * radiusLat).toFixed(6)),
         lng: Number((106.6424 + Math.cos(angle) * radiusLng).toFixed(6)),
         unit_code: kp.code,
-        imageUrl: ov?.avatarDataUrl || `/images/avatars/kp-${String(kp.kp_number).padStart(2, '0')}.webp`,
+        imageUrl:
+          ov?.avatarDataUrl ||
+          `/images/avatars/kp-${String(kp.kp_number).padStart(2, '0')}.webp`,
         isCustom: false,
         layerGroup: 'kp',
         secretaryName: ov?.secretaryName || kp.secretary.name,
@@ -199,10 +223,15 @@ export default function MapPage() {
     }));
   }, [customLocations, layers, unitOverrides, userCoords]);
 
-  const categories = useMemo(() => {
-    const set = new Set<string>(allPoints.map((p) => p.category));
-    return ['Tất cả', ...Array.from(set)];
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { 'Tất cả': allPoints.length };
+    for (const pt of allPoints) {
+      counts[pt.category] = (counts[pt.category] || 0) + 1;
+    }
+    return counts;
   }, [allPoints]);
+
+  const categories = useMemo(() => Object.keys(categoryCounts), [categoryCounts]);
 
   const filteredPoints = useMemo(() => {
     const q = normalizeVi(searchQuery);
@@ -225,10 +254,29 @@ export default function MapPage() {
     return list;
   }, [allPoints, selectedCategory, searchQuery, sortByNearest, userCoords]);
 
-  const selectedPoint = useMemo(
-    () => allPoints.find((p) => p.id === selectedId) ?? null,
-    [allPoints, selectedId]
+  const selectedIndex = useMemo(
+    () => (selectedId ? filteredPoints.findIndex((p) => p.id === selectedId) : -1),
+    [filteredPoints, selectedId]
   );
+
+  const selectedPoint = useMemo(
+    () =>
+      (selectedIndex >= 0 ? filteredPoints[selectedIndex] : null) ??
+      allPoints.find((p) => p.id === selectedId) ??
+      null,
+    [filteredPoints, selectedIndex, allPoints, selectedId]
+  );
+
+  const stepPoint = (dir: -1 | 1) => {
+    if (filteredPoints.length === 0) return;
+    if (selectedIndex < 0) {
+      setSelectedId(filteredPoints[0].id);
+      return;
+    }
+    const nextIdx =
+      (selectedIndex + dir + filteredPoints.length) % filteredPoints.length;
+    setSelectedId(filteredPoints[nextIdx].id);
+  };
 
   const handlePickCoords = (lat: number, lng: number) => {
     setDraftCoords({ lat, lng });
@@ -262,7 +310,6 @@ export default function MapPage() {
         );
       },
       () => {
-        // Graceful simulation fallback centered near KP09 for desktop demo if permission blocked
         const fallbackCoords = { lat: 10.8617, lng: 106.6435 };
         setUserCoords(fallbackCoords);
         setSortByNearest(true);
@@ -326,6 +373,7 @@ export default function MapPage() {
     upsertLocation(newPin);
     setLayers((prev) => ({ ...prev, gps: true }));
     setSelectedId(newPin.id);
+    setMobilePane('map');
     setIsPickMode(false);
     setDraftCoords(null);
     setFormName('');
@@ -337,7 +385,7 @@ export default function MapPage() {
 
   return (
     <AppLayout pageTitle="Bản đồ số Địa bàn & Chấm tọa độ GPS">
-      <div className="space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         {/* Top Hero Banner */}
         <section className="rounded-2xl border border-[#0056A3]/15 bg-gradient-to-br from-[#004482] via-[#0056A3] to-[#0070D2] p-5 text-white shadow-sm sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -384,6 +432,7 @@ export default function MapPage() {
                   type="button"
                   onClick={() => {
                     setIsPickMode((prev) => !prev);
+                    setMobilePane('map');
                     if (isPickMode) setDraftCoords(null);
                   }}
                   className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 text-xs font-bold shadow-md transition-colors ${
@@ -452,10 +501,42 @@ export default function MapPage() {
           </div>
         </section>
 
-        {/* Main Workspace Grid: Map + Left Filter/List or GPS Form */}
+        {/* Mobile Sticky View Toggle: Bản đồ / Danh sách */}
+        <div className="flex rounded-xl border border-gray-200 bg-white p-1 shadow-xs lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobilePane('map')}
+            className={`flex flex-1 min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition-colors ${
+              mobilePane === 'map'
+                ? 'bg-[#0056A3] text-white'
+                : 'text-gray-600 hover:bg-gray-50'
+            }`}
+          >
+            <MapIcon className="h-4 w-4" />
+            Xem Bản đồ
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobilePane('list')}
+            className={`flex flex-1 min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition-colors ${
+              mobilePane === 'list'
+                ? 'bg-[#0056A3] text-white'
+                : 'text-gray-600 hover:bg-gray-50'
+            }`}
+          >
+            <List className="h-4 w-4" />
+            Danh sách ({filteredPoints.length})
+          </button>
+        </div>
+
+        {/* Main Workspace Grid */}
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Left Panel */}
-          <div className="space-y-4 lg:col-span-5 xl:col-span-4">
+          {/* Left Panel (Desktop always visible; Mobile visible on 'list' OR when PickMode form is open) */}
+          <div
+            className={`space-y-4 lg:col-span-5 xl:col-span-4 ${
+              mobilePane === 'list' || isPickMode ? 'block' : 'hidden lg:block'
+            }`}
+          >
             {isPickMode && canPinGps && (
               <form
                 onSubmit={handleSaveCustomPin}
@@ -578,7 +659,11 @@ export default function MapPage() {
                   </label>
                   <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-50">
                     <ImagePlus className="h-4 w-4" />
-                    <span>{formImageDataUrl ? 'Đổi ảnh công trình' : 'Chọn ảnh công trình / hẻm'}</span>
+                    <span>
+                      {formImageDataUrl
+                        ? 'Đổi ảnh công trình'
+                        : 'Chọn ảnh công trình / hẻm'}
+                    </span>
                     <input
                       type="file"
                       accept="image/*"
@@ -619,7 +704,11 @@ export default function MapPage() {
             )}
 
             {/* Search & Location Directory Card */}
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-xs space-y-3">
+            <div
+              className={`rounded-2xl border border-gray-200/80 bg-white p-4 shadow-xs space-y-3 ${
+                mobilePane === 'list' ? 'block' : 'hidden lg:block'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-[#0056A3]" />
@@ -654,7 +743,7 @@ export default function MapPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto no-scrollbar">
+              <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto no-scrollbar">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -666,19 +755,22 @@ export default function MapPage() {
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >
-                    {cat}
+                    {cat} ({categoryCounts[cat] ?? 0})
                   </button>
                 ))}
               </div>
 
               <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
-                {filteredPoints.map((pt) => {
+                {filteredPoints.map((pt, idx) => {
                   const hex = CATEGORY_HEX[pt.category] || '#0056A3';
                   const active = pt.id === selectedId;
                   return (
                     <div
                       key={pt.id}
-                      onClick={() => setSelectedId(pt.id)}
+                      onClick={() => {
+                        setSelectedId(pt.id);
+                        setMobilePane('map');
+                      }}
                       className={`cursor-pointer rounded-xl border p-3 transition-all ${
                         active
                           ? 'border-[#0056A3] bg-sky-50/80 shadow-xs'
@@ -693,6 +785,11 @@ export default function MapPage() {
                           />
                           <div className="min-w-0">
                             <p className="text-xs font-bold text-gray-900 leading-snug">
+                              {sortByNearest && userCoords && idx < 3 && (
+                                <span className="mr-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-bold text-white">
+                                  {idx + 1}
+                                </span>
+                              )}
                               {pt.name}
                             </p>
                             <p className="mt-0.5 text-[11px] text-gray-600 line-clamp-2">
@@ -756,9 +853,13 @@ export default function MapPage() {
             </div>
           </div>
 
-          {/* Right Panel: Interactive Leaflet Map */}
-          <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-3">
-            <div className="h-[520px] lg:h-[650px] w-full rounded-2xl bg-white p-1.5 shadow-xs border border-gray-200/80">
+          {/* Right Panel: Interactive Leaflet Map & Tour Bar */}
+          <div
+            className={`lg:col-span-7 xl:col-span-8 flex flex-col gap-3 ${
+              mobilePane === 'map' ? 'block' : 'hidden lg:flex'
+            }`}
+          >
+            <div className="h-[500px] lg:h-[640px] w-full rounded-2xl bg-white p-1.5 shadow-xs border border-gray-200/80">
               <InteractiveLeafletMap
                 points={filteredPoints}
                 selectedId={selectedId}
@@ -768,75 +869,124 @@ export default function MapPage() {
                 onPickCoords={handlePickCoords}
                 userCoords={userCoords}
                 centerTrigger={centerTrigger}
+                activeCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}
               />
             </div>
 
-            {selectedPoint && (
-              <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex items-start gap-3">
-                  {selectedPoint.imageUrl && (
-                    <img
-                      src={selectedPoint.imageUrl}
-                      alt={selectedPoint.name}
-                      className="hidden sm:block h-16 w-24 shrink-0 rounded-xl object-cover border border-sky-200"
-                    />
-                  )}
-                  <div className="space-y-0.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="rounded px-2 py-0.5 text-[10px] font-bold text-white"
-                        style={{
-                          backgroundColor:
-                            CATEGORY_HEX[selectedPoint.category] || '#0056A3',
-                        }}
-                      >
-                        {selectedPoint.category}
-                      </span>
-                      <span className="font-mono text-[11px] text-gray-500">
-                        {selectedPoint.lat.toFixed(6)}, {selectedPoint.lng.toFixed(6)}
-                      </span>
-                      {selectedPoint.distanceMeters !== undefined && (
-                        <span className="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                          Cách bạn {formatDistance(selectedPoint.distanceMeters)}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm font-bold text-gray-900">
-                      {selectedPoint.name}
-                    </p>
-                    <p className="text-xs text-gray-600">{selectedPoint.address}</p>
-                    {selectedPoint.description && (
-                      <p className="text-xs text-gray-700 pt-0.5">
-                        {selectedPoint.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  {selectedPoint.unit_code && (
-                    <Link
-                      href={`/unit-card?code=${encodeURIComponent(selectedPoint.unit_code)}`}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#0056A3]/30 bg-white px-3 text-xs font-semibold text-[#0056A3] hover:bg-sky-50"
-                    >
-                      Xem Thẻ QR Chi đoàn
-                    </Link>
-                  )}
-                  <a
-                    href={`https://www.google.com/maps?q=${selectedPoint.lat},${selectedPoint.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 text-xs font-semibold text-white hover:bg-[#004482]"
+            {/* Briefing Tour & Selected Location Detail Card */}
+            <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-3.5 sm:p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200/70 pb-2.5">
+                <span className="text-[11px] font-bold text-[#0056A3]">
+                  {selectedPoint && selectedIndex >= 0
+                    ? `Đang chọn điểm ${selectedIndex + 1} / ${filteredPoints.length}`
+                    : `Chế độ lướt điểm giao ban (${filteredPoints.length} điểm)`}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => stepPoint(-1)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
                   >
-                    <Navigation className="h-3.5 w-3.5" />
-                    Chỉ đường Google Maps
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Điểm trước
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepPoint(1)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0056A3] hover:bg-sky-100"
+                  >
+                    Điểm tiếp
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
-            )}
+
+              {selectedPoint ? (
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    {selectedPoint.imageUrl && (
+                      <img
+                        src={selectedPoint.imageUrl}
+                        alt={selectedPoint.name}
+                        className="h-16 w-24 shrink-0 rounded-xl object-cover border border-sky-200"
+                      />
+                    )}
+                    <div className="space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="rounded px-2 py-0.5 text-[10px] font-bold text-white"
+                          style={{
+                            backgroundColor:
+                              CATEGORY_HEX[selectedPoint.category] || '#0056A3',
+                          }}
+                        >
+                          {selectedPoint.category}
+                        </span>
+                        <span className="font-mono text-[11px] text-gray-500">
+                          {selectedPoint.lat.toFixed(6)}, {selectedPoint.lng.toFixed(6)}
+                        </span>
+                        {selectedPoint.distanceMeters !== undefined && (
+                          <span className="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                            Cách bạn {formatDistance(selectedPoint.distanceMeters)}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm font-bold text-gray-900">
+                        {selectedPoint.name}
+                      </p>
+                      <p className="text-xs text-gray-600">{selectedPoint.address}</p>
+                      {selectedPoint.description && (
+                        <p className="text-xs text-gray-700 pt-0.5">
+                          {selectedPoint.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {selectedPoint.unit_code && (
+                      <Link
+                        href={`/unit-card?code=${encodeURIComponent(selectedPoint.unit_code)}`}
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#0056A3]/30 bg-white px-3 text-xs font-semibold text-[#0056A3] hover:bg-sky-50"
+                      >
+                        Xem Thẻ QR Chi đoàn
+                      </Link>
+                    )}
+                    <a
+                      href={`https://www.google.com/maps?q=${selectedPoint.lat},${selectedPoint.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 text-xs font-semibold text-white hover:bg-[#004482]"
+                    >
+                      <Navigation className="h-3.5 w-3.5" />
+                      Chỉ đường Google Maps
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-xs text-gray-600">
+                  Nhấn vào một điểm trên bản đồ hoặc bấm <strong>Điểm tiếp →</strong> để trình chiếu từng địa bàn & công trình thanh niên.
+                </p>
+              )}
+            </div>
           </div>
         </section>
       </div>
     </AppLayout>
+  );
+}
+
+export default function MapPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 text-xs text-gray-500">
+          Đang tải Bản đồ số Tân Thới Hiệp...
+        </div>
+      }
+    >
+      <MapPageInner />
+    </Suspense>
   );
 }
