@@ -339,10 +339,16 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
   }, [role, unitOverrides, customDocs, customLocations]);
 
   const results = useMemo(() => {
-    const visible =
-      role === 'GUEST'
-        ? allEntries.filter((e) => !e.restrictedForGuest)
-        : allEntries;
+    const visible = allEntries.filter((e) => {
+      if (role === 'GUEST' && e.restrictedForGuest) return false;
+      if (
+        (role === 'CD' || role === 'LD' || role === 'GUEST') &&
+        e.id === 'shortcut-governance'
+      ) {
+        return false;
+      }
+      return true;
+    });
     const q = normalizeVi(query);
     if (!q) return visible.slice(0, 8);
     return visible

@@ -14,6 +14,7 @@ import {
   Users,
 } from 'lucide-react';
 import { db } from '@/lib/database';
+import { stripLocationGpsTag } from '@/lib/geofence';
 import { useM5Store } from '@/store/m5Store';
 
 interface CountdownEventItem {
@@ -122,12 +123,20 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
           id: m5.id,
           title: m5.title,
           targetMs: ms,
-          dateLabel: dt.toLocaleDateString('vi-VN', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-          }),
-          location: m5.location,
+          dateLabel: m5.event_date.includes('T')
+            ? dt.toLocaleString('vi-VN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+              })
+            : dt.toLocaleDateString('vi-VN', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+              }),
+          location: stripLocationGpsTag(m5.location),
           scopeLabel: m5.scope === 'Công khai' ? 'Công khai toàn phường' : 'Nội bộ Chi đoàn',
           attendeeHint: `${regCount} đăng ký • ${attCount} điểm danh`,
         });

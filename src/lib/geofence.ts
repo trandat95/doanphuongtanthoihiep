@@ -141,3 +141,34 @@ export function isOpsManagerRole(role?: RoleCode | null): boolean {
 export function isGeoAuditorRole(role?: RoleCode | null): boolean {
   return role === 'TT' || role === 'BTV' || role === 'UBKT';
 }
+
+/**
+ * Permission gate for exporting Excel reports, attendance logs, documents,
+ * and copying Zalo reminder messages. Chi đoàn (CD), Liên đội (LD), and GUEST
+ * are strictly read-only for ward-wide exports/Zalo dispatches.
+ */
+export function canExportOrCopyZalo(role?: RoleCode | null): boolean {
+  return role === 'TT' || role === 'BTV' || role === 'BCH' || role === 'UBKT';
+}
+
+const GPS_TAG_REGEX = /\s*\[GPS:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(\d+)\]\s*$/i;
+
+export function parseLocationGpsTag(rawLocation?: string | null): {
+  lat: number;
+  lng: number;
+  radiusM: number;
+} | null {
+  if (!rawLocation) return null;
+  const m = rawLocation.match(GPS_TAG_REGEX);
+  if (!m) return null;
+  const lat = Number(m[1]);
+  const lng = Number(m[2]);
+  const radiusM = Math.max(50, Number(m[3]) || 250);
+  if (Number.isNaN(lat) || Number.isNaN(lng)) return null;
+  return { lat, lng, radiusM };
+}
+
+export function stripLocationGpsTag(rawLocation?: string | null): string {
+  if (!rawLocation) return '';
+  return rawLocation.replace(GPS_TAG_REGEX, '').trim();
+}

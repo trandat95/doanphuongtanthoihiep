@@ -40,13 +40,15 @@ import AppLayout from '@/components/layout/AppLayout';
 import { db } from '@/lib/database';
 import {
   TTH_EVENT_ZONES,
+  canExportOrCopyZalo,
   evaluateGeofence,
   isDirectOperator,
   isGeoAuditorRole,
   isHighLevelLeader,
 } from '@/lib/geofence';
 import { compressImageFileToWebp } from '@/lib/imageWebp';
-import { normalizeVi } from '@/lib/textUtils';
+import { abbreviateUnitName, normalizeVi } from '@/lib/textUtils';
+import AdminActivityCreatorModal from '@/components/events/AdminActivityCreatorModal';
 import { useAuthStore } from '@/store/authStore';
 import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
@@ -98,6 +100,7 @@ function TasksPageInner() {
   const isManager = isDirectOperator(user);
   const isGeoAuditor = isGeoAuditorRole(currentRole);
   const isUnitUser = currentRole === 'CD' || currentRole === 'LD';
+  const canExportData = canExportOrCopyZalo(currentRole);
   const canPostGallery = currentRole !== 'GUEST' && !isLeaderView;
 
   const [activeTab, setActiveTab] = useState<TasksTab>(
@@ -252,11 +255,20 @@ function TasksPageInner() {
     const q = normalizeVi(trackingSearch);
     return unitRoster
       .filter((u) => {
+        if (currentTask.target_units && currentTask.target_units.length > 0) {
+          if (!currentTask.target_units.includes(u.code)) return false;
+        }
         if (currentTask.target_scope === '26 Khu phố' && u.block !== 'Khu phố') return false;
         if (
           currentTask.target_scope === 'Trường học & 7 Liên đội' &&
           u.block !== 'Trường học' &&
           u.block !== 'Liên đội'
+        )
+          return false;
+        if (
+          (currentTask.target_scope === 'HCSN - LLVT - DN' ||
+            currentTask.target_scope === 'Khối HCSN - LLVT - DN') &&
+          u.block !== 'HCSN - LLVT - DN'
         )
           return false;
         if (blockFilter !== 'Tất cả' && u.block !== blockFilter) return false;
@@ -743,7 +755,7 @@ function TasksPageInner() {
   };
 
   const handleExportTrackingExcel = () => {
-    if (!currentTask) return;
+    if (!currentTask || !canExportData) return;
     const rows = trackingRows.map((r, i) => ({
       STT: i + 1,
       'Mã đơn vị': r.unit.code,
@@ -764,7 +776,7 @@ function TasksPageInner() {
   };
 
   const handleCopyZaloReminder = async () => {
-    if (!currentTask) return;
+    if (!currentTask || !canExportData) return;
     const missing = trackingRows
       .filter((r) => r.status === 'Chưa làm' || r.status === 'Trả lại')
       .map((r) => r.unit.name.replace('Chi đoàn ', 'CĐ ').replace('Liên đội Trường ', 'LĐ '));
@@ -1359,24 +1371,26 @@ function TasksPageInner() {
                 </select>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleCopyZaloReminder}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#0056A3]/30 bg-sky-50 px-3 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
-                >
-                  <MessageSquare className="h-4 w-4" />
-                  Copy Zalo nhắc đơn vị chưa nộp
-                </button>
-                <button
-                  type="button"
-                  onClick={handleExportTrackingExcel}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-700"
-                >
-                  <FileSpreadsheet className="h-4 w-4" />
-                  Xuất Excel Điểm danh
-                </button>
-              </div>
+              {canExportData && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyZaloReminder}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#0056A3]/30 bg-sky-50 px-3 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    Copy Zalo nhắc đơn vị chưa nộp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportTrackingExcel}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-700"
+                  >
+                    <FileSpreadsheet className="h-4 w-4" />
+                    Xuất Excel Điểm danh
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Progress Bar & Filters */}
@@ -1447,8 +1461,8 @@ function TasksPageInner() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-gray-900 truncate">
-                        {row.unit.name}
+                      <p className="text-sm font-bold text-gray-900 leading-snug">
+                        {abbreviateUnitName(row.unit.name)}
                       </p>
                       <p className="text-[11px] text-gray-500">
                         {row.unit.code} • {row.unit.block}
@@ -1550,7 +1564,7 @@ function TasksPageInner() {
                   {trackingRows.map((row) => (
                     <tr key={row.unit.code} className="hover:bg-sky-50/30">
                       <td className="px-3.5 py-2.5">
-                        <p className="font-bold text-gray-900">{row.unit.name}</p>
+                        <p className="font-bold text-gray-900">{abbreviateUnitName(row.unit.name)}</p>
                         <p className="text-[10px] text-gray-500">
                           {row.unit.code} • {row.unit.block}
                         </p>
@@ -1863,193 +1877,14 @@ function TasksPageInner() {
         )}
       </div>
 
-      {/* Modal: Create Task / Cascade Thành Đoàn Document */}
-      {taskModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-          <form
-            onSubmit={handleCreateTask}
-            className="w-full max-w-xl rounded-2xl border border-gray-200 bg-white shadow-2xl overflow-hidden"
-          >
-            <div className="flex items-center justify-between border-b border-gray-200 bg-[#0056A3] px-5 py-3.5 text-white">
-              <h3 className="text-sm font-bold">
-                Giao nhiệm vụ mới / Triển khai Công văn Thành Đoàn
-              </h3>
-              <button type="button" onClick={() => setTaskModalOpen(false)}>
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="space-y-3 p-5 text-xs">
-              <div>
-                <label className="mb-1 block font-semibold text-gray-700">
-                  Tên nhiệm vụ / Văn bản triển khai *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="VD: Triển khai Tháng Thanh niên / Ngày Chủ nhật xanh lần 1..."
-                  className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block font-semibold text-gray-700">
-                    Cấp chỉ đạo
-                  </label>
-                  <select
-                    value={newSource}
-                    onChange={(e) => setNewSource(e.target.value as TaskSourceLevel)}
-                    className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3"
-                  >
-                    <option value="Đoàn phường">Đoàn phường</option>
-                    <option value="Thành Đoàn TP.HCM">Thành Đoàn TP.HCM</option>
-                    <option value="Hội đồng Đội">Hội đồng Đội</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-gray-700">
-                    Số văn bản (nếu có)
-                  </label>
-                  <input
-                    type="text"
-                    value={newDocNumber}
-                    onChange={(e) => setNewDocNumber(e.target.value)}
-                    placeholder="VD: 156-CV/TĐTN"
-                    className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="mb-1 block font-semibold text-gray-700">Phân loại</label>
-                  <select
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value as TaskCategory)}
-                    className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-2"
-                  >
-                    <option value="Hoạt động Phong trào">Hoạt động Phong trào</option>
-                    <option value="Triển khai CV Thành Đoàn">Triển khai CV Thành Đoàn</option>
-                    <option value="Thiện nguyện - An sinh">Thiện nguyện - An sinh</option>
-                    <option value="Báo cáo & Đại hội">Báo cáo & Đại hội</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-gray-700">
-                    Đối tượng áp dụng
-                  </label>
-                  <select
-                    value={newScope}
-                    onChange={(e) => setNewScope(e.target.value)}
-                    className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-2"
-                  >
-                    <option value="Tất cả 55 đơn vị">Tất cả 55 đơn vị</option>
-                    <option value="26 Khu phố">26 Khu phố</option>
-                    <option value="Trường học & 7 Liên đội">Trường học & 7 Liên đội</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-gray-700">Hạn chót</label>
-                  <input
-                    type="date"
-                    value={newDeadline}
-                    onChange={(e) => setNewDeadline(e.target.value)}
-                    className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-2"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="mb-1 block font-semibold text-gray-700">
-                  Vùng địa điểm tổ chức sự kiện (Bắt buộc check-in GPS)
-                </label>
-                <select
-                  value={newZoneId}
-                  onChange={(e) => {
-                    const zone = TTH_EVENT_ZONES.find((z) => z.id === e.target.value);
-                    setNewZoneId(e.target.value);
-                    if (zone) {
-                      setNewEventLocation(zone.label);
-                      setNewEventLat(String(zone.lat));
-                      setNewEventLng(String(zone.lng));
-                      setNewEventRadius(String(zone.radiusM));
-                    }
-                  }}
-                  className="min-h-[40px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3"
-                >
-                  {TTH_EVENT_ZONES.map((z) => (
-                    <option key={z.id} value={z.id}>
-                      {z.label} (Bán kính {z.radiusM}m)
-                    </option>
-                  ))}
-                </select>
-                <div className="mt-2 grid grid-cols-3 gap-2">
-                  <input
-                    type="text"
-                    value={newEventLat}
-                    onChange={(e) => setNewEventLat(e.target.value)}
-                    placeholder="Lat"
-                    className="min-h-[36px] rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-[11px] font-mono"
-                  />
-                  <input
-                    type="text"
-                    value={newEventLng}
-                    onChange={(e) => setNewEventLng(e.target.value)}
-                    placeholder="Lng"
-                    className="min-h-[36px] rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-[11px] font-mono"
-                  />
-                  <input
-                    type="number"
-                    min={50}
-                    step={50}
-                    value={newEventRadius}
-                    onChange={(e) => setNewEventRadius(e.target.value)}
-                    placeholder="Bán kính (m)"
-                    className="min-h-[36px] rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-[11px]"
-                  />
-                </div>
-                <label className="mt-2 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-2.5 text-[11px] text-amber-900 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={newStrictGeofence}
-                    onChange={(e) => setNewStrictGeofence(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-[#0056A3]"
-                  />
-                  <span>
-                    <strong>Khóa vùng nghiêm ngặt (Giai đoạn 2):</strong> Chỉ cho phép điểm danh khi tọa độ GPS nằm trong bán kính {newEventRadius}m. Nếu bỏ tick (Giai đoạn 1), vẫn cho phép gửi ảnh + GPS và chỉ Admin thấy vị trí thực tế.
-                  </span>
-                </label>
-              </div>
-              <div>
-                <label className="mb-1 block font-semibold text-gray-700">
-                  Yêu cầu chi tiết
-                </label>
-                <textarea
-                  rows={3}
-                  value={newDesc}
-                  onChange={(e) => setNewDesc(e.target.value)}
-                  placeholder="Hướng dẫn đơn vị thực hiện, yêu cầu quân số và minh chứng ảnh..."
-                  className="w-full rounded-xl border border-gray-200 bg-gray-50 p-3"
-                />
-              </div>
-            </div>
-            <div className="flex justify-end gap-2 border-t border-gray-200 bg-gray-50 px-5 py-3">
-              <button
-                type="button"
-                onClick={() => setTaskModalOpen(false)}
-                className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-xs font-semibold text-gray-700"
-              >
-                Hủy
-              </button>
-              <button
-                type="submit"
-                className="rounded-xl bg-[#0056A3] px-4 py-2 text-xs font-bold text-white hover:bg-[#004482]"
-              >
-                Phát hành & Lưu Nhost
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
+      {/* Modal: Unified Admin Activity & GPS / QR Creator */}
+      <AdminActivityCreatorModal
+        isOpen={taskModalOpen}
+        onClose={() => setTaskModalOpen(false)}
+        onCreated={({ taskId }) => {
+          if (taskId) setSelectedTaskId(taskId);
+        }}
+      />
 
       {/* Modal: Unit Submit Evidence + Attendance (.webp client compression) */}
       {submitModalTask && (

@@ -39,6 +39,7 @@ import {
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
 import { exportRowsToExcel } from '@/lib/excelExport';
+import { canExportOrCopyZalo } from '@/lib/geofence';
 import { normalizeVi } from '@/lib/textUtils';
 
 type MainTab =
@@ -68,6 +69,7 @@ function UnitsPageInner() {
   } = useUnitsStore();
 
   const [activeTab, setActiveTab] = useState<MainTab>('branches');
+  const canExportData = canExportOrCopyZalo(user?.role);
   const [initialMembersSubTab, setInitialMembersSubTab] = useState<'members' | 'dues' | 'loans'>('members');
   const [blockFilter, setBlockFilter] = useState<BlockFilter>('Tất cả');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -641,14 +643,16 @@ function UnitsPageInner() {
                     </button>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleExportBranches}
-                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>Xuất Excel ({filteredBranches.length})</span>
-                </button>
+                {canExportData && (
+                  <button
+                    type="button"
+                    onClick={handleExportBranches}
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Xuất Excel ({filteredBranches.length})</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -953,14 +957,16 @@ function UnitsPageInner() {
                     className="min-h-[38px] w-60 rounded-xl border border-gray-200 bg-white pl-9 pr-3 text-xs focus:border-[#0056A3] focus:outline-none"
                   />
                 </div>
-                <button
-                  type="button"
-                  onClick={handleExportLeadership}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>Xuất Excel BTV &amp; BCH</span>
-                </button>
+                {canExportData && (
+                  <button
+                    type="button"
+                    onClick={handleExportLeadership}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Xuất Excel BTV &amp; BCH</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -1129,14 +1135,16 @@ function UnitsPageInner() {
                     className="min-h-[38px] w-56 rounded-xl border border-gray-200 bg-gray-50 pl-9 pr-3 text-xs focus:border-[#0056A3] focus:bg-white focus:outline-none"
                   />
                 </div>
-                <button
-                  type="button"
-                  onClick={handleExportLienDoi}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>Xuất Excel 7 Liên đội</span>
-                </button>
+                {canExportData && (
+                  <button
+                    type="button"
+                    onClick={handleExportLienDoi}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Xuất Excel 7 Liên đội</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -1282,14 +1290,16 @@ function UnitsPageInner() {
                   Theo dõi &amp; cập nhật ghi chú ký kết liên tịch tại Hội nghị Tổng kết 30/12/2026
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleExportSisters}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
-              >
-                <Download className="h-4 w-4" />
-                <span>Xuất Excel KHLT</span>
-              </button>
+              {canExportData && (
+                <button
+                  type="button"
+                  onClick={handleExportSisters}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Xuất Excel KHLT</span>
+                </button>
+              )}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {db.units.sister_units_2027.map((s, idx) => {

@@ -21,6 +21,7 @@ import {
 import { useUnitsStore } from '@/store/unitsStore';
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
+import { canExportOrCopyZalo } from '@/lib/geofence';
 import { normalizeVi } from '@/lib/textUtils';
 import {
   downloadMembersTemplate,
@@ -59,6 +60,7 @@ export default function MembersDuesSection({
 
   const isExecutive = role === 'TT' || role === 'BTV';
   const isBranch = role === 'CD';
+  const canExportData = canExportOrCopyZalo(role);
   const [subTab, setSubTab] = useState<'members' | 'dues' | 'loans'>(initialSubTab);
   const [search, setSearch] = useState('');
   const [duesSearch, setDuesSearch] = useState('');
@@ -284,6 +286,7 @@ export default function MembersDuesSection({
   };
 
   const handleExportDues = (onlySelected = false) => {
+    if (!canExportData) return;
     const rows = onlySelected
       ? filteredDuesLedger.filter((u) => selectedDuesCodes.includes(u.code))
       : filteredDuesLedger;
@@ -303,6 +306,7 @@ export default function MembersDuesSection({
   };
 
   const handleCopyDuesZalo = async () => {
+    if (!canExportData) return;
     const unpaid = duesLedger.filter((u) => !paidUnitDues[u.code]);
     const text =
       unpaid.length === 0
@@ -384,7 +388,7 @@ export default function MembersDuesSection({
               />
             </>
           )}
-          {subTab === 'members' && (
+          {subTab === 'members' && canExportData && (
             <button
               type="button"
               onClick={handleExportMembers}
@@ -394,7 +398,7 @@ export default function MembersDuesSection({
               <span>Xuất Excel ĐV</span>
             </button>
           )}
-          {subTab === 'dues' && (
+          {subTab === 'dues' && canExportData && (
             <>
               {isExecutive && (
                 <button
@@ -870,13 +874,15 @@ export default function MembersDuesSection({
                 >
                   Chuyển chưa nộp
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleExportDues(true)}
-                  className="rounded-lg border border-emerald-200 bg-white px-3 py-1.5 font-semibold text-emerald-700 hover:bg-emerald-50"
-                >
-                  Xuất Excel chọn
-                </button>
+                {canExportData && (
+                  <button
+                    type="button"
+                    onClick={() => handleExportDues(true)}
+                    className="rounded-lg border border-emerald-200 bg-white px-3 py-1.5 font-semibold text-emerald-700 hover:bg-emerald-50"
+                  >
+                    Xuất Excel chọn
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setSelectedDuesCodes([])}

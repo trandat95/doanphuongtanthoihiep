@@ -15,7 +15,11 @@ import {
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
 import { db } from '@/lib/database';
-import { isDirectOperator, isHighLevelLeader } from '@/lib/geofence';
+import {
+  canExportOrCopyZalo,
+  isDirectOperator,
+  isHighLevelLeader,
+} from '@/lib/geofence';
 import { normalizeVi } from '@/lib/textUtils';
 import { useAuthStore } from '@/store/authStore';
 import { useM5Store } from '@/store/m5Store';
@@ -40,6 +44,7 @@ export default function EmulationPage() {
   const isLeaderView = isHighLevelLeader(user);
   const isDirectOps = isDirectOperator(user);
   const isUnitUser = currentRole === 'CD' || currentRole === 'LD';
+  const canExportData = canExportOrCopyZalo(currentRole);
 
   const [activeTab, setActiveTab] = useState<EmuTab>('ranking');
   const [blockFilter, setBlockFilter] = useState('Tất cả');
@@ -183,6 +188,10 @@ export default function EmulationPage() {
   };
 
   const handleExportExcel = () => {
+    if (!canExportData) {
+      showToast('Tài khoản Chi đoàn / Liên đội chỉ có quyền xem, không được xuất file.', 'warning');
+      return;
+    }
     const rows = filteredRecords.map((r, idx) => ({
       Hang: idx + 1,
       MaDonVi: r.unit_code,
@@ -220,14 +229,16 @@ export default function EmulationPage() {
                 55 đơn vị tự chấm điểm theo 5 nhóm tiêu chí (100đ) + điểm thưởng/trừ; Bí thư, Phó Bí thư & BTV thẩm định xếp hạng chính thức; 07 Liên đội báo cáo Kế hoạch nhỏ, Công trình măng non & Tin học trẻ.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleExportExcel}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-700 shrink-0"
-            >
-              <FileSpreadsheet className="h-4 w-4" />
-              Xuất Excel Thi đua 71-TB/ĐTN
-            </button>
+            {canExportData && (
+              <button
+                type="button"
+                onClick={handleExportExcel}
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-700 shrink-0"
+              >
+                <FileSpreadsheet className="h-4 w-4" />
+                Xuất Excel Thi đua 71-TB/ĐTN
+              </button>
+            )}
           </div>
           {isLeaderView && (
             <div className="mt-3 rounded-xl bg-white/15 px-3.5 py-2 text-xs text-sky-50 flex items-center gap-2">

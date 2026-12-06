@@ -7,3 +7,18 @@ export function normalizeVi(value: string): string {
     .toLowerCase()
     .trim();
 }
+
+/**
+ * Abbreviates lengthy unit prefixes ("Chi đoàn..." -> "CĐ...") so unit numbers
+ * and school names remain visible on narrow mobile tables instead of truncating.
+ */
+export function abbreviateUnitName(name: string): string {
+  return (name || '')
+    .replace(/^Chi đoàn Giáo viên Trường\s+/i, 'CĐ GV ')
+    .replace(/^Chi đoàn Trường\s+/i, 'CĐ Trường ')
+    .replace(/^Chi đoàn\s+/i, 'CĐ ')
+    .replace(/^Liên đội Trường\s+/i, 'LĐ ')
+    .replace(/^Liên đội\s+/i, 'LĐ ')
+    .replace(/^Đoàn Trường\s+/i, 'ĐT ')
+    .trim();
+}

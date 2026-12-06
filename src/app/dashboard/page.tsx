@@ -27,6 +27,7 @@ import AppLayout from '@/components/layout/AppLayout';
 import EventCountdownBanner from '@/components/dashboard/EventCountdownBanner';
 import AttendanceTracker2026 from '@/components/dashboard/AttendanceTracker2026';
 import AwardsModal from '@/components/dashboard/AwardsModal';
+import AdminActivityCreatorModal from '@/components/events/AdminActivityCreatorModal';
 import { db } from '@/lib/database';
 import { isDirectOperator, isHighLevelLeader } from '@/lib/geofence';
 import { useAuthStore } from '@/store/authStore';
@@ -50,6 +51,7 @@ export default function DashboardPage() {
     open: boolean;
     tab: 'thanh_doan' | 'ngttb';
   }>({ open: false, tab: 'thanh_doan' });
+  const [createActivityOpen, setCreateActivityOpen] = useState(false);
 
   useEffect(() => {
     void hydrateM4();
@@ -155,13 +157,22 @@ export default function DashboardPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             {isDirectOps && (
-              <Link
-                href="/tasks?tab=tasks"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-amber-600"
-              >
-                <Clock className="h-3.5 w-3.5" />
-                Duyệt minh chứng ({roleStats.pendingReviews})
-              </Link>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setCreateActivityOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#004480]"
+                >
+                  + Tạo Hoạt động GPS / QR
+                </button>
+                <Link
+                  href="/tasks?tab=tasks"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-amber-600"
+                >
+                  <Clock className="h-3.5 w-3.5" />
+                  Duyệt minh chứng ({roleStats.pendingReviews})
+                </Link>
+              </>
             )}
             <Link
               href="/feed"
@@ -449,13 +460,23 @@ export default function DashboardPage() {
                 <ClipboardCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                 <span className="truncate">Bảng Thi đua</span>
               </Link>
-              <Link
-                href="/governance"
-                className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs font-bold text-gray-800 hover:bg-sky-50 hover:border-sky-200"
-              >
-                <Gavel className="h-4 w-4 text-amber-600 shrink-0" />
-                <span className="truncate">Biểu quyết & UBKT</span>
-              </Link>
+              {!isUnitUser && !isGuest ? (
+                <Link
+                  href="/governance"
+                  className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs font-bold text-gray-800 hover:bg-sky-50 hover:border-sky-200"
+                >
+                  <Gavel className="h-4 w-4 text-amber-600 shrink-0" />
+                  <span className="truncate">Biểu quyết & UBKT</span>
+                </Link>
+              ) : (
+                <Link
+                  href="/events"
+                  className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs font-bold text-gray-800 hover:bg-sky-50 hover:border-sky-200"
+                >
+                  <QrCode className="h-4 w-4 text-[#0056A3] shrink-0" />
+                  <span className="truncate">Sự kiện & QR</span>
+                </Link>
+              )}
             </div>
           </section>
         </div>
@@ -465,6 +486,11 @@ export default function DashboardPage() {
         isOpen={awardsModal.open}
         initialTab={awardsModal.tab}
         onClose={() => setAwardsModal((prev) => ({ ...prev, open: false }))}
+      />
+
+      <AdminActivityCreatorModal
+        isOpen={createActivityOpen}
+        onClose={() => setCreateActivityOpen(false)}
       />
     </AppLayout>
   );

@@ -21,7 +21,15 @@ import {
   X,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
-import { isDirectOperator, isHighLevelLeader } from '@/lib/geofence';
+import AdminActivityCreatorModal from '@/components/events/AdminActivityCreatorModal';
+import {
+  canExportOrCopyZalo,
+  evaluateGeofence,
+  isDirectOperator,
+  isHighLevelLeader,
+  parseLocationGpsTag,
+  stripLocationGpsTag,
+} from '@/lib/geofence';
 import { useAuthStore } from '@/store/authStore';
 import { useM5Store } from '@/store/m5Store';
 import { useToastStore } from '@/store/toastStore';
@@ -37,25 +45,25 @@ export default function EventsPage() {
   const isDirectOps = isDirectOperator(user);
   const isUnitUser = currentRole === 'CD' || currentRole === 'LD';
   const isGuest = currentRole === 'GUEST';
+  const canExportData = canExportOrCopyZalo(currentRole);
 
   const [selectedEvent, setSelectedEvent] = useState<EventItemM5 | null>(null);
 
-  // Create event modal (DirectOps only)
+  // Create event modal (DirectOps only via AdminActivityCreatorModal)
   const [createOpen, setCreateOpen] = useState(false);
-  const [newTitle, setNewTitle] = useState('');
-  const [newDate, setNewDate] = useState('2026-12-28');
-  const [newLocation, setNewLocation] = useState('Trung tâm Chính trị Phường - 294 Lê Văn Khương');
-  const [newScope, setNewScope] = useState<'Công khai' | 'Nội bộ'>('Công khai');
 
   // Dynamic QR Display Modal
   const [qrModalEvent, setQrModalEvent] = useState<EventItemM5 | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState('');
 
-  // QR Scanner / Check-in Modal
+  // QR Scanner / Check-in Modal (+ optional GPS Verification)
   const [scanOpen, setScanOpen] = useState(false);
   const [manualToken, setManualToken] = useState('');
   const [cameraActive, setCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [qrLat, setQrLat] = useState<number | undefined>(undefined);
+  const [qrLng, setQrLng] = useState<number | undefined>(undefined);
+  const [qrLocating, setQrLocating] = useState(false);
   const scannerRef = useRef<{ stop: () => Promise<void> } | null>(null);
 
   // Registration Form Modal (CD/LD/GUEST)
@@ -97,31 +105,25 @@ export default function EventsPage() {
     return events;
   }, [events, isGuest]);
 
-  const handleCreateEvent = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTitle.trim() || !isDirectOps) return;
-    const token = `TTH-${Math.random().toString(36).slice(2, 6).toUpperCase()}-2026`;
-    const created: EventItemM5 = {
-      id: `evt_${Date.now()}`,
-      title: newTitle.trim(),
-      event_date: newDate,
-      location: newLocation.trim(),
-      scope: newScope,
-      max_teams: 55,
-      qr_token: token,
-      qr_expires_at: '2026-12-31T23:59:59Z',
-      allow_guest_reg: newScope === 'Công khai',
-      allow_unit_reg: true,
-      registrations: [],
-      attendance_logs: [],
-      created_by: user?.name || 'BTV Đoàn phường',
-      updated_at: new Date().toISOString(),
-    };
-    upsertEvent(created);
-    logAudit(user?.name || 'BTV', `Tạo sự kiện QR mới: ${created.title}`, `Token: ${token}`);
-    setCreateOpen(false);
-    setNewTitle('');
-    showToast(`Đã tạo sự kiện & sinh mã QR ${token}!`, 'success');
+  const captureQrGps = () => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      showToast('Trình duyệt không hỗ trợ GPS.', 'warning');
+      return;
+    }
+    setQrLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setQrLat(Number(pos.coords.latitude.toFixed(6)));
+        setQrLng(Number(pos.coords.longitude.toFixed(6)));
+        setQrLocating(false);
+        showToast('Đã ghi nhận tọa độ GPS check-in!', 'success');
+      },
+      () => {
+        setQrLocating(false);
+        showToast('Không thể lấy vị trí GPS, vui lòng bật quyền định vị.', 'warning');
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
   };
 
   const handleRotateToken = (ev: EventItemM5) => {
@@ -152,6 +154,14 @@ export default function EventsPage() {
       return true;
     }
 
+    const gpsTarget = parseLocationGpsTag(matched.location);
+    const geo =
+      qrLat !== undefined && qrLng !== undefined && gpsTarget
+        ? evaluateGeofence(qrLat, qrLng, gpsTarget.lat, gpsTarget.lng, gpsTarget.radiusM)
+        : qrLat !== undefined && qrLng !== undefined
+        ? evaluateGeofence(qrLat, qrLng, 10.8698, 106.6472, 250)
+        : { status: 'no_gps' as const, distanceMeters: null };
+
     const updated: EventItemM5 = {
       ...matched,
       attendance_logs: [
@@ -163,13 +173,22 @@ export default function EventsPage() {
           fullName: actorName,
           checkedInAt: new Date().toISOString(),
           method,
+          checkinLat: qrLat,
+          checkinLng: qrLng,
+          distanceMeters: geo.distanceMeters ?? undefined,
+          geofenceStatus: geo.status,
         },
         ...matched.attendance_logs,
       ],
       updated_at: new Date().toISOString(),
     };
     upsertEvent(updated);
-    showToast(`Điểm danh QR thành công tại "${matched.title}"!`, 'success');
+    showToast(
+      geo.distanceMeters !== null
+        ? `Điểm danh QR thành công (cách tâm ${geo.distanceMeters}m)!`
+        : `Điểm danh QR thành công tại "${matched.title}"!`,
+      'success'
+    );
     setScanOpen(false);
     setManualToken('');
     return true;
@@ -256,6 +275,10 @@ export default function EventsPage() {
   };
 
   const handleExportAttendanceExcel = (ev: EventItemM5) => {
+    if (!canExportData) {
+      showToast('Tài khoản Chi đoàn / Liên đội chỉ có quyền xem, không được xuất file.', 'warning');
+      return;
+    }
     const rows = ev.attendance_logs.map((a, idx) => ({
       STT: idx + 1,
       MaDonVi: a.unitCode,
@@ -263,6 +286,12 @@ export default function EventsPage() {
       HoTen: a.fullName,
       MaQR: a.qrToken,
       HinhThuc: a.method === 'qr_scan' ? 'Quét QR' : 'Nhập mã',
+      TrangThaiGPS:
+        a.geofenceStatus === 'inside_zone'
+          ? `Trong vùng (${a.distanceMeters}m)`
+          : a.geofenceStatus === 'outside_zone'
+          ? `Ngoài vùng (${a.distanceMeters}m)`
+          : 'Không có GPS',
       ThoiGian: new Date(a.checkedInAt).toLocaleString('vi-VN'),
     }));
     const ws = XLSX.utils.json_to_sheet(rows);
@@ -351,9 +380,14 @@ export default function EventsPage() {
                     </span>
                   </div>
                   <h2 className="text-base font-bold text-slate-900">{ev.title}</h2>
-                  <p className="text-xs text-slate-600 flex items-center gap-1.5">
+                  <p className="text-xs text-slate-600 flex flex-wrap items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-rose-500 shrink-0" />
-                    {ev.location}
+                    <span>{stripLocationGpsTag(ev.location)}</span>
+                    {parseLocationGpsTag(ev.location) && (
+                      <span className="rounded-md bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+                        GPS R={parseLocationGpsTag(ev.location)?.radiusM}m
+                      </span>
+                    )}
                   </p>
                 </div>
 
@@ -419,18 +453,20 @@ export default function EventsPage() {
               <div>
                 <h3 className="text-base font-bold text-slate-900">{selectedEvent.title}</h3>
                 <p className="text-xs text-slate-500">
-                  Mã QR sự kiện: <code className="font-mono font-bold text-[#0056A3]">{selectedEvent.qr_token}</code> • {selectedEvent.location}
+                  Mã QR sự kiện: <code className="font-mono font-bold text-[#0056A3]">{selectedEvent.qr_token}</code> • {stripLocationGpsTag(selectedEvent.location)}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleExportAttendanceExcel(selectedEvent)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
-                >
-                  <FileSpreadsheet className="h-3.5 w-3.5" />
-                  Xuất Excel Điểm danh QR
-                </button>
+                {canExportData && (
+                  <button
+                    type="button"
+                    onClick={() => handleExportAttendanceExcel(selectedEvent)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                  >
+                    <FileSpreadsheet className="h-3.5 w-3.5" />
+                    Xuất Excel Điểm danh QR
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setSelectedEvent(null)}
@@ -522,6 +558,11 @@ export default function EventsPage() {
                           <p className="font-bold text-slate-900">{log.unitName}</p>
                           <p className="text-[11px] text-slate-600">
                             {log.fullName} ({log.unitCode})
+                            {log.distanceMeters !== undefined && (
+                              <span className="ml-1.5 font-semibold text-emerald-700">
+                                • GPS {log.distanceMeters}m
+                              </span>
+                            )}
                           </p>
                         </div>
                         <span className="text-[10px] font-mono text-emerald-700">
@@ -605,6 +646,25 @@ export default function EventsPage() {
                 </button>
               )}
               {cameraError && <p className="text-[11px] text-rose-600">{cameraError}</p>}
+            </div>
+
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/60 p-2.5 text-[11px]">
+              <div>
+                <p className="font-bold text-amber-900">Xác thực vị trí GPS tại điểm</p>
+                <p className="text-amber-800">
+                  {qrLat !== undefined && qrLng !== undefined
+                    ? `Đã định vị: ${qrLat}, ${qrLng}`
+                    : 'Bấm để đính kèm tọa độ GPS khi quét QR'}
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={qrLocating}
+                onClick={captureQrGps}
+                className="shrink-0 rounded-lg bg-[#0056A3] px-3 py-1.5 font-bold text-white hover:bg-[#004480] disabled:opacity-60"
+              >
+                {qrLocating ? 'Đang lấy...' : qrLat ? '✓ Đã lấy GPS' : 'Lấy GPS'}
+              </button>
             </div>
 
             <form
@@ -732,70 +792,11 @@ export default function EventsPage() {
         </div>
       )}
 
-      {/* Modal: Create Event */}
-      {createOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-          <form
-            onSubmit={handleCreateEvent}
-            className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-5 space-y-4 shadow-xl"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900">Tạo Sự kiện QR Động Mới</h3>
-              <button type="button" onClick={() => setCreateOpen(false)}>
-                <X className="h-5 w-5 text-slate-400" />
-              </button>
-            </div>
-            <div className="space-y-3 text-xs">
-              <input
-                type="text"
-                required
-                value={newTitle}
-                onChange={(e) => setNewTitle(e.target.value)}
-                placeholder="Tên chương trình / hội nghị..."
-                className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
-              />
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  type="date"
-                  value={newDate}
-                  onChange={(e) => setNewDate(e.target.value)}
-                  className="min-h-[40px] rounded-xl border border-slate-300 px-3 text-sm"
-                />
-                <select
-                  value={newScope}
-                  onChange={(e) => setNewScope(e.target.value as 'Công khai' | 'Nội bộ')}
-                  className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 text-sm"
-                >
-                  <option value="Công khai">Công khai (mở cho GUEST)</option>
-                  <option value="Nội bộ">Nội bộ (55 đơn vị)</option>
-                </select>
-              </div>
-              <input
-                type="text"
-                value={newLocation}
-                onChange={(e) => setNewLocation(e.target.value)}
-                placeholder="Địa điểm..."
-                className="min-h-[40px] w-full rounded-xl border border-slate-300 px-3 text-sm"
-              />
-            </div>
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setCreateOpen(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 rounded-lg"
-              >
-                Hủy
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 text-xs font-bold bg-[#0056A3] text-white rounded-lg"
-              >
-                Tạo sự kiện & Mã QR
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
+      {/* Modal: Unified Admin Activity & GPS / QR Creator */}
+      <AdminActivityCreatorModal
+        isOpen={createOpen}
+        onClose={() => setCreateOpen(false)}
+      />
     </AppLayout>
   );
 }

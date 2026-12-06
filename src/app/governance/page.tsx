@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
   AlertTriangle,
@@ -306,6 +307,30 @@ function GovernancePageInner() {
     setUbktFinding('');
     showToast('Đã ghi nhận hồ sơ kiểm tra UBKT', 'success');
   };
+
+  if (currentRole === 'CD' || currentRole === 'LD' || currentRole === 'GUEST') {
+    return (
+      <AppLayout pageTitle="Không có quyền truy cập">
+        <div className="max-w-xl mx-auto my-12 rounded-2xl border border-amber-200 bg-white p-6 text-center shadow-sm space-y-3">
+          <ShieldAlert className="w-10 h-10 text-amber-500 mx-auto" />
+          <h1 className="text-lg font-bold text-slate-900">
+            Phân hệ Biểu quyết &amp; Giám sát UBKT đã được tắt cho Chi đoàn
+          </h1>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Khu vực này chỉ mở cho Thường trực, Ban Thường vụ, Ban Chấp hành và Ủy ban Kiểm tra Đoàn phường.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0056A3] px-4 py-2 text-xs font-bold text-white hover:bg-[#004480]"
+            >
+              Quay về Bảng điều khiển
+            </Link>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  }
 
   return (
     <AppLayout>

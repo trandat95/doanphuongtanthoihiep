@@ -21,6 +21,10 @@ export interface EventAttendanceLogEntry {
   fullName: string;
   checkedInAt: string;
   method: 'qr_scan' | 'manual';
+  checkinLat?: number;
+  checkinLng?: number;
+  distanceMeters?: number;
+  geofenceStatus?: 'inside_zone' | 'outside_zone' | 'no_gps';
 }
 
 export interface EventItemM5 {

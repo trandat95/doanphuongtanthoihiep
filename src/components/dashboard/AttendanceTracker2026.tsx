@@ -23,7 +23,7 @@ import {
   Eye,
 } from 'lucide-react';
 import attendance2026 from '@/data/attendance_2026.json';
-import { normalizeVi } from '@/lib/textUtils';
+import { abbreviateUnitName, normalizeVi } from '@/lib/textUtils';
 import { useM4Store } from '@/store/m4Store';
 import { useM5Store } from '@/store/m5Store';
 
@@ -364,21 +364,22 @@ export default function AttendanceTracker2026({
               </div>
             </div>
 
-            <div className="max-h-[340px] overflow-y-auto rounded-xl border border-gray-200">
+            <div className="max-h-[360px] overflow-x-auto overflow-y-auto rounded-xl border border-gray-200">
               <table className="w-full text-left text-xs">
                 <thead className="sticky top-0 z-10 bg-gray-50 text-[11px] font-bold text-gray-600 border-b border-gray-200">
                   <tr>
-                    <th className="py-2.5 px-3">Đơn vị / Phụ trách</th>
-                    <th className="py-2.5 px-2 text-center">GB 07/09</th>
-                    <th className="py-2.5 px-2 text-center">GB 05/10</th>
-                    <th className="py-2.5 px-2 text-center">BC T11</th>
-                    <th className="py-2.5 px-2 text-center">App T12</th>
-                    <th className="py-2.5 px-3 text-right">Tổng</th>
+                    <th className="py-2.5 px-2.5 sm:px-3 min-w-[140px]">Đơn vị / Phụ trách</th>
+                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">GB 07/09</th>
+                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">GB 05/10</th>
+                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">BC T11</th>
+                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">App T12</th>
+                    <th className="py-2.5 px-2.5 text-right whitespace-nowrap">Tổng</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {filteredUnits.map((u) => {
                     const isMine = currentUnitCode && u.code === currentUnitCode;
+                    const displayUnitName = abbreviateUnitName(u.name);
                     return (
                       <tr
                         key={u.code}
@@ -388,60 +389,63 @@ export default function AttendanceTracker2026({
                             : 'hover:bg-gray-50/80 transition-colors'
                         }
                       >
-                        <td className="py-2 px-3">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-semibold text-gray-900 line-clamp-1">
-                              {u.name}
+                        <td className="py-2 px-2.5 sm:px-3 min-w-[140px]">
+                          <div className="flex flex-wrap items-center gap-1">
+                            <span
+                              title={u.name}
+                              className="font-semibold text-gray-900 leading-snug"
+                            >
+                              {displayUnitName}
                             </span>
                             {isMine && (
-                              <span className="shrink-0 rounded bg-[#0056A3] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                              <span className="shrink-0 rounded bg-[#0056A3] px-1.5 py-0.5 text-[9px] font-bold text-white whitespace-nowrap">
                                 ĐƠN VỊ BẠN
                               </span>
                             )}
                           </div>
-                          <p className="text-[10px] text-gray-500">
+                          <p className="text-[10px] text-gray-500 leading-tight mt-0.5">
                             {u.block}
                             {u.leader ? ` • ${u.leader}` : ''}
                           </p>
                         </td>
-                        <td className="py-2 px-2 text-center">
+                        <td className="py-2 px-1.5 text-center">
                           {u.hasGb09 ? (
                             <CheckCircle2 className="h-4 w-4 text-emerald-600 mx-auto" />
                           ) : (
                             <span className="text-gray-300">—</span>
                           )}
                         </td>
-                        <td className="py-2 px-2 text-center">
+                        <td className="py-2 px-1.5 text-center">
                           {u.hasGb10 ? (
                             <CheckCircle2 className="h-4 w-4 text-emerald-600 mx-auto" />
                           ) : (
                             <span className="text-gray-300">—</span>
                           )}
                         </td>
-                        <td className="py-2 px-2 text-center">
+                        <td className="py-2 px-1.5 text-center">
                           {u.monthlyReportNov ? (
                             <CheckCircle2 className="h-4 w-4 text-emerald-600 mx-auto" />
                           ) : (
                             <span className="text-gray-300">—</span>
                           )}
                         </td>
-                        <td className="py-2 px-2 text-center tabular-nums">
+                        <td className="py-2 px-1.5 text-center tabular-nums whitespace-nowrap">
                           {u.liveSubs + u.liveQrs > 0 ? (
-                            <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-[#0056A3]">
+                            <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-[#0056A3] whitespace-nowrap">
                               +{u.liveSubs + u.liveQrs}
                             </span>
                           ) : (
                             <span className="text-gray-300">—</span>
                           )}
                         </td>
-                        <td className="py-2 px-3 text-right">
+                        <td className="py-2 px-2.5 text-right whitespace-nowrap">
                           {u.totalScore > 0 ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold text-emerald-700 tabular-nums">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold text-emerald-700 tabular-nums whitespace-nowrap">
                               {u.totalScore} kỳ
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
-                              <AlertCircle className="h-3 w-3" /> Chưa có
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-semibold text-amber-700 whitespace-nowrap">
+                              <AlertCircle className="h-3 w-3 shrink-0" /> Chưa có
                             </span>
                           )}
                         </td>

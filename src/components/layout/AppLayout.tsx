@@ -134,7 +134,7 @@ const NAV_ITEMS: NavItem[] = [
     label: 'Biểu quyết & Giám sát UBKT',
     href: '/governance',
     icon: Gavel,
-    roles: ['CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
+    roles: ['UBKT', 'BCH', 'BTV', 'TT'],
     phase: 'ready',
   },
   {

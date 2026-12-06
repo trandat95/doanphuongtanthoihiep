@@ -43,6 +43,7 @@ import {
   toGoogleDrivePreviewUrl,
 } from '@/lib/docxExport';
 import { normalizeVi } from '@/lib/textUtils';
+import { canExportOrCopyZalo } from '@/lib/geofence';
 import { useAuthStore } from '@/store/authStore';
 import { useM3Store } from '@/store/m3Store';
 import { useToastStore } from '@/store/toastStore';
@@ -83,6 +84,9 @@ function DocumentsPageInner() {
 
   const currentRole = user?.role ?? 'GUEST';
   const canCompose = currentRole === 'BTV' || currentRole === 'TT';
+  const canExportData = canExportOrCopyZalo(currentRole);
+  const canViewInternalDocs =
+    currentRole !== 'GUEST' && currentRole !== 'CD' && currentRole !== 'LD';
 
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('Tất cả');
@@ -203,18 +207,17 @@ function DocumentsPageInner() {
     const match = allDocuments.find(
       (d) => d.doc_number.toLowerCase() === docQueryParam.toLowerCase() || d.id === docQueryParam
     );
-    if (match && (currentRole !== 'GUEST' || match.scope === 'Công khai')) {
+    if (match && (canViewInternalDocs || match.scope === 'Công khai')) {
       setSelectedDoc(match);
     }
-  }, [docQueryParam, allDocuments, currentRole]);
+  }, [docQueryParam, allDocuments, canViewInternalDocs]);
 
   const pinnedDocuments = useMemo(() => {
-    const visible =
-      currentRole === 'GUEST'
-        ? allDocuments.filter((d) => d.scope === 'Công khai')
-        : allDocuments;
+    const visible = !canViewInternalDocs
+      ? allDocuments.filter((d) => d.scope === 'Công khai')
+      : allDocuments;
     return visible.slice(0, 3);
-  }, [allDocuments, currentRole]);
+  }, [allDocuments, canViewInternalDocs]);
 
   const existingDocNumbers = useMemo(
     () => allDocuments.map((d) => d.doc_number),
@@ -222,14 +225,17 @@ function DocumentsPageInner() {
   );
 
   const docTypes = useMemo(() => {
-    const types = Array.from(new Set(allDocuments.map((d) => d.type)));
+    const visible = !canViewInternalDocs
+      ? allDocuments.filter((d) => d.scope === 'Công khai')
+      : allDocuments;
+    const types = Array.from(new Set(visible.map((d) => d.type)));
     return ['Tất cả', ...types];
-  }, [allDocuments]);
+  }, [allDocuments, canViewInternalDocs]);
 
   const visibleDocuments = useMemo(() => {
     const q = normalizeVi(searchQuery);
     return allDocuments.filter((doc) => {
-      if (currentRole === 'GUEST' && doc.scope !== 'Công khai') return false;
+      if (!canViewInternalDocs && doc.scope !== 'Công khai') return false;
       if (scopeFilter !== 'Tất cả' && doc.scope !== scopeFilter) return false;
       if (typeFilter !== 'Tất cả' && doc.type !== typeFilter) return false;
       if (sourceFilter === 'Drive' && !doc.driveUrl) return false;
@@ -242,13 +248,12 @@ function DocumentsPageInner() {
       }
       return true;
     });
-  }, [allDocuments, currentRole, scopeFilter, typeFilter, sourceFilter, searchQuery]);
+  }, [allDocuments, canViewInternalDocs, scopeFilter, typeFilter, sourceFilter, searchQuery]);
 
   const stats = useMemo(() => {
-    const base =
-      currentRole === 'GUEST'
-        ? allDocuments.filter((d) => d.scope === 'Công khai')
-        : allDocuments;
+    const base = !canViewInternalDocs
+      ? allDocuments.filter((d) => d.scope === 'Công khai')
+      : allDocuments;
     return {
       total: base.length,
       publicCount: base.filter((d) => d.scope === 'Công khai').length,
@@ -256,7 +261,7 @@ function DocumentsPageInner() {
       driveLinked: base.filter((d) => Boolean(d.driveUrl)).length,
       customDrafted: base.filter((d) => d.source === 'nhost_custom').length,
     };
-  }, [allDocuments, currentRole]);
+  }, [allDocuments, canViewInternalDocs]);
 
   const handleCopyCitation = async (doc: UnifiedDocItem) => {
     const citation = `${doc.type} số ${doc.doc_number} ngày ${doc.date} của BCH Đoàn phường Tân Thới Hiệp: "${doc.title}"`;
@@ -271,6 +276,7 @@ function DocumentsPageInner() {
   };
 
   const handleCopyZalo = async (doc: UnifiedDocItem) => {
+    if (!canExportData) return;
     const msg = buildDocumentShareText({
       docNumber: doc.doc_number,
       docType: doc.type,
@@ -333,6 +339,10 @@ function DocumentsPageInner() {
   };
 
   const handleExportExcel = () => {
+    if (!canExportData) {
+      showToast('Tài khoản Chi đoàn / Liên đội chỉ có quyền xem văn bản công khai, không được xuất file.', 'warning');
+      return;
+    }
     const rows = visibleDocuments.map((doc, idx) => ({
       STT: idx + 1,
       'Số hiệu': doc.doc_number,
@@ -357,6 +367,10 @@ function DocumentsPageInner() {
   };
 
   const handleDownloadWord = async (doc: UnifiedDocItem) => {
+    if (!canExportData) {
+      showToast('Tài khoản Chi đoàn / Liên đội chỉ có quyền xem, không được xuất bản Word.', 'warning');
+      return;
+    }
     setDownloadingId(doc.id);
     try {
       const cr = doc.customRecord;
@@ -426,14 +440,16 @@ function DocumentsPageInner() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleExportExcel}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
-              >
-                <FileSpreadsheet className="h-4 w-4" />
-                Xuất Sổ Excel
-              </button>
+              {canExportData && (
+                <button
+                  type="button"
+                  onClick={handleExportExcel}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
+                >
+                  <FileSpreadsheet className="h-4 w-4" />
+                  Xuất Sổ Excel
+                </button>
+              )}
               {canCompose ? (
                 <button
                   type="button"
@@ -450,7 +466,11 @@ function DocumentsPageInner() {
               ) : (
                 <div className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs text-sky-100">
                   <Lock className="h-4 w-4 shrink-0 text-amber-300" />
-                  <span>Soạn mới NĐ 30/2020 chỉ mở cho BTV & Thường trực</span>
+                  <span>
+                    {canViewInternalDocs
+                      ? 'Soạn mới NĐ 30/2020 chỉ mở cho BTV & Thường trực'
+                      : 'Chế độ Chỉ xem Văn bản Công khai (Không xuất file)'}
+                  </span>
                 </div>
               )}
             </div>
@@ -473,7 +493,9 @@ function DocumentsPageInner() {
             <div className="rounded-xl bg-white/10 p-3 ring-1 ring-white/15">
               <p className="text-[11px] text-sky-100">Phạm vi</p>
               <p className="mt-0.5 text-sm font-semibold">
-                {stats.publicCount} Công khai • {stats.internalCount} Nội bộ
+                {canViewInternalDocs
+                  ? `${stats.publicCount} Công khai • ${stats.internalCount} Nội bộ`
+                  : `${stats.publicCount} Văn bản Công khai`}
               </p>
             </div>
           </div>
@@ -523,13 +545,15 @@ function DocumentsPageInner() {
                         Drive
                       </a>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => handleDownloadWord(doc)}
-                      className="rounded-lg bg-sky-50 px-2 py-1 text-[10px] font-semibold text-[#0056A3] hover:bg-[#0056A3] hover:text-white"
-                    >
-                      .docx
-                    </button>
+                    {canExportData && (
+                      <button
+                        type="button"
+                        onClick={() => handleDownloadWord(doc)}
+                        className="rounded-lg bg-sky-50 px-2 py-1 text-[10px] font-semibold text-[#0056A3] hover:bg-[#0056A3] hover:text-white"
+                      >
+                        .docx
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -552,7 +576,7 @@ function DocumentsPageInner() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {currentRole !== 'GUEST' && (
+              {canViewInternalDocs && (
                 <div className="flex items-center rounded-xl bg-gray-100 p-1">
                   {(['Tất cả', 'Công khai', 'Nội bộ'] as const).map((sc) => (
                     <button
@@ -669,14 +693,16 @@ function DocumentsPageInner() {
                       className="flex flex-wrap items-center gap-2 pt-1"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <button
-                        type="button"
-                        onClick={() => handleCopyZalo(doc)}
-                        className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-[11px] font-semibold text-gray-700"
-                      >
-                        <MessageSquare className="h-3 w-3" />
-                        Zalo
-                      </button>
+                      {canExportData && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopyZalo(doc)}
+                          className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-[11px] font-semibold text-gray-700"
+                        >
+                          <MessageSquare className="h-3 w-3" />
+                          Zalo
+                        </button>
+                      )}
                       {doc.driveUrl && (
                         <a
                           href={doc.driveUrl}
@@ -688,15 +714,17 @@ function DocumentsPageInner() {
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       )}
-                      <button
-                        type="button"
-                        disabled={downloadingId === doc.id}
-                        onClick={() => handleDownloadWord(doc)}
-                        className="inline-flex min-h-[34px] items-center gap-1 rounded-lg bg-sky-50 border border-sky-200 px-2.5 text-[11px] font-semibold text-[#0056A3]"
-                      >
-                        <FileDown className="h-3 w-3" />
-                        Tải .docx
-                      </button>
+                      {canExportData && (
+                        <button
+                          type="button"
+                          disabled={downloadingId === doc.id}
+                          onClick={() => handleDownloadWord(doc)}
+                          className="inline-flex min-h-[34px] items-center gap-1 rounded-lg bg-sky-50 border border-sky-200 px-2.5 text-[11px] font-semibold text-[#0056A3]"
+                        >
+                          <FileDown className="h-3 w-3" />
+                          Tải .docx
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -770,15 +798,17 @@ function DocumentsPageInner() {
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleCopyZalo(doc)}
-                              title="Chép thông báo gửi nhóm Zalo"
-                              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-gray-600 hover:border-sky-300 hover:text-[#0056A3]"
-                            >
-                              <MessageSquare className="h-3 w-3" />
-                              Zalo
-                            </button>
+                            {canExportData && (
+                              <button
+                                type="button"
+                                onClick={() => handleCopyZalo(doc)}
+                                title="Chép thông báo gửi nhóm Zalo"
+                                className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-gray-600 hover:border-sky-300 hover:text-[#0056A3]"
+                              >
+                                <MessageSquare className="h-3 w-3" />
+                                Zalo
+                              </button>
+                            )}
                             {doc.driveUrl && (
                               <a
                                 href={doc.driveUrl}
@@ -790,15 +820,17 @@ function DocumentsPageInner() {
                                 <ExternalLink className="h-3 w-3" />
                               </a>
                             )}
-                            <button
-                              type="button"
-                              disabled={downloadingId === doc.id}
-                              onClick={() => handleDownloadWord(doc)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1.5 text-[11px] font-semibold text-[#0056A3] hover:bg-[#0056A3] hover:text-white transition-colors"
-                            >
-                              <FileDown className="h-3 w-3" />
-                              .docx
-                            </button>
+                            {canExportData && (
+                              <button
+                                type="button"
+                                disabled={downloadingId === doc.id}
+                                onClick={() => handleDownloadWord(doc)}
+                                className="inline-flex items-center gap-1 rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1.5 text-[11px] font-semibold text-[#0056A3] hover:bg-[#0056A3] hover:text-white transition-colors"
+                              >
+                                <FileDown className="h-3 w-3" />
+                                .docx
+                              </button>
+                            )}
                           </div>
                         </td>
                       </tr>
@@ -1033,14 +1065,16 @@ function DocumentsPageInner() {
                     Mở trên Google Drive
                   </a>
                 )}
-                <button
-                  type="button"
-                  onClick={() => handleDownloadWord(selectedDoc)}
-                  className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0056A3] px-3 text-xs font-semibold text-white hover:bg-[#004482]"
-                >
-                  <FileDown className="h-4 w-4" />
-                  Tải bản Word (.docx) + QR
-                </button>
+                {canExportData && (
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadWord(selectedDoc)}
+                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0056A3] px-3 text-xs font-semibold text-white hover:bg-[#004482]"
+                  >
+                    <FileDown className="h-4 w-4" />
+                    Tải bản Word (.docx) + QR
+                  </button>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -1057,14 +1091,16 @@ function DocumentsPageInner() {
                     )}
                     Copy trích dẫn
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyZalo(selectedDoc)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-2.5 py-1.5 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5" />
-                    Copy tin Zalo
-                  </button>
+                  {canExportData && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopyZalo(selectedDoc)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-2.5 py-1.5 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5" />
+                      Copy tin Zalo
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleCopyDirectLink(selectedDoc)}
