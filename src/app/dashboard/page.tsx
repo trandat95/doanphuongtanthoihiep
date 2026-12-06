@@ -39,18 +39,19 @@ import { useM4Store } from '@/store/m4Store';
 import { useM5Store } from '@/store/m5Store';
 
 export default function DashboardPage() {
-  const { user } = useAuthStore();
-  const tasks = useM4Store((s) => s.tasks);
-  const submissions = useM4Store((s) => s.submissions);
-  const gallery = useM4Store((s) => s.gallery);
-  const socialPosts = useM4Store((s) => s.socialPosts);
+  const rawUser = useAuthStore((s) => s.user);
+  const rawTasks = useM4Store((s) => s.tasks);
+  const rawSubmissions = useM4Store((s) => s.submissions);
+  const rawGallery = useM4Store((s) => s.gallery);
+  const rawSocialPosts = useM4Store((s) => s.socialPosts);
   const hydrateM4 = useM4Store((s) => s.hydrateFromNhost);
 
-  const m5Events = useM5Store((s) => s.events);
-  const emulationRecords = useM5Store((s) => s.emulationRecords);
-  const awards = useM5Store((s) => s.awards);
+  const rawM5Events = useM5Store((s) => s.events);
+  const rawEmulationRecords = useM5Store((s) => s.emulationRecords);
+  const rawAwards = useM5Store((s) => s.awards);
   const hydrateM5 = useM5Store((s) => s.hydrateFromNhost);
 
+  const [mounted, setMounted] = useState(false);
   const [awardsModal, setAwardsModal] = useState<{
     open: boolean;
     tab: 'thanh_doan' | 'ngttb';
@@ -58,9 +59,19 @@ export default function DashboardPage() {
   const [createActivityOpen, setCreateActivityOpen] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     void hydrateM4();
     void hydrateM5();
   }, [hydrateM4, hydrateM5]);
+
+  const user = mounted ? rawUser : null;
+  const tasks = mounted ? rawTasks : [];
+  const submissions = mounted ? rawSubmissions : [];
+  const gallery = mounted ? rawGallery : [];
+  const socialPosts = mounted ? rawSocialPosts : [];
+  const m5Events = mounted ? rawM5Events : [];
+  const emulationRecords = mounted ? rawEmulationRecords : [];
+  const awards = mounted ? rawAwards : [];
 
   const currentRole = user?.role ?? 'GUEST';
   const isGuest = currentRole === 'GUEST';

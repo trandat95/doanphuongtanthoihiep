@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   BarChart,
@@ -41,8 +41,16 @@ export default function AttendanceTracker2026({
   isLeaderView,
   isDirectOps,
 }: AttendanceTrackerProps) {
-  const submissions = useM4Store((s) => s.submissions);
-  const events = useM5Store((s) => s.events);
+  const rawSubmissions = useM4Store((s) => s.submissions);
+  const rawEvents = useM5Store((s) => s.events);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const submissions = mounted ? rawSubmissions : [];
+  const events = mounted ? rawEvents : [];
 
   const [viewTab, setViewTab] = useState<ViewTab>('units55');
   const [blockFilter, setBlockFilter] = useState<BlockFilter>('ALL');

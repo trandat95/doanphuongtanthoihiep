@@ -55,6 +55,15 @@ export interface BchMember {
   email: string;
 }
 
+export interface DeepProfile2026 {
+  achievements: string[];
+  gaps: string[];
+  next_month_plan: string;
+  proof_links: string[];
+  suggestions?: string;
+  audit_updated_at: string;
+}
+
 export interface KhuPhoBranch {
   kp_number: number;
   code: string;
@@ -104,6 +113,7 @@ export interface KhuPhoBranch {
   };
   tntt_2026_nominees?: string[];
   nhcsxh_group?: string;
+  deep_profile_2026?: DeepProfile2026;
 }
 
 export interface SchoolYouthUnion {
@@ -131,6 +141,7 @@ export interface SchoolYouthUnion {
     recent_attendees: string[];
   };
   tntt_2026_nominees?: string[];
+  deep_profile_2026?: DeepProfile2026;
 }
 
 export interface HcsnUnit {
@@ -162,6 +173,7 @@ export interface HcsnUnit {
     recent_attendees: string[];
   };
   tntt_2026_nominees?: string[];
+  deep_profile_2026?: DeepProfile2026;
 }
 
 export interface UnionMember {

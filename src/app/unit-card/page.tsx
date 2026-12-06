@@ -53,6 +53,7 @@ function UnitCardInner() {
         tnttNominees: kp.tntt_2026_nominees,
         nhcsxhGroup: kp.nhcsxh_group,
         attendanceSummary: kp.attendance_summary_2026,
+        deepProfile: kp.deep_profile_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -76,6 +77,7 @@ function UnitCardInner() {
         tnttNominees: sch.tntt_2026_nominees,
         nhcsxhGroup: undefined as string | undefined,
         attendanceSummary: sch.attendance_summary_2026,
+        deepProfile: sch.deep_profile_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -101,6 +103,7 @@ function UnitCardInner() {
         tnttNominees: hcsn.tntt_2026_nominees,
         nhcsxhGroup: undefined as string | undefined,
         attendanceSummary: hcsn.attendance_summary_2026,
+        deepProfile: hcsn.deep_profile_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -122,6 +125,7 @@ function UnitCardInner() {
         tnttNominees: undefined as string[] | undefined,
         nhcsxhGroup: undefined as string | undefined,
         attendanceSummary: undefined,
+        deepProfile: undefined,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -142,6 +146,7 @@ function UnitCardInner() {
         tnttNominees: undefined as string[] | undefined,
         nhcsxhGroup: undefined as string | undefined,
         attendanceSummary: undefined,
+        deepProfile: undefined,
         avatarOverride: undefined,
       };
     }
@@ -225,13 +230,13 @@ function UnitCardInner() {
           </div>
 
           <div className="px-4 sm:px-6 pb-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 sm:-mt-14">
-              <div className="flex flex-col sm:flex-row sm:items-end gap-4 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2 sm:pt-3">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-4 min-w-0">
                 <button
                   type="button"
                   onClick={() => setAvatarLightboxOpen(true)}
                   title="Bấm để phóng to ảnh đại diện"
-                  className="shrink-0 rounded-full ring-4 ring-white bg-white shadow-lg w-fit hover:scale-105 transition-transform focus:outline-none"
+                  className="-mt-14 sm:-mt-16 shrink-0 rounded-full ring-4 ring-white bg-white shadow-lg w-fit hover:scale-105 transition-transform focus:outline-none"
                 >
                   <AvatarBadge
                     name={unitInfo.secretary}
@@ -412,8 +417,102 @@ function UnitCardInner() {
             </div>
           </aside>
 
-          {/* Right Facebook-style Timeline Column */}
-          <main className="lg:col-span-7">
+          {/* Right Facebook-style Timeline Column + Deep Evaluation */}
+          <main className="lg:col-span-7 space-y-5">
+            {unitInfo.deepProfile && (
+              <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                  <div>
+                    <h2 className="text-sm sm:text-base font-extrabold text-gray-900">
+                      Hồ sơ Chuyên sâu Năm 2026: Làm được &amp; Tồn tại
+                    </h2>
+                    <p className="text-[11px] text-gray-500">
+                      Tổng hợp từ Báo cáo cơ sở, Điểm danh giao ban, Khảo sát CĐS &amp; Hồ sơ Thi đua 2026
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-[10px] font-bold text-[#0056A3]">
+                    {unitInfo.deepProfile.achievements.length} đạt • {unitInfo.deepProfile.gaps.length} lưu ý
+                  </span>
+                </div>
+
+                {/* Đã làm được */}
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-2">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                    ✓ Những nội dung đã làm được
+                  </h3>
+                  <ul className="space-y-1.5 text-xs text-gray-800">
+                    {unitInfo.deepProfile.achievements.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Chưa làm được / Tồn tại / Khó khăn */}
+                <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 space-y-2">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                    ⚠ Những mặt chưa làm được, tồn tại &amp; khó khăn thực tế
+                  </h3>
+                  <ul className="space-y-1.5 text-xs text-gray-800">
+                    {unitInfo.deepProfile.gaps.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Phương hướng & Link minh chứng gốc */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="rounded-xl border border-sky-100 bg-sky-50/60 p-3 space-y-1">
+                    <p className="font-bold text-[#0056A3]">Phương hướng Tháng 12/2026 &amp; Đầu 2027</p>
+                    <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+                      {unitInfo.deepProfile.next_month_plan}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 space-y-1.5">
+                    <p className="font-bold text-gray-800">
+                      Link minh chứng gốc ({unitInfo.deepProfile.proof_links.length})
+                    </p>
+                    {unitInfo.deepProfile.proof_links.length > 0 ? (
+                      <div className="flex flex-col gap-1">
+                        {unitInfo.deepProfile.proof_links.slice(0, 5).map((url, idx) => {
+                          let host = 'facebook.com';
+                          try {
+                            host = new URL(url).hostname;
+                          } catch {}
+                          return (
+                            <a
+                              key={idx}
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0056A3] hover:underline truncate"
+                            >
+                              <ExternalLink className="h-3 w-3 shrink-0" />
+                              <span className="truncate">Minh chứng #{idx + 1} ({host})</span>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-gray-500">
+                        Chưa đính kèm link Facebook/Drive trong báo cáo tháng 11.
+                      </p>
+                    )}
+                    {unitInfo.deepProfile.suggestions && (
+                      <p className="pt-1 border-t border-gray-200 text-[11px] text-rose-700">
+                        <strong>Kiến nghị cơ sở:</strong> {unitInfo.deepProfile.suggestions}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
+
             <UnitProfileFeed
               unitCode={unitInfo.code}
               unitName={unitInfo.name}

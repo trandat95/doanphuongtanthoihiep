@@ -396,11 +396,13 @@ export default function UnitProfileFeed({
             </div>
           ) : (
             unitPosts.map((post) => {
-              const likedByMe = post.likes.some(
-                (l) => l.code.toUpperCase() === actorCode.toUpperCase()
+              const likesList = post.likes || [];
+              const commentsList = post.comments || [];
+              const likedByMe = likesList.some(
+                (l) => (l.code || '').toUpperCase() === actorCode.toUpperCase()
               );
               const canDelete =
-                isOpsManager || post.author_code.toUpperCase() === actorCode.toUpperCase();
+                isOpsManager || (post.author_code || '').toUpperCase() === actorCode.toUpperCase();
 
               return (
                 <article
@@ -453,6 +455,7 @@ export default function UnitProfileFeed({
                           <p className="text-[11px] text-gray-500">
                             {post.author_name} •{' '}
                             {new Date(post.created_at).toLocaleString('vi-VN', {
+                              timeZone: 'Asia/Ho_Chi_Minh',
                               day: '2-digit',
                               month: '2-digit',
                               year: 'numeric',
@@ -509,9 +512,9 @@ export default function UnitProfileFeed({
                   <div className="px-4 py-2 border-b border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
                     <span className="inline-flex items-center gap-1">
                       <Heart className="h-3.5 w-3.5 text-rose-500 fill-rose-500" />
-                      {post.likes.length} lượt thích
+                      {likesList.length} lượt thích
                     </span>
-                    <span>{post.comments.length} bình luận</span>
+                    <span>{commentsList.length} bình luận</span>
                   </div>
 
                   <div className="grid grid-cols-2 divide-x divide-gray-100 border-b border-gray-100">
@@ -538,7 +541,7 @@ export default function UnitProfileFeed({
 
                   {/* Comments */}
                   <div className="bg-gray-50/70 p-3.5 space-y-2.5 text-xs">
-                    {post.comments.map((cmt) => {
+                    {commentsList.map((cmt) => {
                       const cmtAvatar =
                         getUnitAvatar(cmt.authorCode, unitOverrides[cmt.authorCode]?.avatarDataUrl) ||
                         getPersonAvatar(cmt.authorName);

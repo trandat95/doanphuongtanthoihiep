@@ -424,8 +424,10 @@ export default function FeedPage() {
             </div>
           ) : (
             filteredPosts.map((post) => {
-              const likedByMe = post.likes.some(
-                (l) => l.code.toUpperCase() === actorCode.toUpperCase()
+              const likesList = post.likes || [];
+              const commentsList = post.comments || [];
+              const likedByMe = likesList.some(
+                (l) => (l.code || '').toUpperCase() === actorCode.toUpperCase()
               );
               const canDelete =
                 isOpsManager || post.author_code.toUpperCase() === actorCode.toUpperCase();
@@ -489,6 +491,7 @@ export default function FeedPage() {
                           <p className="text-[11px] text-slate-500 mt-0.5">
                             Đăng bởi <strong>{post.author_name}</strong> •{' '}
                             {new Date(post.created_at).toLocaleString('vi-VN', {
+                              timeZone: 'Asia/Ho_Chi_Minh',
                               day: '2-digit',
                               month: '2-digit',
                               hour: '2-digit',
@@ -570,18 +573,18 @@ export default function FeedPage() {
                         <Heart className="h-3 w-3 fill-current" />
                       </span>
                       <span className="truncate">
-                        {post.likes.length === 0
+                        {likesList.length === 0
                           ? 'Chưa có lượt thích'
-                          : post.likes.length <= 2
-                            ? post.likes.map((l) => l.name).join(', ')
-                            : `${post.likes
+                          : likesList.length <= 2
+                            ? likesList.map((l) => l.name || l.code).join(', ')
+                            : `${likesList
                                 .slice(0, 2)
-                                .map((l) => l.name)
-                                .join(', ')} và ${post.likes.length - 2} đơn vị khác`}
+                                .map((l) => l.name || l.code)
+                                .join(', ')} và ${likesList.length - 2} đơn vị khác`}
                       </span>
                     </div>
                     <span className="shrink-0 font-medium text-slate-500">
-                      {post.comments.length} bình luận
+                      {commentsList.length} bình luận
                     </span>
                   </div>
 

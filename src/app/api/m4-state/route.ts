@@ -350,23 +350,36 @@ export async function GET() {
       updated_at: g.updated_at,
     }));
 
-    const socialPosts: SocialPostM4[] = (data.social_posts_m4 || []).map((p) => ({
-      id: p.id,
-      author_code: p.author_code,
-      author_name: p.author_name,
-      author_unit: p.author_unit,
-      author_role: p.author_role,
-      category: (p.category as SocialPostCategory) || 'Hoạt động Chi đoàn',
-      title: p.title,
-      content: p.content,
-      image_url: p.image_url || undefined,
-      location: p.location || undefined,
-      likes: safeJsonParse<SocialPostLike[]>(p.likes_json, []),
-      comments: safeJsonParse<SocialPostComment[]>(p.comments_json, []),
-      is_pinned: Boolean(p.is_pinned),
-      created_at: p.created_at,
-      updated_at: p.updated_at,
-    }));
+    const socialPosts: SocialPostM4[] = (data.social_posts_m4 || []).map((p) => {
+      const rawLikes = safeJsonParse<Array<Record<string, unknown>>>(p.likes_json, []);
+      const likes: SocialPostLike[] = Array.isArray(rawLikes)
+        ? rawLikes
+            .map((l) => ({
+              code: String(l?.code || l?.user_code || ''),
+              name: String(l?.name || l?.user_name || 'Đoàn phường'),
+            }))
+            .filter((l) => l.code.length > 0)
+        : [];
+      const rawComments = safeJsonParse<SocialPostComment[]>(p.comments_json, []);
+      const comments = Array.isArray(rawComments) ? rawComments : [];
+      return {
+        id: p.id,
+        author_code: p.author_code,
+        author_name: p.author_name,
+        author_unit: p.author_unit,
+        author_role: p.author_role,
+        category: (p.category as SocialPostCategory) || 'Hoạt động Chi đoàn',
+        title: p.title,
+        content: p.content,
+        image_url: p.image_url || undefined,
+        location: p.location || undefined,
+        likes,
+        comments,
+        is_pinned: Boolean(p.is_pinned),
+        created_at: p.created_at,
+        updated_at: p.updated_at,
+      };
+    });
 
     return NextResponse.json({
       source: 'nhost',

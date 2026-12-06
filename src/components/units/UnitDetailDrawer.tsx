@@ -72,7 +72,7 @@ export default function UnitDetailDrawer({
 }: UnitDetailDrawerProps) {
   const { showToast } = useToastStore();
   const socialPosts = useM4Store((s) => s.socialPosts);
-  const [drawerTab, setDrawerTab] = useState<'info' | 'feed'>('info');
+  const [drawerTab, setDrawerTab] = useState<'info' | 'deep' | 'feed'>('info');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -378,7 +378,7 @@ export default function UnitDetailDrawer({
 
         {/* Drawer Profile Section Tabs */}
         {!isEditing && (
-          <div className="grid grid-cols-2 border-b border-gray-200 bg-white text-xs font-bold">
+          <div className="grid grid-cols-3 border-b border-gray-200 bg-white text-[11px] sm:text-xs font-bold">
             <button
               type="button"
               onClick={() => setDrawerTab('info')}
@@ -388,12 +388,23 @@ export default function UnitDetailDrawer({
                   : 'border-transparent text-gray-500 hover:text-gray-800'
               }`}
             >
-              Hồ sơ &amp; Nhân sự
+              Hồ sơ
+            </button>
+            <button
+              type="button"
+              onClick={() => setDrawerTab('deep')}
+              className={`py-2.5 border-b-2 transition-colors ${
+                drawerTab === 'deep'
+                  ? 'border-[#0056A3] text-[#0056A3]'
+                  : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}
+            >
+              Làm được &amp; Tồn tại
             </button>
             <button
               type="button"
               onClick={() => setDrawerTab('feed')}
-              className={`py-2.5 border-b-2 inline-flex items-center justify-center gap-1.5 transition-colors ${
+              className={`py-2.5 border-b-2 inline-flex items-center justify-center gap-1 transition-colors ${
                 drawerTab === 'feed'
                   ? 'border-[#0056A3] text-[#0056A3]'
                   : 'border-transparent text-gray-500 hover:text-gray-800'
@@ -401,7 +412,7 @@ export default function UnitDetailDrawer({
             >
               <MessageCircleHeart className="h-3.5 w-3.5 text-rose-500" />
               <span>
-                Tường Bài viết (
+                Bài viết (
                 {
                   socialPosts.filter(
                     (p) => (p.author_code || '').toUpperCase() === unitCode.toUpperCase()
@@ -415,7 +426,70 @@ export default function UnitDetailDrawer({
 
         {/* Drawer Body */}
         <div className="flex-1 space-y-5 overflow-y-auto p-5 text-xs">
-          {!isEditing && drawerTab === 'feed' ? (
+          {!isEditing && drawerTab === 'deep' ? (
+            <div className="space-y-4">
+              {unit.data.deep_profile_2026 ? (
+                <>
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-2">
+                    <p className="font-extrabold text-emerald-800 uppercase text-[11px]">
+                      ✓ Đã làm được ({unit.data.deep_profile_2026.achievements.length} nội dung)
+                    </p>
+                    <ul className="space-y-1.5 text-gray-800">
+                      {unit.data.deep_profile_2026.achievements.map((a, i) => (
+                        <li key={i} className="flex items-start gap-2 leading-relaxed">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
+                          <span>{a}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-2">
+                    <p className="font-extrabold text-amber-900 uppercase text-[11px]">
+                      ⚠ Chưa làm được / Tồn tại &amp; Khó khăn ({unit.data.deep_profile_2026.gaps.length})
+                    </p>
+                    <ul className="space-y-1.5 text-gray-800">
+                      {unit.data.deep_profile_2026.gaps.map((g, i) => (
+                        <li key={i} className="flex items-start gap-2 leading-relaxed">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
+                          <span>{g}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 space-y-1.5">
+                    <p className="font-bold text-[#0056A3]">Kế hoạch Tháng 12/2026 &amp; Đầu 2027</p>
+                    <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+                      {unit.data.deep_profile_2026.next_month_plan}
+                    </p>
+                  </div>
+
+                  {unit.data.deep_profile_2026.proof_links.length > 0 && (
+                    <div className="rounded-xl border border-gray-200 bg-gray-50 p-3.5 space-y-1.5">
+                      <p className="font-bold text-gray-800">Link minh chứng thực tế</p>
+                      <div className="flex flex-col gap-1">
+                        {unit.data.deep_profile_2026.proof_links.map((url, idx) => (
+                          <a
+                            key={idx}
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0056A3] hover:underline truncate"
+                          >
+                            <ExternalLink className="h-3 w-3 shrink-0" />
+                            <span className="truncate">{url}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <p className="text-gray-500">Chưa có hồ sơ đánh giá chuyên sâu cho đơn vị này.</p>
+              )}
+            </div>
+          ) : !isEditing && drawerTab === 'feed' ? (
             <UnitProfileFeed
               unitCode={unitCode}
               unitName={unit.data.name}

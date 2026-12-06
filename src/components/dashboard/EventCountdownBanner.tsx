@@ -58,9 +58,11 @@ function pad2(n: number) {
 
 export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean }) {
   const m5Events = useM5Store((s) => s.events);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [mounted, setMounted] = useState(false);
+  const [nowMs, setNowMs] = useState<number>(1796520000000);
 
   useEffect(() => {
+    setMounted(true);
     setNowMs(Date.now());
     const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(timer);
@@ -76,6 +78,7 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
       if (!ms) continue;
       const dt = new Date(ms);
       const dateStr = dt.toLocaleString('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
         hour: '2-digit',
         minute: '2-digit',
         day: '2-digit',
@@ -125,6 +128,7 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
           targetMs: ms,
           dateLabel: m5.event_date.includes('T')
             ? dt.toLocaleString('vi-VN', {
+                timeZone: 'Asia/Ho_Chi_Minh',
                 hour: '2-digit',
                 minute: '2-digit',
                 day: '2-digit',
@@ -132,6 +136,7 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
                 year: 'numeric',
               })
             : dt.toLocaleDateString('vi-VN', {
+                timeZone: 'Asia/Ho_Chi_Minh',
                 day: '2-digit',
                 month: '2-digit',
                 year: 'numeric',
@@ -203,10 +208,10 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
             ) : (
               <div className="grid grid-cols-4 gap-2 sm:gap-2.5 max-w-sm">
                 {[
-                  { label: 'Ngày', val: pad2(cd.days) },
-                  { label: 'Giờ', val: pad2(cd.hours) },
-                  { label: 'Phút', val: pad2(cd.minutes) },
-                  { label: 'Giây', val: pad2(cd.seconds) },
+                  { label: 'Ngày', val: mounted ? pad2(cd.days) : '--' },
+                  { label: 'Giờ', val: mounted ? pad2(cd.hours) : '--' },
+                  { label: 'Phút', val: mounted ? pad2(cd.minutes) : '--' },
+                  { label: 'Giây', val: mounted ? pad2(cd.seconds) : '--' },
                 ].map((box) => (
                   <div
                     key={box.label}
