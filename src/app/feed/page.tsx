@@ -206,8 +206,16 @@ export default function FeedPage() {
                 Mạng xã hội Tuổi trẻ Tân Thới Hiệp
               </h2>
               <p className="text-xs sm:text-sm text-sky-100 mt-1">
-                Nơi các Chi đoàn đăng tải tin hoạt động, mô hình hay, hình ảnh thiện nguyện — cùng giao lưu, thả tim và bình luận động viên lẫn nhau.
+                Nơi các Chi đoàn đăng tải tin hoạt động, mô hình hay, hình ảnh thiện nguyện — bấm vào tên Chi đoàn để xem Trang cá nhân &amp; Nhật ký hoạt động của đơn vị đó.
               </p>
+              {canInteract && actorCode !== 'GUEST' && (
+                <Link
+                  href={`/unit-card?code=${encodeURIComponent(actorCode)}`}
+                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-white/20 hover:bg-white/30 px-3 py-1.5 text-xs font-bold text-white transition-colors"
+                >
+                  Trang cá nhân Chi đoàn của tôi →
+                </Link>
+              )}
             </div>
             <div className="grid grid-cols-3 gap-2 shrink-0 text-center">
               <div className="rounded-xl bg-white/15 px-3 py-2">
@@ -421,14 +429,21 @@ export default function FeedPage() {
                   <div className="p-4 sm:p-5 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0056A3] to-[#0284C7] text-xs font-bold text-white">
+                        <Link
+                          href={`/unit-card?code=${encodeURIComponent(post.author_code)}`}
+                          title={`Xem trang cá nhân ${post.author_unit}`}
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0056A3] to-[#0284C7] text-xs font-bold text-white hover:ring-2 hover:ring-[#0056A3]/40 transition-all"
+                        >
                           {getInitials(post.author_unit)}
-                        </div>
+                        </Link>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-sm font-bold text-slate-900 truncate">
+                            <Link
+                              href={`/unit-card?code=${encodeURIComponent(post.author_code)}`}
+                              className="text-sm font-bold text-slate-900 hover:text-[#0056A3] hover:underline truncate"
+                            >
                               {post.author_unit}
-                            </span>
+                            </Link>
                             {post.is_pinned && (
                               <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
                                 <Pin className="h-2.5 w-2.5" />
@@ -576,9 +591,18 @@ export default function FeedPage() {
                             </div>
                             <div className="flex-1 rounded-2xl bg-white border border-slate-200/80 px-3.5 py-2 text-xs">
                               <div className="flex flex-wrap items-center justify-between gap-1">
-                                <span className="font-bold text-slate-900">
-                                  {cmt.authorName}
-                                </span>
+                                {cmt.authorCode && cmt.authorCode !== 'GUEST' ? (
+                                  <Link
+                                    href={`/unit-card?code=${encodeURIComponent(cmt.authorCode)}`}
+                                    className="font-bold text-[#0056A3] hover:underline"
+                                  >
+                                    {cmt.authorName}
+                                  </Link>
+                                ) : (
+                                  <span className="font-bold text-slate-900">
+                                    {cmt.authorName}
+                                  </span>
+                                )}
                                 <span className="text-[10px] text-slate-400">
                                   {new Date(cmt.createdAt).toLocaleString('vi-VN', {
                                     day: '2-digit',

@@ -174,6 +174,15 @@ export default function DashboardPage() {
                 </Link>
               </>
             )}
+            {isUnitUser && unitCode && (
+              <Link
+                href={`/unit-card?code=${encodeURIComponent(unitCode)}`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#004480]"
+              >
+                <Users className="h-3.5 w-3.5" />
+                Trang cá nhân CĐ
+              </Link>
+            )}
             <Link
               href="/feed"
               className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50"
@@ -368,7 +377,7 @@ export default function DashboardPage() {
                 {latestPosts.map((post) => (
                   <Link
                     key={post.id}
-                    href="/feed"
+                    href={`/unit-card?code=${encodeURIComponent(post.author_code)}`}
                     className="block rounded-xl border border-gray-100 bg-gray-50/70 p-3 hover:border-sky-200 hover:bg-sky-50/40 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">

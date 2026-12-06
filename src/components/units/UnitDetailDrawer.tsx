@@ -21,10 +21,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Upload,
+  MessageCircleHeart,
+  ExternalLink,
 } from 'lucide-react';
 import UnitQrModal from '@/components/units/UnitQrModal';
+import UnitProfileFeed from '@/components/units/UnitProfileFeed';
 import AvatarBadge from '@/components/common/AvatarBadge';
 import { getUnitAvatar } from '@/lib/avatars';
+import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
 import type {
   HcsnUnit,
@@ -67,6 +71,8 @@ export default function UnitDetailDrawer({
   positionLabel,
 }: UnitDetailDrawerProps) {
   const { showToast } = useToastStore();
+  const socialPosts = useM4Store((s) => s.socialPosts);
+  const [drawerTab, setDrawerTab] = useState<'info' | 'feed'>('info');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -106,6 +112,7 @@ export default function UnitDetailDrawer({
     if (!unit) {
       setIsEditing(false);
       setQrOpen(false);
+      setDrawerTab('info');
       return;
     }
     const baseSec =
@@ -332,7 +339,14 @@ export default function UnitDetailDrawer({
               : 'Hồ sơ Chi đoàn • Thẻ QR điện tử'}
           </span>
           {!isEditing && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Link
+                href={`/unit-card?code=${encodeURIComponent(unitCode)}`}
+                className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-white px-2.5 py-1.5 font-semibold text-[#0056A3] hover:bg-sky-50"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>Trang cá nhân</span>
+              </Link>
               <Link
                 href={`/map?unit=${encodeURIComponent(unitCode)}`}
                 className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 font-semibold text-[#0056A3] hover:bg-sky-100"
@@ -346,7 +360,7 @@ export default function UnitDetailDrawer({
                 className="inline-flex items-center gap-1 rounded-lg border border-[#0056A3]/30 bg-white px-2.5 py-1.5 font-semibold text-[#0056A3] hover:bg-sky-50"
               >
                 <QrCode className="h-3.5 w-3.5" />
-                <span>Tạo mã QR Chi đoàn</span>
+                <span>Mã QR</span>
               </button>
               {canEditUnit && (
                 <button
@@ -362,9 +376,53 @@ export default function UnitDetailDrawer({
           )}
         </div>
 
+        {/* Drawer Profile Section Tabs */}
+        {!isEditing && (
+          <div className="grid grid-cols-2 border-b border-gray-200 bg-white text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => setDrawerTab('info')}
+              className={`py-2.5 border-b-2 transition-colors ${
+                drawerTab === 'info'
+                  ? 'border-[#0056A3] text-[#0056A3]'
+                  : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}
+            >
+              Hồ sơ &amp; Nhân sự
+            </button>
+            <button
+              type="button"
+              onClick={() => setDrawerTab('feed')}
+              className={`py-2.5 border-b-2 inline-flex items-center justify-center gap-1.5 transition-colors ${
+                drawerTab === 'feed'
+                  ? 'border-[#0056A3] text-[#0056A3]'
+                  : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}
+            >
+              <MessageCircleHeart className="h-3.5 w-3.5 text-rose-500" />
+              <span>
+                Tường Bài viết (
+                {
+                  socialPosts.filter(
+                    (p) => (p.author_code || '').toUpperCase() === unitCode.toUpperCase()
+                  ).length
+                }
+                )
+              </span>
+            </button>
+          </div>
+        )}
+
         {/* Drawer Body */}
         <div className="flex-1 space-y-5 overflow-y-auto p-5 text-xs">
-          {isEditing ? (
+          {!isEditing && drawerTab === 'feed' ? (
+            <UnitProfileFeed
+              unitCode={unitCode}
+              unitName={unit.data.name}
+              unitAvatar={getUnitAvatar(unitCode, override?.avatarDataUrl)}
+              compact
+            />
+          ) : isEditing ? (
             <form onSubmit={handleSave} className="space-y-3.5">
               <div className="flex items-center gap-3 rounded-xl border border-sky-100 bg-sky-50/60 p-3">
                 <AvatarBadge

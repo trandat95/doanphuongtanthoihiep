@@ -16,12 +16,15 @@ import {
 import { db } from '@/lib/database';
 import { getUnitAvatar } from '@/lib/avatars';
 import AvatarBadge from '@/components/common/AvatarBadge';
+import UnitProfileFeed from '@/components/units/UnitProfileFeed';
+import { useM4Store } from '@/store/m4Store';
 import { useUnitsStore } from '@/store/unitsStore';
 
 function UnitCardInner() {
   const searchParams = useSearchParams();
   const code = (searchParams.get('code') ?? 'TTH.CD.KP01').toUpperCase();
   const { unitOverrides, hydrateFromNhost } = useUnitsStore();
+  const socialPosts = useM4Store((s) => s.socialPosts);
 
   useEffect(() => {
     void hydrateFromNhost();
@@ -94,8 +97,28 @@ function UnitCardInner() {
         avatarOverride: ov?.avatarDataUrl,
       };
     }
+    if (code === 'TTH.BTV' || code.startsWith('BTV') || code === 'TTH.PBT.DU') {
+      return {
+        kind: 'HCSN' as const,
+        code,
+        name: 'Ban Chấp hành / Ban Thường vụ Đoàn phường Tân Thới Hiệp',
+        orgLabel: 'Cơ quan Thường trực Điều hành Đoàn phường',
+        members: db.metadata.administrative_context.total_union_members,
+        secretary: 'Phạm Hữu Lộc (Bí thư Đoàn phường)',
+        phone: '0938603982',
+        meetingTime: 'Điều hành thường xuyên 55 cơ sở Đoàn – Đội',
+        meetingLocation: db.metadata.address,
+        avatarOverride: undefined,
+      };
+    }
     return null;
   }, [code, unitOverrides]);
+
+  const unitPostCount = useMemo(
+    () =>
+      socialPosts.filter((p) => (p.author_code || '').toUpperCase() === code).length,
+    [socialPosts, code]
+  );
 
   if (!unitInfo) {
     return (
@@ -118,143 +141,189 @@ function UnitCardInner() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#004A8F] via-[#0056A3] to-[#0284C7] p-4 sm:p-8 flex items-center justify-center">
-      <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
-        {/* Header Card */}
-        <div className="bg-gradient-to-r from-[#0056A3] to-[#0070D2] p-6 text-white text-center">
-          <div className="flex items-center justify-center gap-3">
-            <img
-              src="/images/logo-tth.webp"
-              alt="Phường Tân Thới Hiệp"
-              className="h-12 w-12 rounded-full bg-white p-1 object-contain shadow-md"
-            />
-            <img
-              src={unitInfo.kind === 'LD' ? '/images/logo-doi.webp' : '/images/logo-doan.webp'}
-              alt="Huy hiệu tổ chức"
-              className="h-12 w-12 rounded-full bg-white p-1 object-contain shadow-md"
-            />
-          </div>
-          <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-sky-100">
-            {db.metadata.organization}
-          </p>
-          <h1 className="mt-1 text-xl font-extrabold">{unitInfo.name}</h1>
-          <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
-            <span>{unitInfo.code}</span>
-            <span>•</span>
-            <span>{unitInfo.orgLabel}</span>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="p-6 space-y-4 text-xs">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-sky-100 bg-sky-50 p-3.5">
-              <p className="text-[11px] text-gray-500 flex items-center gap-1">
-                <Users className="h-3.5 w-3.5 text-[#0056A3]" />
-                <span>{unitInfo.kind === 'LD' ? 'Đội viên' : 'Quân số Đoàn viên'}</span>
-              </p>
-              <p className="mt-1 text-lg font-extrabold text-gray-900">
-                {unitInfo.members.toLocaleString('vi-VN')}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-3.5">
-              <p className="text-[11px] text-gray-500 flex items-center gap-1">
-                <Building2 className="h-3.5 w-3.5 text-emerald-700" />
-                <span>Trạng thái</span>
-              </p>
-              <p className="mt-1 text-sm font-bold text-emerald-700 flex items-center gap-1">
-                <CheckCircle2 className="h-4 w-4" />
-                <span>Đang hoạt động</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-gray-200 p-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <AvatarBadge
-                name={unitInfo.secretary}
-                src={getUnitAvatar(unitInfo.code, unitInfo.avatarOverride)}
-                size="lg"
-              />
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase text-gray-400">
-                  Bí thư / Người phụ trách liên hệ
-                </p>
-                <p className="mt-0.5 text-base font-bold text-gray-900 truncate">
-                  {unitInfo.secretary}
-                </p>
-              </div>
-            </div>
-
-            {unitInfo.phone && (
-              <a
-                href={`tel:${unitInfo.phone}`}
-                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0056A3] px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#0070D2]"
-              >
-                <Phone className="h-4 w-4" />
-                <span>Gọi ngay Bí thư: {unitInfo.phone}</span>
-              </a>
-            )}
-
-            <div className="space-y-1.5 border-t border-gray-100 pt-3 text-gray-600">
-              <p className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-[#0056A3] mt-0.5" />
-                <span>
-                  <strong className="text-gray-800">Địa điểm sinh hoạt:</strong>{' '}
-                  {unitInfo.meetingLocation}
-                </span>
-              </p>
-              <p className="flex items-start gap-2">
-                <Calendar className="h-4 w-4 shrink-0 text-[#0056A3] mt-0.5" />
-                <span>
-                  <strong className="text-gray-800">Mốc Đại hội / Sinh hoạt:</strong>{' '}
-                  {unitInfo.meetingTime}
-                </span>
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-sky-100 bg-sky-50/70 p-4 space-y-1.5 text-gray-700">
-            <p className="font-bold text-[#0056A3]">
-              Hướng dẫn Thanh niên chuyển sinh hoạt về đơn vị:
-            </p>
-            <p>
-              1. Mở ứng dụng <strong>Thanh niên Việt Nam</strong> → chọn <em>Thông tin đoàn viên</em> → chọn chuyển về <strong>{unitInfo.name}</strong>.
-            </p>
-            <p>
-              2. Liên hệ trực tiếp Bí thư qua SĐT ở trên để ký xác nhận <strong>Sổ Đoàn viên giấy</strong>.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+    <div className="min-h-screen bg-slate-100 pb-10">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur px-4 py-2.5">
+        <div className="mx-auto max-w-5xl flex items-center justify-between gap-2 text-xs">
+          <Link
+            href="/feed"
+            className="inline-flex items-center gap-1.5 font-bold text-[#0056A3] hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Mạng xã hội Chi đoàn</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/units"
+              className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 font-semibold text-gray-700 hover:bg-gray-100"
+            >
+              Danh sách 55 Đơn vị
+            </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0056A3] hover:underline"
+              className="rounded-lg bg-[#0056A3] px-3 py-1.5 font-bold text-white hover:bg-[#004480]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Cổng thông tin Đoàn phường</span>
+              Trang chủ
             </Link>
-            <div className="flex items-center gap-3">
-              <Link
-                href={`/map?unit=${encodeURIComponent(unitInfo.code)}`}
-                className="inline-flex items-center gap-1 font-semibold text-[#0056A3] hover:underline"
-              >
-                <MapPin className="h-3.5 w-3.5" />
-                <span>Bản đồ số</span>
-              </Link>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-5xl px-3 sm:px-6 pt-4 space-y-5">
+        {/* Facebook-Style Cover & Profile Header */}
+        <section className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+          <div className="relative h-36 sm:h-48 bg-gradient-to-r from-[#004480] via-[#0056A3] to-[#0284C7] p-4 sm:p-6 flex items-start justify-between">
+            <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-sky-100 backdrop-blur-xs">
+              {db.metadata.organization}
+            </span>
+            <div className="flex items-center gap-2">
+              <img
+                src="/images/logo-tth.webp"
+                alt="Phường Tân Thới Hiệp"
+                className="h-10 w-10 rounded-full bg-white p-0.5 object-contain shadow"
+              />
+              <img
+                src={unitInfo.kind === 'LD' ? '/images/logo-doi.webp' : '/images/logo-doan.webp'}
+                alt="Huy hiệu tổ chức"
+                className="h-10 w-10 rounded-full bg-white p-0.5 object-contain shadow"
+              />
+            </div>
+          </div>
+
+          <div className="px-4 sm:px-6 pb-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-10 sm:-mt-12">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-3.5 min-w-0">
+                <div className="shrink-0 rounded-full ring-4 ring-white bg-white shadow-md w-fit">
+                  <AvatarBadge
+                    name={unitInfo.secretary}
+                    src={getUnitAvatar(unitInfo.code, unitInfo.avatarOverride)}
+                    size="lg"
+                  />
+                </div>
+                <div className="min-w-0 pt-1">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 leading-tight">
+                    {unitInfo.name}
+                  </h1>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-gray-600">
+                    <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 font-bold text-[#0056A3]">
+                      {unitInfo.code}
+                    </span>
+                    <span>•</span>
+                    <span className="font-medium">{unitInfo.orgLabel}</span>
+                    <span>•</span>
+                    <span className="font-bold text-gray-800">
+                      {unitPostCount} bài viết đã đăng
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {unitInfo.phone && (
+                  <a
+                    href={`tel:${unitInfo.phone}`}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#0056A3] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#004480]"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>Gọi: {unitInfo.phone}</span>
+                  </a>
+                )}
+                <Link
+                  href={`/map?unit=${encodeURIComponent(unitInfo.code)}`}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-[#0056A3]" />
+                  <span>Xem Bản đồ</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Two-column Profile Layout: Left Intro / Right Timeline Feed */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Left Intro Column */}
+          <aside className="lg:col-span-5 space-y-4 text-xs lg:sticky lg:top-16">
+            <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-2xs space-y-4">
+              <h2 className="text-sm font-extrabold text-gray-900 uppercase tracking-wider">
+                Giới thiệu Đơn vị
+              </h2>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-sky-100 bg-sky-50 p-3">
+                  <p className="text-[11px] text-gray-500 flex items-center gap-1">
+                    <Users className="h-3.5 w-3.5 text-[#0056A3]" />
+                    <span>{unitInfo.kind === 'LD' ? 'Đội viên' : 'Quân số ĐV'}</span>
+                  </p>
+                  <p className="mt-1 text-lg font-extrabold text-gray-900">
+                    {unitInfo.members.toLocaleString('vi-VN')}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-3">
+                  <p className="text-[11px] text-gray-500 flex items-center gap-1">
+                    <Building2 className="h-3.5 w-3.5 text-emerald-700" />
+                    <span>Trạng thái</span>
+                  </p>
+                  <p className="mt-1 text-xs sm:text-sm font-bold text-emerald-700 flex items-center gap-1">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <span>Đang hoạt động</span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2 border-t border-gray-100 pt-3 text-gray-600">
+                <p>
+                  <strong className="text-gray-800">Phụ trách / Bí thư:</strong>{' '}
+                  {unitInfo.secretary}
+                </p>
+                <p className="flex items-start gap-2">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#0056A3] mt-0.5" />
+                  <span>
+                    <strong className="text-gray-800">Địa điểm sinh hoạt:</strong>{' '}
+                    {unitInfo.meetingLocation}
+                  </span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <Calendar className="h-4 w-4 shrink-0 text-[#0056A3] mt-0.5" />
+                  <span>
+                    <strong className="text-gray-800">Mốc Đại hội / Sinh hoạt:</strong>{' '}
+                    {unitInfo.meetingTime}
+                  </span>
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-sky-100 bg-sky-50/70 p-3.5 space-y-1 text-gray-700">
+                <p className="font-bold text-[#0056A3]">
+                  Hướng dẫn chuyển sinh hoạt về đơn vị:
+                </p>
+                <p>
+                  1. Mở app <strong>Thanh niên Việt Nam</strong> → chọn chuyển về <strong>{unitInfo.name}</strong>.
+                </p>
+                <p>2. Liên hệ Bí thư qua SĐT để ký xác nhận Sổ Đoàn giấy.</p>
+              </div>
+
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                   unitInfo.meetingLocation + ' Tân Thới Hiệp TP.HCM'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-gray-600 hover:text-[#0056A3]"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 py-2 font-semibold text-gray-700 hover:bg-gray-100"
               >
-                <span>Tìm đường</span>
+                <span>Mở chỉ đường Google Maps</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
-          </div>
+          </aside>
+
+          {/* Right Facebook-style Timeline Column */}
+          <main className="lg:col-span-7">
+            <UnitProfileFeed
+              unitCode={unitInfo.code}
+              unitName={unitInfo.name}
+              unitAvatar={getUnitAvatar(unitInfo.code, unitInfo.avatarOverride)}
+            />
+          </main>
         </div>
       </div>
     </div>

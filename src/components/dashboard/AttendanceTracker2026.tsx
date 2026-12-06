@@ -391,12 +391,13 @@ export default function AttendanceTracker2026({
                       >
                         <td className="py-2 px-2.5 sm:px-3 min-w-[140px]">
                           <div className="flex flex-wrap items-center gap-1">
-                            <span
-                              title={u.name}
-                              className="font-semibold text-gray-900 leading-snug"
+                            <Link
+                              href={`/unit-card?code=${encodeURIComponent(u.code)}`}
+                              title={`Xem trang cá nhân ${u.name}`}
+                              className="font-semibold text-gray-900 hover:text-[#0056A3] hover:underline leading-snug"
                             >
                               {displayUnitName}
-                            </span>
+                            </Link>
                             {isMine && (
                               <span className="shrink-0 rounded bg-[#0056A3] px-1.5 py-0.5 text-[9px] font-bold text-white whitespace-nowrap">
                                 ĐƠN VỊ BẠN
