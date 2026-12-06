@@ -17,11 +17,13 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import AvatarBadge from '@/components/common/AvatarBadge';
+import { getPersonAvatar, getUnitAvatar } from '@/lib/avatars';
 import { isOpsManagerRole } from '@/lib/geofence';
 import { compressImageFileToWebp } from '@/lib/imageWebp';
 import { useAuthStore } from '@/store/authStore';
 import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
+import { useUnitsStore } from '@/store/unitsStore';
 import type { SocialPostCategory, SocialPostM4 } from '@/types/m4';
 
 interface UnitProfileFeedProps {
@@ -67,6 +69,7 @@ export default function UnitProfileFeed({
     toggleLikeSocialPost,
     addCommentSocialPost,
   } = useM4Store();
+  const unitOverrides = useUnitsStore((s) => s.unitOverrides);
   const { showToast } = useToastStore();
 
   const currentRole = user?.role ?? 'GUEST';
@@ -407,7 +410,28 @@ export default function UnitProfileFeed({
                   <div className="p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <AvatarBadge name={post.author_unit} src={unitAvatar} size="sm" />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const src =
+                              unitAvatar ||
+                              getUnitAvatar(post.author_code, unitOverrides[post.author_code]?.avatarDataUrl) ||
+                              getPersonAvatar(post.author_name);
+                            if (src) setLightboxImage({ src, title: `${post.author_unit} • ${post.author_name}` });
+                          }}
+                          title="Phóng to ảnh đại diện"
+                          className="shrink-0 rounded-full hover:scale-105 transition-transform"
+                        >
+                          <AvatarBadge
+                            name={post.author_unit}
+                            src={
+                              unitAvatar ||
+                              getUnitAvatar(post.author_code, unitOverrides[post.author_code]?.avatarDataUrl) ||
+                              getPersonAvatar(post.author_name)
+                            }
+                            size="md"
+                          />
+                        </button>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-xs sm:text-sm font-bold text-gray-900">
@@ -514,26 +538,45 @@ export default function UnitProfileFeed({
 
                   {/* Comments */}
                   <div className="bg-gray-50/70 p-3.5 space-y-2.5 text-xs">
-                    {post.comments.map((cmt) => (
-                      <div key={cmt.id} className="rounded-xl bg-white border border-gray-200/80 px-3 py-2">
-                        <div className="flex items-center justify-between gap-2">
-                          {cmt.authorCode && cmt.authorCode !== 'GUEST' ? (
-                            <Link
-                              href={`/unit-card?code=${encodeURIComponent(cmt.authorCode)}`}
-                              className="font-bold text-[#0056A3] hover:underline"
-                            >
-                              {cmt.authorName}
-                            </Link>
-                          ) : (
-                            <span className="font-bold text-gray-900">{cmt.authorName}</span>
-                          )}
-                          <span className="text-[10px] text-gray-400">
-                            {new Date(cmt.createdAt).toLocaleDateString('vi-VN')}
-                          </span>
+                    {post.comments.map((cmt) => {
+                      const cmtAvatar =
+                        getUnitAvatar(cmt.authorCode, unitOverrides[cmt.authorCode]?.avatarDataUrl) ||
+                        getPersonAvatar(cmt.authorName);
+                      return (
+                        <div key={cmt.id} className="flex items-start gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (cmtAvatar) {
+                                setLightboxImage({ src: cmtAvatar, title: cmt.authorName });
+                              }
+                            }}
+                            title={cmtAvatar ? 'Bấm để phóng to avatar' : cmt.authorName}
+                            className={`shrink-0 rounded-full mt-0.5 ${cmtAvatar ? 'hover:scale-110 transition-transform cursor-pointer' : 'cursor-default'}`}
+                          >
+                            <AvatarBadge name={cmt.authorName} src={cmtAvatar} size="md" />
+                          </button>
+                          <div className="flex-1 rounded-2xl bg-white border border-gray-200/80 px-3.5 py-2">
+                            <div className="flex items-center justify-between gap-2">
+                              {cmt.authorCode && cmt.authorCode !== 'GUEST' ? (
+                                <Link
+                                  href={`/unit-card?code=${encodeURIComponent(cmt.authorCode)}`}
+                                  className="font-bold text-[#0056A3] hover:underline"
+                                >
+                                  {cmt.authorName}
+                                </Link>
+                              ) : (
+                                <span className="font-bold text-gray-900">{cmt.authorName}</span>
+                              )}
+                              <span className="text-[10px] text-gray-400">
+                                {new Date(cmt.createdAt).toLocaleDateString('vi-VN')}
+                              </span>
+                            </div>
+                            <p className="text-gray-700 mt-0.5">{cmt.content}</p>
+                          </div>
                         </div>
-                        <p className="text-gray-700 mt-0.5">{cmt.content}</p>
-                      </div>
-                    ))}
+                      );
+                    })}
 
                     {canInteract && (
                       <div className="flex flex-wrap items-center gap-1">

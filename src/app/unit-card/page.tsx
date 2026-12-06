@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useEffect, useMemo } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   ExternalLink,
+  X,
 } from 'lucide-react';
 import { db } from '@/lib/database';
 import { getUnitAvatar } from '@/lib/avatars';
@@ -25,6 +26,7 @@ function UnitCardInner() {
   const code = (searchParams.get('code') ?? 'TTH.CD.KP01').toUpperCase();
   const { unitOverrides, hydrateFromNhost } = useUnitsStore();
   const socialPosts = useM4Store((s) => s.socialPosts);
+  const [avatarLightboxOpen, setAvatarLightboxOpen] = useState(false);
 
   useEffect(() => {
     void hydrateFromNhost();
@@ -191,15 +193,20 @@ function UnitCardInner() {
           </div>
 
           <div className="px-4 sm:px-6 pb-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-10 sm:-mt-12">
-              <div className="flex flex-col sm:flex-row sm:items-end gap-3.5 min-w-0">
-                <div className="shrink-0 rounded-full ring-4 ring-white bg-white shadow-md w-fit">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 sm:-mt-14">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-4 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setAvatarLightboxOpen(true)}
+                  title="Bấm để phóng to ảnh đại diện"
+                  className="shrink-0 rounded-full ring-4 ring-white bg-white shadow-lg w-fit hover:scale-105 transition-transform focus:outline-none"
+                >
                   <AvatarBadge
                     name={unitInfo.secretary}
                     src={getUnitAvatar(unitInfo.code, unitInfo.avatarOverride)}
-                    size="lg"
+                    size="xl"
                   />
-                </div>
+                </button>
                 <div className="min-w-0 pt-1">
                   <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 leading-tight">
                     {unitInfo.name}
@@ -326,6 +333,44 @@ function UnitCardInner() {
           </main>
         </div>
       </div>
+
+      {/* Enlarged Profile Avatar Modal */}
+      {avatarLightboxOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4"
+          onClick={() => setAvatarLightboxOpen(false)}
+        >
+          <div
+            className="max-w-md w-full rounded-2xl bg-slate-900/80 p-4 text-center space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between text-white">
+              <p className="text-sm font-bold truncate">
+                {unitInfo.name} • {unitInfo.secretary}
+              </p>
+              <button
+                type="button"
+                onClick={() => setAvatarLightboxOpen(false)}
+                className="rounded-lg bg-white/10 p-1.5 hover:bg-white/20"
+                aria-label="Đóng"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            {getUnitAvatar(unitInfo.code, unitInfo.avatarOverride) ? (
+              <img
+                src={getUnitAvatar(unitInfo.code, unitInfo.avatarOverride)}
+                alt={unitInfo.secretary}
+                className="mx-auto max-h-[70vh] w-full rounded-2xl object-contain bg-black"
+              />
+            ) : (
+              <div className="flex justify-center py-8">
+                <AvatarBadge name={unitInfo.secretary} size="2xl" />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

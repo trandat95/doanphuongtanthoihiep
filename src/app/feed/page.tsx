@@ -16,12 +16,15 @@ import {
   X,
 } from 'lucide-react';
 import AppLayout from '@/components/layout/AppLayout';
+import AvatarBadge from '@/components/common/AvatarBadge';
+import { getPersonAvatar, getUnitAvatar } from '@/lib/avatars';
 import { isOpsManagerRole } from '@/lib/geofence';
 import { compressImageFileToWebp } from '@/lib/imageWebp';
 import { normalizeVi } from '@/lib/textUtils';
 import { useAuthStore } from '@/store/authStore';
 import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
+import { useUnitsStore } from '@/store/unitsStore';
 import type { SocialPostCategory, SocialPostM4 } from '@/types/m4';
 
 const COMMENT_EMOTIONS = ['👍', '❤️', '👏', '🔥', '🎉', '😍', '💪', '🙌', '😊', '✨'];
@@ -43,14 +46,9 @@ const CATEGORY_COLORS: Record<SocialPostCategory, string> = {
   'Truyền thống & Văn hóa': 'bg-emerald-50 text-emerald-700 border-emerald-200',
 };
 
-function getInitials(name: string) {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0] ?? ''}${parts[parts.length - 1][0] ?? ''}`.toUpperCase();
-}
-
 export default function FeedPage() {
   const { user } = useAuthStore();
+  const unitOverrides = useUnitsStore((s) => s.unitOverrides);
   const {
     socialPosts,
     hydrateFromNhost,
@@ -241,9 +239,14 @@ export default function FeedPage() {
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             {!composerExpanded ? (
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0056A3] text-xs font-bold text-white">
-                  {getInitials(actorUnit)}
-                </div>
+                <AvatarBadge
+                  name={actorUnit}
+                  src={
+                    getUnitAvatar(actorCode, unitOverrides[actorCode]?.avatarDataUrl) ||
+                    getPersonAvatar(actorName)
+                  }
+                  size="md"
+                />
                 <button
                   type="button"
                   onClick={() => setComposerExpanded(true)}
@@ -264,9 +267,14 @@ export default function FeedPage() {
               <form onSubmit={handleCreatePost} className="space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0056A3] text-xs font-bold text-white">
-                      {getInitials(actorUnit)}
-                    </div>
+                    <AvatarBadge
+                      name={actorUnit}
+                      src={
+                        getUnitAvatar(actorCode, unitOverrides[actorCode]?.avatarDataUrl) ||
+                        getPersonAvatar(actorName)
+                      }
+                      size="md"
+                    />
                     <div>
                       <p className="text-xs sm:text-sm font-bold text-slate-900">{actorUnit}</p>
                       <p className="text-[11px] text-slate-500">{actorName}</p>
@@ -431,13 +439,31 @@ export default function FeedPage() {
                   <div className="p-4 sm:p-5 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-3 min-w-0">
-                        <Link
-                          href={`/unit-card?code=${encodeURIComponent(post.author_code)}`}
-                          title={`Xem trang cá nhân ${post.author_unit}`}
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0056A3] to-[#0284C7] text-xs font-bold text-white hover:ring-2 hover:ring-[#0056A3]/40 transition-all"
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const src =
+                              getUnitAvatar(post.author_code, unitOverrides[post.author_code]?.avatarDataUrl) ||
+                              getPersonAvatar(post.author_name);
+                            if (src) {
+                              setLightboxImage({
+                                src,
+                                title: `${post.author_unit} • ${post.author_name}`,
+                              });
+                            }
+                          }}
+                          title="Bấm để phóng to avatar"
+                          className="shrink-0 rounded-full hover:scale-105 transition-transform"
                         >
-                          {getInitials(post.author_unit)}
-                        </Link>
+                          <AvatarBadge
+                            name={post.author_unit}
+                            src={
+                              getUnitAvatar(post.author_code, unitOverrides[post.author_code]?.avatarDataUrl) ||
+                              getPersonAvatar(post.author_name)
+                            }
+                            size="md"
+                          />
+                        </button>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Link
@@ -586,40 +612,56 @@ export default function FeedPage() {
                   <div className="bg-slate-50/70 p-4 sm:px-5 space-y-3">
                     {post.comments.length > 0 && (
                       <div className="space-y-2.5">
-                        {post.comments.map((cmt) => (
-                          <div key={cmt.id} className="flex items-start gap-2.5">
-                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-100 text-[10px] font-bold text-[#0056A3] mt-0.5">
-                              {getInitials(cmt.authorName)}
-                            </div>
-                            <div className="flex-1 rounded-2xl bg-white border border-slate-200/80 px-3.5 py-2 text-xs">
-                              <div className="flex flex-wrap items-center justify-between gap-1">
-                                {cmt.authorCode && cmt.authorCode !== 'GUEST' ? (
-                                  <Link
-                                    href={`/unit-card?code=${encodeURIComponent(cmt.authorCode)}`}
-                                    className="font-bold text-[#0056A3] hover:underline"
-                                  >
-                                    {cmt.authorName}
-                                  </Link>
-                                ) : (
-                                  <span className="font-bold text-slate-900">
-                                    {cmt.authorName}
+                        {post.comments.map((cmt) => {
+                          const cmtAvatar =
+                            getUnitAvatar(cmt.authorCode, unitOverrides[cmt.authorCode]?.avatarDataUrl) ||
+                            getPersonAvatar(cmt.authorName);
+                          return (
+                            <div key={cmt.id} className="flex items-start gap-2.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (cmtAvatar) {
+                                    setLightboxImage({ src: cmtAvatar, title: cmt.authorName });
+                                  }
+                                }}
+                                title={cmtAvatar ? 'Bấm để phóng to avatar' : cmt.authorName}
+                                className={`shrink-0 rounded-full mt-0.5 ${
+                                  cmtAvatar ? 'hover:scale-110 transition-transform cursor-pointer' : 'cursor-default'
+                                }`}
+                              >
+                                <AvatarBadge name={cmt.authorName} src={cmtAvatar} size="md" />
+                              </button>
+                              <div className="flex-1 rounded-2xl bg-white border border-slate-200/80 px-3.5 py-2 text-xs">
+                                <div className="flex flex-wrap items-center justify-between gap-1">
+                                  {cmt.authorCode && cmt.authorCode !== 'GUEST' ? (
+                                    <Link
+                                      href={`/unit-card?code=${encodeURIComponent(cmt.authorCode)}`}
+                                      className="font-bold text-[#0056A3] hover:underline"
+                                    >
+                                      {cmt.authorName}
+                                    </Link>
+                                  ) : (
+                                    <span className="font-bold text-slate-900">
+                                      {cmt.authorName}
+                                    </span>
+                                  )}
+                                  <span className="text-[10px] text-slate-400">
+                                    {new Date(cmt.createdAt).toLocaleString('vi-VN', {
+                                      day: '2-digit',
+                                      month: '2-digit',
+                                      hour: '2-digit',
+                                      minute: '2-digit',
+                                    })}
                                   </span>
-                                )}
-                                <span className="text-[10px] text-slate-400">
-                                  {new Date(cmt.createdAt).toLocaleString('vi-VN', {
-                                    day: '2-digit',
-                                    month: '2-digit',
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                  })}
-                                </span>
+                                </div>
+                                <p className="text-slate-700 mt-0.5 leading-relaxed">
+                                  {cmt.content}
+                                </p>
                               </div>
-                              <p className="text-slate-700 mt-0.5 leading-relaxed">
-                                {cmt.content}
-                              </p>
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     )}
 

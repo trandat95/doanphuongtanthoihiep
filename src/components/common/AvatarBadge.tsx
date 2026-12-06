@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 interface AvatarBadgeProps {
   name: string;
   src?: string;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   className?: string;
   bgClass?: string;
 }
@@ -15,6 +15,8 @@ const SIZE_CLASSES: Record<NonNullable<AvatarBadgeProps['size']>, string> = {
   sm: 'h-8 w-8 text-[11px]',
   md: 'h-11 w-11 text-xs',
   lg: 'h-14 w-14 text-sm',
+  xl: 'h-24 w-24 sm:h-28 sm:w-28 text-xl',
+  '2xl': 'h-28 w-28 sm:h-32 sm:w-32 text-2xl',
 };
 
 function getInitials(name: string): string {
