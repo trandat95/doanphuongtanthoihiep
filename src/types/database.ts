@@ -27,6 +27,7 @@ export interface SystemMetadata {
     total_subordinate_units: number;
     total_pioneers_and_children: number;
     total_youth_union_members_lhtn: number;
+    total_branches_detail?: string;
   };
   generated_at: string;
   schema_reference: string;
@@ -94,6 +95,15 @@ export interface KhuPhoBranch {
     notes: string;
     suggestion: string;
   };
+  rating_2026?: string;
+  attendance_summary_2026?: {
+    total_attended: number;
+    post_merge_count: number;
+    monthly_report_nov: boolean;
+    recent_attendees: string[];
+  };
+  tntt_2026_nominees?: string[];
+  nhcsxh_group?: string;
 }
 
 export interface SchoolYouthUnion {
@@ -104,6 +114,7 @@ export interface SchoolYouthUnion {
   dues_6m_vnd: number;
   secretary?: string;
   deputy_secretary?: string;
+  rating_2026?: string;
   youth_project_2026?: { name: string; description: string };
   november_2026_report?: {
     reporter: string;
@@ -113,18 +124,28 @@ export interface SchoolYouthUnion {
     meeting_proof: string;
     next_month_plan: string;
   };
+  attendance_summary_2026?: {
+    total_attended: number;
+    post_merge_count: number;
+    monthly_report_nov: boolean;
+    recent_attendees: string[];
+  };
+  tntt_2026_nominees?: string[];
 }
 
 export interface HcsnUnit {
   code: string;
   name: string;
+  sector?: string;
   address?: string;
   member_count: number;
   party_members?: number;
   dues_6m_vnd?: number;
   established_decision?: string;
   secretary?: string;
+  deputy_secretary?: string;
   total_workers?: number;
+  rating_2026?: string;
   youth_project_2026?: { name: string; description: string };
   november_2026_report?: {
     reporter: string;
@@ -134,6 +155,13 @@ export interface HcsnUnit {
     meeting_proof: string;
     next_month_plan: string;
   };
+  attendance_summary_2026?: {
+    total_attended: number;
+    post_merge_count: number;
+    monthly_report_nov: boolean;
+    recent_attendees: string[];
+  };
+  tntt_2026_nominees?: string[];
 }
 
 export interface UnionMember {

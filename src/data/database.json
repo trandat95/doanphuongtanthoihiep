@@ -16,11 +16,12 @@
       "reorganization_date": "2026-07-01",
       "description": "Sắp xếp đơn vị hành chính theo mô hình chính quyền địa phương 2 cấp; sáp nhập 75 khu phố cũ thành 26 khu phố mới.",
       "total_union_members": 3205,
-      "total_subordinate_units": 55,
+      "total_subordinate_units": 75,
       "total_pioneers_and_children": 21158,
-      "total_youth_union_members_lhtn": 798
+      "total_youth_union_members_lhtn": 798,
+      "total_branches_detail": "26 KP + 23 Trường học + 19 HCSN/LLVT/DN + 7 Liên đội"
     },
-    "generated_at": "2026-12-06T09:15:00+07:00",
+    "generated_at": "2026-12-06T09:22:00+07:00",
     "schema_reference": "architecture_doan_phuong_tan_thoi_hiep.md (17 tables)",
     "drive_sync_summary": {
       "last_deep_dive": "2026-12-06T09:15:00+07:00",
@@ -513,6 +514,16 @@
           "frequency": "2 ngày / tuần",
           "notes": "Thuận lợi :người dân tích cực tham gia quá trình\nKhó khắn : ko có",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Nguyễn đình lập",
+            "Lương Gia Huy"
+          ]
         }
       },
       {
@@ -550,6 +561,16 @@
           "proof_links": "Chi Đoàn chụp lại chưa post bài trên các trang mạng ạ",
           "meeting_proof": "Dạ vẫn chưa ạ",
           "next_month_plan": "Tập hợp ĐV thanh niên chủ yếu Chủ nhật vừa sinh hoạt Đoàn viên, vừa làm CN xanh và triển khai hoạt động công trình Thanh niên cuối năm."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Phạm Phương Hoàng Anh",
+            "Nguyễn Thanh Trúc"
+          ]
         }
       },
       {
@@ -594,7 +615,20 @@
           "frequency": "1 ngày/tuần đi vào buổi tối",
           "notes": "Thuận lợi: Được hỗ trợ từ ban điều hành khu phố, Cskv và LL ANCS cùng đi đến các tuyến hẻm\nKhó khăn: một số người dân chưa chịu hợp tác để ra khám sức khoẻ cũng như cài app cds",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Vũ Thị Hoài Thư"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Vũ Thị Hoài Thư (Bí thư chi đoàn khu phố 20)"
+        ],
+        "nhcsxh_group": "Tổ TK&VV KP3 (Tổ trưởng Nguyễn Văn Sạt) – Kiểm tra NHCSXH 28/7/2026"
       },
       {
         "kp_number": 4,
@@ -638,6 +672,17 @@
           "frequency": "1n/tuần, tối,",
           "notes": "K có",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Hồ Ngọc Phương",
+            "Nguyễn Minh Duy",
+            "Nguyễn Bảo Ngọc"
+          ]
         }
       },
       {
@@ -675,7 +720,19 @@
           "proof_links": "Không",
           "meeting_proof": "https://www.facebook.com/share/1E6FMaBiX9/?mibextid=wwXIfr",
           "next_month_plan": "Chủ động triển khai các hoạt động thiện nguyện ( chủ nhật xanh ) và mỗi đoàn viên giới thiệu thêm một thành viên mới"
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 7,
+          "post_merge_count": 4,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Nguyễn Thanh Trúc",
+            "Lương Anh Tuấn",
+            "Phạm Nguyễn Mai Phương"
+          ]
+        },
+        "nhcsxh_group": "Tổ TK&VV KP5 (Tổ trưởng Phạm Văn Lung) – Giải ngân 5 hộ vay T11/2026 (600 triệu đ)"
       },
       {
         "kp_number": 6,
@@ -719,6 +776,17 @@
           "frequency": "2-3 ngày/ tuần, đi vào khoảng 9-11g, 15-16g",
           "notes": "Khó khăn là người dân tưởng lừa đảo, khó hợp tác",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 6,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Nguyễn Thị Tố Uyên",
+            "Trần Nhất Thượng",
+            "Vũ Thị Xuân Anh"
+          ]
         }
       },
       {
@@ -755,7 +823,20 @@
           "frequency": "2 ngày/tuần, 3 buổi, đi buổi tối",
           "notes": "Bận công việc, học tập giờ hành chính nên chỉ tận dụng đi buổi tối, tối thường chỉ đi đc 2 tiếng, 8h trở đi là người dân đóng cửa nghỉ",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 1,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Nguyễn Phi Anh",
+            "Huỳnh Trung Tín"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Huỳnh Trung Tín (Bí thư chi đoàn khu phố 21)"
+        ]
       },
       {
         "kp_number": 8,
@@ -799,7 +880,18 @@
           "frequency": "2b/1 tuần , có tuần 1b , đoàn viên trong giai đoạn thi nên cũng không thường xuyên được ạ",
           "notes": "người dân đi làm cũng nhiều ạ nên chưa vận động được tốt",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Trần Minh Hiếu",
+            "Phạm Quỳnh Như"
+          ]
+        },
+        "nhcsxh_group": "Tổ TK&VV KP8 (Tổ trưởng Nguyễn Thị Bích Ngọc) – Giải ngân 4 hộ vay T11/2026 (230 triệu đ)"
       },
       {
         "kp_number": 9,
@@ -835,7 +927,18 @@
           "frequency": "",
           "notes": "Bí thư chi đoàn không thông tin",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 1,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Võ Vũ Yến Trang",
+            "Chu Nguyên Chương"
+          ]
+        },
+        "nhcsxh_group": "Tổ TK&VV KP9 (Tổ trưởng Đinh Thị Thu Thủy) – Kiểm tra NHCSXH 26/6/2026"
       },
       {
         "kp_number": 10,
@@ -879,7 +982,19 @@
           "frequency": "Thời gian thực hiện: 04 buổi, tổ chức vào 04 buổi tối.\nThành phần tham gia: Đồng chí Trưởng Khu phố, Phó Trưởng Khu phố, Trưởng Ban CTMT, Cảnh sát khu vực, lực lượng ANCS cùng đại diện các ban, ngành, đoàn thể của Khu phố phối hợp thực hiện.",
           "notes": "- Thuận lợi: Chi đoàn nhận đồng thời phối hợp với các ban, ngành, đoàn thể, Cảnh sát khu vực và lực lượng An ninh cơ sở tổ chức đến từng nhà, từng ngõ, từng khu nhà trọ để tuyên truyền, vận động và hỗ trợ người dân cài đặt ứng dụng SOS ANTT, Công dân số, vận động tham gia khám sức khỏe.\n- Khó khăn: Mặc dù đã tích cực tuyên truyền, vận động trong nhiều ngày, trực tiếp đến từng hộ dân và khu nhà trọ, nhưng số lượng người dân đến khám sức khỏe thực tế vẫn còn khá ít. Một số người dân làm việc tại các công ty, doanh nghiệp nên không có nhu cầu khám tại địa phương; một số trường hợp bận công việc, chưa sắp xếp được thời gian tham gia.",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Phạm Thị Phương",
+            "Bùi Đức Thiện",
+            "Đặng Hoàng Phát"
+          ]
+        },
+        "nhcsxh_group": "Tổ TK&VV KP10 (Tổ trưởng Nguyễn Thị Hồng Hạnh) – Kiểm tra NHCSXH 25/5/2026"
       },
       {
         "kp_number": 11,
@@ -923,6 +1038,16 @@
           "frequency": "Đồng chí bí thư cũ Phan Châu Thành từ đợt phát động KSK toàn dân chỉ tham gia vài buổi, đến có mặt chút rồi về.",
           "notes": "Trước đó tôi tham gia với chức danh CTV sức khỏe cộng đồng có những thuận lợi và khó khăn như sau:\n1.Khi đi riêng lẻ(nhóm 2-3 người) thì người dân sợ lừa đảo không phối hợp do gộp khu phố mới => đi theo đoàn kết hợp dân quân thì hiệu quả hơn.\n2. Người dân không chịu tải do nhà nước đưa ra nhiều ứng dụng quá nặng máy hoặc trong 1 hộ chỉ tải 1-2 người đại diện, tải xong là xóa \n3. Điện thoại người dân dùng đời cũ sẽ không tải được, hoặc không kết nối được do hệ điều hành không phù hợp. \n4. Người dân mua điện thoại từ cửa hàng, mật khẩu icloud của cửa hàng, không thể đổi => không thể tải ứng dụng mới. \n5. Mới đây khi có thông tin về việc hiến tạng ở trẻ em => Người dân càng cảnh giác, ngại đi khám sợ thử máu, kiểm tra sau này lấy nội tạng của họ.",
           "suggestion": "Phần lớn người dân cho rằng quá nhiều ứng dụng, trong khi mỗi ứng dụng đều có sổ khám chữa bệnh, sổ theo dõi sức khỏe, hồ sơ sức khỏe. Việc tải thêm là không cần thiết, nhiều bất cập, rủi ro lộ thông tin cá nhân nên họ không phối hợp. Kiến nghị các đồng chí tối ưu ứng dụng, trấn an nhân dân trước những thông tin tiêu cực gần đây."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Nguyễn Bảo Ngọc",
+            "Nguyễn Duy Tú"
+          ]
         }
       },
       {
@@ -967,6 +1092,17 @@
           "frequency": "Khu phố 12: 85% người dân đã cài app công dân số và cập nhật số liệu khám sức khoẻ.(số liệu khu phố báo)\nChi đoàn thường xuyên hỗ trợ khu phố trong các đợt khám sức khỏe tại nhà sinh hoạt cộng đồng. Tham gia các đoàn do khu phố triển khai, thực hiện rà soát mời hộ dân và cập nhật ứng dụng công dân số. Mỗi đợt có 4-5 đoàn viên hỗ trợ.\nTrong đợt cao điểm ngày 09/11/2026 Khu phố 12 đã vận động được 60 người ra khám tại nhà sinh hoạt cộng đồng (tổng cả 3 khu phố 11.12.13 là 106 người ra khám). Đoàn viên khu phố 12 hỗ trợ cài đặt app Công dân số cho tất cả Ông bà, cô chú đến khám tại điểm.",
           "notes": "App dễ thao tác, cập nhật, xem thông tin hồ sơ sức khỏe thuận tiện\nĐăng nhập hơi cực",
           "suggestion": "chiều tối khu phố em có tổ chức khám sức khoẻ\nmột số anh chị , cô chú đăng nhập vô app công dân số bằng vneid nhưng mà nó lại hiện sang trang web tải vneid\nem có thử mở app vneid đăng nhập trước rồi nhưng vẫn không đăng nhập được\nem muốn hỏi là còn cách đăng nhập nào khác không ạ?\nem xin cảm ơn"
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 6,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Phạm Hoàng Long",
+            "Nguyễn Phạm Đình Phong",
+            "Võ Nhật Minh"
+          ]
         }
       },
       {
@@ -1012,7 +1148,21 @@
           "frequency": "Ngày 3/11 đến 11/11 chia nhóm đi 2 bạn đi KP33 cũ, 2 bạn đi KP32 cũ, sáng trung trung bình đi từ 9h-11, chiều 4h30 - 8h có hôm đi đến 9h",
           "notes": "- Thuận lợi:\nĐi cùng cô chú khu phố, lâu lâu có ancs hoặc dân quân hỗ trợ\n- Khó khăn:\nNgười dân kh hợp tác, đi kết hợp tải app công dân số và app SOS, không thống nhất được việc tải app giữa các thành viên trong tổ vận động (vdu người thì chỉ muốn hướng dẫn tải mỗi CDS thôi còn người thì muốn tải hết)",
           "suggestion": "không"
-        }
+        },
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Trần Trọng Nghĩa",
+            "Trần Mình Tiến",
+            "Trần Thị Như Quỳnh"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Trần Thị Như Ý (Bí thư chi đoàn khu phố 33)"
+        ]
       },
       {
         "kp_number": 14,
@@ -1056,7 +1206,20 @@
           "frequency": "2 ngày 1 tuần,17g00 đến 19g00",
           "notes": "đôi khi người dân k hợp tác ạ",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 6,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Phạm Nguyễn Mai Phương",
+            "Nguyễn Trương Duy Thịnh"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Nguyễn Trương Duy Thịnh (Bí thư chi đoàn khu phố 34)"
+        ]
       },
       {
         "kp_number": 15,
@@ -1100,6 +1263,17 @@
           "frequency": "2 ngày/tuần, 2 buổi, 17h - 20h",
           "notes": "Hầu hết nhân dân địa phương đều kiên nhẫn và hợp tác nghe hướng dẫn cài app, một bộ phận nhỏ cũng hỏi thêm một số vấn đề họ thắc mắc về app.",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Hoàng Vũ Anh Tuấn",
+            "Vũ Thị Xuân Anh",
+            "Tô Thị Lan Anh"
+          ]
         }
       },
       {
@@ -1144,7 +1318,20 @@
           "frequency": "1-2 ngày/ tuần, vào các buổi tối hoặc các ngày tổ chức khám sức khoẻ toàn dân tại khu phố",
           "notes": "-Một số người dân còn hạn chế về thời gian tham gia khám sức khỏe; việc cài đặt và sử dụng ứng dụng Công dân số còn gặp khó khăn, nhất là đối với người cao tuổi và người chưa thành thạo công nghệ.\n-Số lượng đoàn viên tham gia công tác vận động còn hạn chế do đa số đoàn viên là học sinh, sinh viên, bận lịch học và lịch cá nhân nên khó bố trí thời gian tham gia, dẫn đến lực lượng hỗ trợ chưa đảm bảo.",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Vũ Hoàng Gia Huy",
+            "Nguyễn Trần Linh Phương"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Nguyễn Trần Linh Phương (Bí thư chi đoàn khu phố 43)"
+        ]
       },
       {
         "kp_number": 17,
@@ -1188,7 +1375,20 @@
           "frequency": "1 buổi/1 ngày/ khi có lịch khám sức khoẻ tại địa bàn",
           "notes": "Thiết bị không đủ đảm bảo để thu thập, kê khai các thông tin cho người dân; đa số đoàn viên bận lịch học chính, thêm nên còn bất cập trong việc hỗ trợ cho tổ.",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Lê Anh Đức",
+            "Nguyễn Hữu Trường Thi"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Nguyễn Hữu Trường Thi (UV.BCH Đoàn phường)"
+        ]
       },
       {
         "kp_number": 18,
@@ -1232,7 +1432,19 @@
           "frequency": "Cuối tuần",
           "notes": "Người dân vắng nhà",
           "suggestion": ""
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Lê Trung Kiên"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Lê Trung Kiên (Bí thư chi đoàn khu phố 46)"
+        ]
       },
       {
         "kp_number": 19,
@@ -1282,6 +1494,16 @@
           "frequency": "2 ngày/tuần",
           "notes": "Cài đặt app Công dân số khá rắc rối",
           "suggestion": "Không"
+        },
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Trần Thuỷ Tiên",
+            "Nguyễn Đình Tấn Phát"
+          ]
         }
       },
       {
@@ -1311,6 +1533,17 @@
         "youth_project_2026": {
           "name": "an toàn giao thông qua những góc cua",
           "description": "Đăng ký đặt 02 gương cầu lồi ở các góc cua tại tuyến đường Nguyễn Thị Búp."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 2,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Vũ Thị Hoài Thư",
+            "Phan Gia Hi",
+            "Mai Thị Huyền Trang"
+          ]
         }
       },
       {
@@ -1340,7 +1573,19 @@
         "youth_project_2026": {
           "name": "Ngôi nhà xanh",
           "description": "Đăng ký thực hiện thùng thu gom pin đã qua sử dụng tại khu phố nhằm bảo vệ môi trường."
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 0,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Huỳnh Trung Tín"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Trần Văn Tùng (Bí thư chi đoàn khu phố 60)"
+        ]
       },
       {
         "kp_number": 22,
@@ -1376,6 +1621,17 @@
           "frequency": "1 ngày/ tuần, 1 buổi, 18h",
           "notes": "Khó khăn: đăng nhập app thông qua VNEID, có vài người không nhớ mật khẩu VNEID nên gặp khó khăn trong việc cài lại mật khẩu ạ",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 6,
+          "post_merge_count": 3,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Hồ Kim Ngân",
+            "Nguyễn Quang Hùng",
+            "Phạm Hà Trang"
+          ]
         }
       },
       {
@@ -1420,6 +1676,17 @@
           "frequency": "Từ ngày 9/11 đến hiện tại, Thời gian từ 18g00 đến 21h00",
           "notes": "Thuận lợi: không\nKhó khắn: Trong quá trình tổ hổ trợ đi gặp rất nhiều khó khăn, nhiều người dân lớn tuổi không sử dụng điện thoại thông minh, quên mật khẩu icloud nên không thể cài được app CDS, app VNIED. Nhiều trường hợp người dân bảo là sẽ tự cài, và không cho cầm vào điện thoại.",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 7,
+          "post_merge_count": 4,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Huỳnh Nhật Huy",
+            "Dương Hồng Bảo Nghi",
+            "Nguyễn Đặng Thành Phúc"
+          ]
         }
       },
       {
@@ -1469,6 +1736,17 @@
           "frequency": "2 ngày, sáng chiều",
           "notes": "Không có",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Lại Hữu Hoàng Lo g",
+            "Lại Hữu Hoàng Long",
+            "Cao Đỗ Vinh"
+          ]
         }
       },
       {
@@ -1518,6 +1796,16 @@
           "frequency": "chủ nhật 13-17h\nTừ thứ 2 đến thứ 4 này 18h-20h",
           "notes": "đoàn viên đi học thêm khó kêu đi hỗ trợ \nngười dân không muốn đi khám \nNgười dân có việc trong ngày tổ chức khám \nMột số người dân không biết đia điểm khám \nMột số người không sử dụng điện thoại thông minh chưa nhận được thông tin",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 6,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Nguyễn Thị Thanh Thuý",
+            "Võ Hải Đăng"
+          ]
         }
       },
       {
@@ -1562,6 +1850,15 @@
           "frequency": "Buổi tối trong tuần",
           "notes": "Khó khăn",
           "suggestion": ""
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Lê Thị Xuân Hương"
+          ]
         }
       }
     ],
@@ -1572,7 +1869,7 @@
         "level": "Mầm non",
         "member_count": 10,
         "dues_6m_vnd": 80000,
-        "secretary": "Nguyễn Thị Ngọc Xuân (0961983008)",
+        "secretary": "Quách Thị Mỹ Dung",
         "youth_project_2026": {
           "name": "Công trình \"Cổng trường xanh",
           "description": "Đăng ký trồng cây xanh và hoa cỏ đậu tại bồn cây trước cổng Trường Mầm non Sơn Ca 6, nhằm tạo cảnh quan xanh – sạch – đẹp, góp phần xây dựng môi trường giáo dục thân thiện, an toàn cho trẻ."
@@ -1584,7 +1881,23 @@
           "proof_links": "https://drive.google.com/drive/folders/1z6utoHnbpDYRsk0dVbE8IGbeZn3PTF6U",
           "meeting_proof": "https://drive.google.com/drive/folders/1z6utoHnbpDYRsk0dVbE8IGbeZn3PTF6U",
           "next_month_plan": "-Họp chi đoàn tháng 12\n- Phối hợp với BGH nhà trường cùng tham gia hoạt động nhân ngày kỷ niệm QĐNDVN (nếu có)\n- Tiếp tục bổ sung chăm sóc thu hoạch CTTN \n- Tham gia dọn dẹp vệ sinh nơi cơ quan làm việc"
-        }
+        },
+        "deputy_secretary": "Nguyễn Thị Ngọc Xuân (0961983008)",
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Quách Thị Mỹ Dung",
+            "Nguyễn Thị Ngọc Xuân"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Bùi Thị Vân Anh (Đoàn viên chi đoàn trường MN Sơn Ca 6)",
+          "Quách Thị Mỹ Dung (Bí thư chi đoàn trường MN Sơn Ca 6)",
+          "Nguyễn Thị Ngọc Xuân (Phó Bí thư chi đoàn trường MN Sơn Ca 6)"
+        ]
       },
       {
         "code": "TTH.CD.MNHD",
@@ -1604,7 +1917,21 @@
           "proof_links": "https://www.facebook.com/share/1HNmAXJrRe/?mibextid=wwXIfr",
           "meeting_proof": "https://www.facebook.com/share/1HNmAXJrRe/?mibextid=wwXIfr",
           "next_month_plan": "- Tổ chức cho học sinh tham quan doanh trại bộ đội nhân dịp 22-12\n- Tổ chức chương trình lễ hội giáng sinh cho học sinh vui chơi\n- Tổ chức chương trình NGTTB thắm áo xanh tình nguyện 2026"
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Lê Công Sự"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Lại Thị Hạnh (Đoàn viên chi đoàn trường MN Hoa Đào)",
+          "Lê Công Sự (Bí thư chi đoàn trường MN Hoa Đào)",
+          "Phạm Mai Dung (Đoàn viên chi đoàn trường MN Hoa Đào)"
+        ]
       },
       {
         "code": "TTH.CD.MNHM2",
@@ -1624,7 +1951,20 @@
           "proof_links": "https://drive.google.com/drive/folders/1s7MYue0bos10FwkZUrFvq5qHYxZzNv0o?usp=drive_link",
           "meeting_proof": "https://drive.google.com/drive/folders/1s7MYue0bos10FwkZUrFvq5qHYxZzNv0o?usp=drive_link",
           "next_month_plan": "Tham mưu với Cấp ủy để tạo thêm hoạt động nhằm có thêm kinh phí thực hiện CTTN"
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Tôn Thị Nga",
+            "Lương Đỗ Phương Vy"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Tôn Thị Nga (Bí thư chi đoàn trường MN Họa Mi 2)"
+        ]
       },
       {
         "code": "TTH.CD.MNHPL",
@@ -1636,7 +1976,12 @@
         "youth_project_2026": {
           "name": "Xe đạp yêu thương",
           "description": "Đăng ký trao tặng 15 xe đạp cho các em học sinh có hoàn cảnh khó khăn tại trường Tiểu học Cao Văn Ngọc (đặc khu Côn Đảo)."
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "tntt_2026_nominees": [
+          "Lương Đỗ Phương Vy (UV.BCH Đoàn phường)",
+          "Trần Thị Hằng (Đoàn viên chi đoàn trường MN Hoa Phong Lan)"
+        ]
       },
       {
         "code": "TTH.CD.MNHMAI2",
@@ -1656,18 +2001,50 @@
           "proof_links": "https://www.facebook.com/share/14uQnmkmBYK/?mibextid=wwXIfr",
           "meeting_proof": "https://www.facebook.com/share/14uQnmkmBYK/?mibextid=wwXIfr",
           "next_month_plan": "Công trình thanh niên: “Góc thư viện thân thiện và phát triển văn hóa đọc cho trẻ mầm non” Tại trường MN Hoa Mai 2\n\n- Nội dung thực hiện:\n\n+ Quy mô & Số lượng: Cải tạo, nâng cấp 100% không gian góc đọc sách thân thiện tại các nhóm/lớp và khu vực trải nghiệm chung của trường; trang bị/bổ sung ít nhất 150 - 200 đầu sách, truyện tranh, sách tương tác, rối ngón tay phù hợp với độ tuổi mầm non.\n\n+ Chất lượng: Đảm bảo các nguyên tắc an toàn, thẩm mỹ cao, màu sắc sinh động, bố trí nội thất vừa tầm vóc của trẻ; sách được phân loại, bọc dán bảo vệ cẩn thận.\n\n+ Các công việc chính: Tham mưu Cấp ủy/BGH; phát động phong trào “Kế hoạch nhỏ - Quyên góp sách hay”; thiết kế, trang trí không gian góc đọc sách; phân loại sách truyện; tổ chức các hoạt động “Giờ đọc sách của bé”, “Ngày hội đọc sách”; đánh giá và duy trì mô hình.\n\n- Thời gian thực hiện:\n\n+ Giai đoạn 1 (01/2027 – 02/2027): Khảo sát, tham mưu, phát động quyên góp sách và chuẩn bị kinh phí/vật tư.\n\n+ Giai đoạn 2 (01/03/2027 – 20/03/2027): Thi công, trang trí, sắp xếp góc thư viện.\n\n+ Giai đoạn 3 (26/03/2027): Khánh thành, bàn giao và nghiệm thu công trình.\n\n+ Giai đoạn 4 (04/2027 – 11/2027): Vận hành định kỳ, bổ sung sách và đánh giá tổng kết.\n\n- Phương thức thực hiện:\n\n+ Huy động nguồn lực: Vận động 100% đoàn viên đóng góp ý tưởng, công sức thi công, quyên góp sách truyện từ phụ huynh, giáo viên và các nguồn xã hội hóa.\n\n+ Tổ chức lực lượng: Phân công đoàn viên thanh niên Chi đoàn chịu trách nhiệm chính theo từng mảng (thiết kế trang trí, phân loại sách, tổ chức hoạt động trải nghiệm cho trẻ)"
-        }
+        },
+        "deputy_secretary": "Phạm Thị Phượng",
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Phạm thị phượng",
+            "Phạm Thị Phượng",
+            "Trương Thị Như Ý"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Dương Hoàng Phương Châu (Ủy viên Ban Chấp hành chi đoàn trường MN Hoa Mai 2)",
+          "Nguyễn Thị Linh Nhâm (Ủy viên Ban Chấp hành chi đoàn trường MN Hoa Mai 2)",
+          "Phạm Thị Phượng (Phó Bí thư chi đoàn trường MN Hoa Mai 2)"
+        ]
       },
       {
         "code": "TTH.CD.MNSM2",
         "name": "Chi đoàn Trường Mầm non Sao Mai 2",
         "level": "Mầm non",
-        "member_count": 6,
+        "member_count": 5,
         "dues_6m_vnd": 60000,
         "youth_project_2026": {
           "name": "Góc chơi từ vật liệu tái chế",
           "description": "Đăng ký thu gom, xử lý và sử dụng vật liệu tái chế an toàn để làm đồ dùng, đồ chơi cho trẻ. Công trình nhằm làm phong phú hoạt động trải nghiệm, phát huy tính sáng tạo của giáo viên và giáo dục trẻ ý thức tiết kiệm, bảo vệ môi trường."
-        }
+        },
+        "secretary": "Lê Thị Hồng Thêm",
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Lê Thị Hồng Thêm",
+            "Huỳnh Mai Vy"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Nguyễn Thị Mai Huệ (Đoàn viên chi đoàn trường MN Sao Mai 2)",
+          "Nguyễn Thị Uyên Nhi (Đoàn viên chi đoàn trường MN Sao Mai 2)"
+        ]
       },
       {
         "code": "TTH.CD.MNTL",
@@ -1675,7 +2052,15 @@
         "level": "Mầm non",
         "member_count": 6,
         "dues_6m_vnd": 60000,
-        "secretary": "Ban Chấp hành Chi đoàn MN Thiên Lộc"
+        "secretary": "Trần Thị Lê",
+        "youth_project_2026": {
+          "name": "Cổng trường an toàn, thân thiện",
+          "description": "Đăng ký vệ sinh khu vực cổng trường, bố trí nội dung tuyên truyền và hỗ trợ phụ huynh đưa đón trẻ đúng vị trí an toàn."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "tntt_2026_nominees": [
+          "Trần Thị Lê (Bí thư chi đoàn Lớp mẫu giáo Thiên Lộc)"
+        ]
       },
       {
         "code": "TTH.CD.MNAK",
@@ -1686,6 +2071,13 @@
         "youth_project_2026": {
           "name": "Góc kể chuyện và đọc sách của bé",
           "description": "Đăng ký bố trí góc đọc sách, vận động bổ sung truyện tranh phù hợp lứa tuổi và tổ chức hoạt động kể chuyện cho trẻ. Công trình nhằm góp phần phát triển ngôn ngữ, khả năng giao tiếp và hình thành hứng thú đọc sách."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 0,
+          "post_merge_count": 0,
+          "monthly_report_nov": false,
+          "recent_attendees": []
         }
       },
       {
@@ -1706,7 +2098,22 @@
           "proof_links": "https://www.facebook.com/share/p/1ByaXoY2dv/\nhttps://www.facebook.com/share/p/1Fd97p2y2X/\nhttps://www.facebook.com/share/p/1Exdkidxxu/",
           "meeting_proof": "Đã tổ chức ( Nhưng không có hình ảnh để đăng bài do tổ chức sinh hoạt nhanh và lồng ghép các nội dung khác )",
           "next_month_plan": "- Thực hiện Hoạt động thăm hỏi với đơn vị kết nghĩa nhân ngày 22/12.\n- Thực hiện sản phẩm tuyên truyền chia sẻ về ngày 22/12."
-        }
+        },
+        "deputy_secretary": "Lê Bảo Trân",
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Nguyễn Thị Huế"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Lê Bảo Trân (Phó Bí thư chi đoàn trường Tiểu học Lê Văn Thọ)",
+          "Nghiêm Giao Linh (Ủy viên Ban Chấp hành chi đoàn trường Tiểu học Lê Văn Thọ)",
+          "Nguyễn Thị Huế (UV.BCH Đoàn phường)"
+        ]
       },
       {
         "code": "TTH.CD.THNT",
@@ -1726,7 +2133,22 @@
           "proof_links": "https://www.facebook.com/share/p/1EQ4DoC9fa/",
           "meeting_proof": "Thứ Năm mới tổ chức nên bây giờ chưa có bài ạ.",
           "next_month_plan": "- Tổ chức sinh hoạt chi đoàn tháng 12 dự kiến vào ngày 11/12/2026.\n- Tổ chức hội thi trực tuyến tìm hiểu lịch sử về ngày Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 - 23/11/2026) dự kiến vào ngày 11/12/2026.\n- Tổ chức chuỗi hoạt động \"Breaktime Club House – Giờ ra chơi sáng tạo, hội nhập\" tháng 12 với chủ đề \"Festive Season\" dự kiến vào ngày 25/12/2026.\n- Tham gia một số hoạt động do Đoàn phường tổ chức."
-        }
+        },
+        "rating_2026": "Bằng khen Thành Đoàn",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Trần Văn Tuấn",
+            "Đỗ Khoa Bảo Ngọc"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Đỗ Khoa Bảo Ngọc (Bí thư chi đoàn trường Tiểu học Nguyễn Trãi)",
+          "Lê Quang Tình (Đoàn viên chi đoàn trường Tiểu học Nguyễn Trãi)",
+          "Mai Hồng Hân (Đoàn viên chi đoàn trường Tiểu học Nguyễn Trãi)"
+        ]
       },
       {
         "code": "TTH.CD.THNTB",
@@ -1746,7 +2168,22 @@
           "proof_links": "https://www.facebook.com/profile.php?id=100064153506962",
           "meeting_proof": "https://www.facebook.com/profile.php?id=100064153506962",
           "next_month_plan": "1. Sinh hoạt “Chủ điểm tháng 12”\n2. Thăm hỏi và tặng quà cho gia đình cựu Chiến Bình trên địa bàn phường.\n3. Tổ chức cho Đoàn viên và Học sinh dâng hương dâng hoa tại đài liệt sĩ Phường Tân Thới Hiệp\nCTTN: Chi ĐOÀN đang quyên góp cũng như tìm thêm 1 số mạnh thường quân để thực hiện"
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Nguyễn Lư Hải",
+            "Nguyễn Thị Kim Ngân"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Nguyễn Hoàng Khánh Linh (Ủy viên Ban Chấp hành chi đoàn trường Tiểu học Nguyễn Thái Bình)",
+          "Nguyễn Lư Hải (Bí thư chi đoàn trường Tiểu học Nguyễn Thái Bình)",
+          "Nguyễn Thị Kim Ngân (Ủy viên Ban Chấp hành chi đoàn trường Tiểu học Nguyễn Thái Bình)"
+        ]
       },
       {
         "code": "TTH.CD.THVTS",
@@ -1754,7 +2191,28 @@
         "level": "Tiểu học",
         "member_count": 26,
         "dues_6m_vnd": 260000,
-        "secretary": "Võ Trần Lâm (0353988015)"
+        "secretary": "Võ Trần Lâm (0353988015)",
+        "deputy_secretary": "Nguyễn Trường An",
+        "youth_project_2026": {
+          "name": "Hỗ trợ chăm lo cho học sinh lớp phổ cập tại TH Lê Văn Thọ",
+          "description": "Đăng ký hỗ trợ, chăm lo cho các em học sinh lớp phổ cập tại Trường Tiểu học Lê Văn Thọ (dự kiến trao tặng mỗi em 10 kg gạo và 200.000 đồng)."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Cao Thị Thương",
+            "VÕ TRẦN LÂM"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Cao Thị Thương (Ủy viên Ban Chấp hành chi đoàn trường Tiểu học Võ Thị Sáu)",
+          "Hoàng Thị Như Ngọc (Ủy viên Ban Chấp hành chi đoàn trường Tiểu học Võ Thị Sáu)",
+          "Nguyễn Trường An (Phó Bí thư chi đoàn trường Tiểu học Võ Thị Sáu)",
+          "Võ Trần Lâm (Bí thư chi đoàn trường Tiểu học Võ Thị Sáu)"
+        ]
       },
       {
         "code": "TTH.CD.THCSNCT",
@@ -1767,7 +2225,20 @@
         "youth_project_2026": {
           "name": "Thư viện xanh học đường",
           "description": "Đăng ký thay đổi, sắp xếp kệ sách và thiết kế không gian thư viện xanh. Công trình nhằm tạo không gian đọc sách thân thiện, thuận tiện cho học sinh tra cứu tài liệu và phát triển văn hóa đọc."
-        }
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 1,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Nguyễn Anh Thư",
+            "LÊ THỊ BẢO NGỌC"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Đỗ Đình Đề (Bí thư chi đoàn trường THCS Nguyễn Chí Thanh)"
+        ]
       },
       {
         "code": "TTH.CD.THCSNHI",
@@ -1787,6 +2258,15 @@
           "proof_links": "- Hưởng ứng ngày văn hoá Việt Nam: https://www.facebook.com/share/154CvtCkgUv/?mibextid=wwXIfr\n- Chi đoàn hỗ trợ hội thu kế hoạch nhỏ: https://www.facebook.com/share/1dKkWgUgk1/?mibextid=wwXIfr",
           "meeting_proof": "https://www.facebook.com/share/p/1S2dYhsrXg/?mibextid=wwXIfr",
           "next_month_plan": "1. Công tác tuyên truyền, giáo dục và tập hợp đoàn viên thanh niên:\n* Đẩy mạnh tuyên truyền các ngày lễ lớn, sự kiện chính trị quan trọng trong tháng tới thông qua các kênh truyền thông nội bộ (nhóm Zalo Chi đoàn, bảng tin, sinh hoạt dưới cờ).\n* Đổi mới hình thức sinh hoạt Chi đoàn theo hướng thiết thực, lồng ghép các hoạt động giao lưu văn hóa, thể thao hoặc tọa đàm chuyên môn để thu hút, tập hợp đông đảo đoàn viên thanh niên tham gia.\n* Nắm bắt kịp thời tâm tư, nguyện vọng của đoàn viên trẻ và đội viên/học sinh để có hình thức động viên, hỗ trợ phù hợp; tiếp tục bồi dưỡng, giới thiệu thanh niên ưu tú đứng vào hàng ngũ của Đoàn.\n**3. Công tác chuyên môn và hoạt động phong trào khác:**\n* Tiếp tục phát huy vai trò xung kích của đoàn viên trong việc ứng dụng công nghệ thông tin, chuyển đổi số vào công tác giảng dạy và quản lý.\n* Tham gia đầy đủ, nhiệt tình các phong trào thi đua, hoạt động tình nguyện vì cộng đồng do Đoàn phường/xã và Đoàn cấp trên phát động."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 5,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "PHAN THỊ THUỲ LINH"
+          ]
         }
       },
       {
@@ -1808,7 +2288,19 @@
           "proof_links": "https://drive.google.com/drive/folders/1tFnTT4q97_G9lOz0oeiJZS6V5jc8DF83?usp=sharing",
           "meeting_proof": "https://drive.google.com/drive/folders/1tFnTT4q97_G9lOz0oeiJZS6V5jc8DF83?usp=sharing",
           "next_month_plan": "Tiếp tục thực hiện giai đoạn 2 công trình thanh niên \nSinh hoạt chi đoàn tháng 12 , Họp giao ban....\nTiếp tục tham gia và hỗ trợ các phong trào của lien doi,trường và đoàn phường tổ chức....\nTiếp tục bồi dưỡng tư tưởng và chuyên môn theo quy định của Đảng và nhà nước."
-        }
+        },
+        "rating_2026": "Bằng khen Thành Đoàn",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Trần Thế Hoàng Thiên"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Lê Thị Huyền Trang (Đoàn viên chi đoàn trường THCS Nguyễn Huệ)"
+        ]
       },
       {
         "code": "TTH.CD.GVTHPTVTT",
@@ -1819,16 +2311,26 @@
         "youth_project_2026": {
           "name": "Kho học liệu số hỗ trợ học sinh",
           "description": "Đăng ký tập hợp, phân loại và chia sẻ bài giảng, tài liệu ôn tập, bài tập tham khảo cho học sinh. Công trình nhằm hỗ trợ giáo viên đổi mới phương pháp giảng dạy, tạo điều kiện để học sinh tự học và củng cố kiến thức."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 2,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Nguyễn Hoàng Minh Khôi",
+            "HỒ THỊ THƯ"
+          ]
         }
       },
       {
         "code": "TTH.DT.THPTVTT",
         "name": "Đoàn Trường THPT Võ Trường Toản",
         "level": "THPT",
-        "member_count": 1389,
+        "member_count": 1515,
         "dues_6m_vnd": 1852000,
         "deputy_secretary": "Dư Trương Lan Ngọc (0776123043)",
-        "secretary": "Dư Trương Lan Ngọc (Phó Bí thư phụ trách)",
+        "secretary": "Nguyễn Hoàng Nguyên",
         "youth_project_2026": {
           "name": "Trường học xanh, không rác thải nhựa",
           "description": "Đăng ký bố trí điểm thu gom rác tái chế, vệ sinh khuôn viên trường và tuyên truyền hạn chế đồ nhựa dùng một lần. Công trình nhằm góp phần hình thành thói quen phân loại rác, giữ gìn môi trường học đường xanh, sạch, đẹp."
@@ -1840,13 +2342,24 @@
           "proof_links": "- Tuyên truyền Kỷ niệm 80 năm Ngày Pháp luật Việt Nam (09/11/1946 – 09/11/2026): https://www.facebook.com/share/p/18rRSZJKDY/?mibextid=wwXIfr\n- Tuyên truyền Kỷ niệm 96 năm Ngày truyền thống Mặt trận Tổ quốc Việt Nam (18/11/1930 – 18/11/2026): https://www.facebook.com/share/p/1JXF9fq34V/?mibextid=wwXIfr\n- Tuyên truyền Kỷ niệm 80 năm Ngày thành lập Hội Chữ thập đỏ Việt Nam (23/11/1946 – 23/11/2026): https://www.facebook.com/share/p/1JRz1wj3qu/?mibextid=wwXIfr\n- Hội thi văn nghệ chào mừng 20/11: https://www.facebook.com/share/p/19vtKzfuVB/?mibextid=wwXIfr\n- Cuộc thi sáng tạo trang sách Tri ân thầy cô và Cuộc thi cắm hoa handmade (tái chế): https://www.facebook.com/share/p/19pruEbRCA/?mibextid=wwXIfr\n- Cuộc thi ảnh “Khoảnh khắc tri ân 20/11”: \n+ Khối 10: https://www.facebook.com/share/p/1CQniojLrt/?mibextid=wwXIfr\n+ Khối 11: https://www.facebook.com/share/p/1Ax5rDj1Xd/?mibextid=wwXIfr\n+ Khối 12: https://www.facebook.com/share/p/19qnyiiifg/?mibextid=wwXIfr\n- Lễ chào mừng Ngày Nhà giáo Việt Nam (20/11/2026): https://www.facebook.com/share/p/1EVCLukEgA/?mibextid=wwXIfr",
           "meeting_proof": "Không có",
           "next_month_plan": "- Tổ chức các hoạt động tuyên truyền, giáo dục truyền thống nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 — 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân.\n- Phát động phong trào thi đua học tập tốt, rèn luyện nghiêm túc chuẩn bị cho kỳ thi kiểm tra cuối học kỳ 1 năm học 2026 — 2027.\n- Duy trì nền nếp trực cờ đỏ, kiểm tra tác phong học sinh và giữ vệ sinh môi trường học đường xanh — sạch — đẹp.\n- Triển khai các hoạt động tình nguyện mùa đông, chăm lo cho học sinh có hoàn cảnh khó khăn nhân dịp cuối năm"
+        },
+        "rating_2026": "Bằng khen Thành Đoàn",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Ngô Đức Kỳ",
+            "Nguyễn Hoàng Nguyên",
+            "Nguyễn Lê Bảo Ngọc"
+          ]
         }
       },
       {
         "code": "TTH.DT.THPTVA",
         "name": "Đoàn Trường THPT Việt Âu",
         "level": "THPT",
-        "member_count": 732,
+        "member_count": 1185,
         "dues_6m_vnd": 976000,
         "secretary": "Huỳnh Văn Toàn (0336606062)",
         "youth_project_2026": {
@@ -1860,7 +2373,87 @@
           "proof_links": "1. https://www.facebook.com/share/p/1TwQcBJfyM/ ;  https://www.facebook.com/share/v/155CribUfA3/\n2. https://www.facebook.com/share/v/19wPyyBxPt/\n3. https://www.facebook.com/share/p/1CMwdCk4x1/\n4. https://www.facebook.com/share/p/1CUXaJgMaU/",
           "meeting_proof": "BCH Đoàn trường chủ trì tổ chức sinh hoạt Chi đoàn với các nội dung sau:\n1. Triển khai, kiểm tra và đánh giá các hoạt động chào mừng Ngày Nhà giáo Việt Nam 20/11.\n2. Triển khai các chương trình, hoạt động do Đoàn cấp trên phát động.\n3. Đánh giá tình hình hoạt động, công tác Đoàn và phong trào thanh niên của các Chi đoàn trong tháng 11.\n4. Nắm bắt tình hình tư tưởng, tâm tư, nguyện vọng của đoàn viên, thanh niên.\n5. Tuyên truyền ý thức chấp hành nội quy nhà trường, xây dựng văn hóa học đường và nâng cao tinh thần trách nhiệm của đoàn viên.\n6. Triển khai phương hướng, nhiệm vụ và các hoạt động trọng tâm trong tháng 12.\n7. Trao đổi, giải đáp thắc mắc và tiếp nhận các ý kiến, đề xuất, kiến nghị của các Chi đoàn.",
           "next_month_plan": "1. Chuẩn bị công tác hội trại 9/1.\n2. chuẩn bị công tác triển khai hội trại xuân truyền thống Việt Âu.\n3. Tiếp tục tham gia các hoạt động do Sở GD, Đoàn cấp trên tổ chức nếu phù hợp điều kiện nhà trường.\n4. Triển khai công trình thanh niên: Tiến hành biên tập tư liệu, thiết kế không gian hồ chí minh số; Tổ chức thực hiện và kiểm tra các chi đoàn thực hiện công trình không gian xanh Việt Âu."
-        }
+        },
+        "rating_2026": "Bằng khen Thành Đoàn",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 2,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Phạm Anh Tài",
+            "Nguyễn Thị Ngọc Hạnh"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Huỳnh Bảo Nhi (Ủy viên Ban Chấp hành Đoàn trường THPT Việt Âu)",
+          "Huỳnh Văn Toàn (Bí thư Đoàn trường THPT Việt Âu)",
+          "Nguyễn Thị Ngọc Hạnh (Ủy viên Ban Chấp hành Đoàn trường THPT Việt Âu)"
+        ]
+      },
+      {
+        "code": "TTH.CD.MN195",
+        "name": "Chi đoàn Trường Mầm non 19/5",
+        "level": "Mầm non",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn MN 19/5",
+        "youth_project_2026": {
+          "name": "Mảng xanh thanh niên",
+          "description": "Tổ chức dọn dẹp vệ sinh trường, lớp; thực hiện sản phẩm tái chế trồng cây xanh xung quanh trường và lớp học."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.MNHT",
+        "name": "Chi đoàn Trường Mầm non Hiệp Thành",
+        "level": "Mầm non",
+        "member_count": 10,
+        "dues_6m_vnd": 100000,
+        "secretary": "BCH Chi đoàn MN Hiệp Thành",
+        "youth_project_2026": {
+          "name": "Nếp sống văn minh nơi đến trường",
+          "description": "Tuyên truyền, vận động đoàn viên, nhân viên xây dựng lối sống lành mạnh, thân thiện; rèn kỹ năng giao tiếp lễ phép cho trẻ."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.MNTDDV",
+        "name": "Chi đoàn Trường Mầm non Thần Đồng Đất Việt",
+        "level": "Mầm non",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn MN Thần Đồng Đất Việt",
+        "youth_project_2026": {
+          "name": "Tái tạo sân chơi cho trẻ",
+          "description": "Tái tạo, trang trí góc sân chơi ngoài trời cho trẻ mầm non từ nguyên vật liệu tái chế an toàn."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.MNDP",
+        "name": "Chi đoàn Trường Mầm non Đông Phương",
+        "level": "Mầm non",
+        "member_count": 3,
+        "dues_6m_vnd": 30000,
+        "secretary": "BCH Chi đoàn MN Đông Phương",
+        "youth_project_2026": {
+          "name": "Mảng xanh và đồ chơi sáng tạo cho bé",
+          "description": "Cải tạo mảng xanh, vệ sinh khu sinh hoạt và làm đồ chơi giáo dục sáng tạo từ vật liệu tái chế."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.MNHL",
+        "name": "Chi đoàn Trường Mầm non Hồng Lam",
+        "level": "Mầm non",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn MN Hồng Lam",
+        "youth_project_2026": {
+          "name": "Lớp học xanh, thân thiện",
+          "description": "Bổ sung cây xanh học đường và góc trải nghiệm thiên nhiên giúp trẻ rèn ý thức bảo vệ môi trường."
+        },
+        "rating_2026": "Hoàn thành Tốt"
       }
     ],
     "hcsn_llvt_dn_units": [
@@ -1876,7 +2469,22 @@
         "youth_project_2026": {
           "name": "Số hóa tài liệu và hỗ trợ khai thác thư viện điện tử",
           "description": "Đăng ký sắp xếp, số hóa tài liệu phục vụ tuyên truyền và hướng dẫn người dân, thanh thiếu nhi khai thác thư viện điện tử. Công trình nhằm góp phần phát triển văn hóa đọc, nâng cao khả năng tiếp cận thông tin và phục vụ hoạt động văn hóa tại địa phương."
-        }
+        },
+        "sector": "HCSN & LLVT",
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 4,
+          "post_merge_count": 2,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Nguyễn Thị Thu Hiền",
+            "Nguyễn Hùng Vĩ",
+            "Nguyễn Anh Duy"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Nguyễn Thị Hoàng Yến (Đoàn viên chi đoàn Trung tâm Cung ứng dịch vụ công phường)"
+        ]
       },
       {
         "code": "TTH.CD.DVCI",
@@ -1887,6 +2495,14 @@
         "youth_project_2026": {
           "name": "Tuyến đường xanh, sạch, đẹp",
           "description": "Đăng ký vệ sinh tuyến đường, thu gom rác, chăm sóc cây xanh và tuyên truyền bỏ rác đúng nơi quy định. Công trình nhằm góp phần cải thiện cảnh quan, nâng cao ý thức bảo vệ môi trường và chất lượng phục vụ cộng đồng."
+        },
+        "sector": "HCSN & LLVT",
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 0,
+          "post_merge_count": 0,
+          "monthly_report_nov": false,
+          "recent_attendees": []
         }
       },
       {
@@ -1902,6 +2518,20 @@
           "proof_links": "Bổ sung sau",
           "meeting_proof": "Bổ sung sau",
           "next_month_plan": "Duy trì sinh hoạt chi đoàn hàng tháng, tổ chức dọn về sinh tại đơn vị,"
+        },
+        "sector": "HCSN & LLVT",
+        "youth_project_2026": {
+          "name": "Văn phòng Xanh – Công sở Văn minh 2026",
+          "description": "Duy trì vệ sinh công sở, thực hiện công tác dân vận và chuyển đổi số hồ sơ đầu tư xây dựng."
+        },
+        "rating_2026": "Hoàn thành Tốt",
+        "attendance_summary_2026": {
+          "total_attended": 3,
+          "post_merge_count": 3,
+          "monthly_report_nov": true,
+          "recent_attendees": [
+            "Lê Lý Hùng"
+          ]
         }
       },
       {
@@ -1913,7 +2543,21 @@
         "youth_project_2026": {
           "name": "Heo đất đồng đội",
           "description": "Đăng ký thực hiện công trình “Heo đất đồng đội”, vận động đoàn viên đóng góp hằng tháng tùy theo khả năng, kết hợp nguồn tăng gia sản xuất của chi đoàn để chăm lo cho đoàn viên quân nhân có hoàn cảnh khó khăn đột xuất. Tổng kinh phí dự kiến: 4.560.000 đồng."
-        }
+        },
+        "sector": "HCSN & LLVT",
+        "deputy_secretary": "Phan Thành Nghĩa",
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 1,
+          "post_merge_count": 1,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "LÊ DUY LONG"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Phan Thành Nghĩa (Ủy viên Ban Chấp hành chi đoàn Dân quân)"
+        ]
       },
       {
         "code": "TTH.CD.CONGAN",
@@ -1924,7 +2568,21 @@
         "youth_project_2026": {
           "name": "Học bổng chiến sỹ",
           "description": "Đăng ký trao 03 học bổng, mỗi học bổng trị giá 1.000.000 đồng, cho thiếu nhi có hoàn cảnh khó khăn; đồng thời chăm lo dụng cụ học tập cho 01 thiếu nhi trong suốt năm học 2025 - 2026. Kinh phí học bổng dự kiến: 3.000.000 đồng."
-        }
+        },
+        "sector": "HCSN & LLVT",
+        "deputy_secretary": "Lâm Sơn Thịnh",
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 2,
+          "post_merge_count": 1,
+          "monthly_report_nov": false,
+          "recent_attendees": [
+            "Lâm Sơn Thịnh"
+          ]
+        },
+        "tntt_2026_nominees": [
+          "Lâm Sơn Thịnh (Phó Bí thư chi đoàn Công an phường)"
+        ]
       },
       {
         "code": "TTH.DT.THIENLOC",
@@ -1935,7 +2593,184 @@
         "youth_project_2026": {
           "name": "Cổng trường an toàn, thân thiện",
           "description": "Đăng ký vệ sinh khu vực cổng trường, bố trí nội dung tuyên truyền và hỗ trợ phụ huynh đưa đón trẻ đúng vị trí. Công trình nhằm góp phần giữ gìn trật tự, hạn chế ùn tắc và tạo môi trường an toàn cho trẻ."
+        },
+        "sector": "Ngoài nhà nước",
+        "rating_2026": "Hoàn thành Xuất sắc",
+        "attendance_summary_2026": {
+          "total_attended": 0,
+          "post_merge_count": 0,
+          "monthly_report_nov": false,
+          "recent_attendees": []
         }
+      },
+      {
+        "code": "TTH.DT.THIENHUONG",
+        "name": "Đoàn Công ty Cổ phần Thực phẩm Thiên Hương",
+        "sector": "Ngoài nhà nước",
+        "member_count": 24,
+        "dues_6m_vnd": 240000,
+        "secretary": "BCH Đoàn Công ty Thiên Hương",
+        "youth_project_2026": {
+          "name": "Dây chuyền sản xuất sạch, an toàn",
+          "description": "Vệ sinh, sắp xếp khu vực sản xuất, tuyên truyền an toàn lao động và an toàn vệ sinh thực phẩm cho thanh niên công nhân."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.DUCTRI",
+        "name": "Chi đoàn Nhà sách Đức Trí",
+        "sector": "Ngoài nhà nước",
+        "member_count": 3,
+        "dues_6m_vnd": 30000,
+        "secretary": "BCH Chi đoàn Nhà sách Đức Trí",
+        "youth_project_2026": {
+          "name": "Góc sách chia sẻ cho thanh thiếu nhi",
+          "description": "Vận động, phân loại sách và bố trí góc sách chia sẻ phát triển văn hóa đọc trong cộng đồng."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.HKVINA",
+        "name": "Chi đoàn Công ty TNHH May HK VINA",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn May HK VINA",
+        "youth_project_2026": {
+          "name": "Khu vực sản xuất gọn gàng, an toàn",
+          "description": "Sắp xếp dụng cụ, nguyên vật liệu sản xuất và tuyên truyền an toàn lao động, PCCC trong doanh nghiệp."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.CNSG",
+        "name": "Chi đoàn Công ty TNHH Công Nghiệp Sài Gòn",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn Công nghiệp Sài Gòn",
+        "youth_project_2026": {
+          "name": "Cơ sở sản xuất xanh, an toàn",
+          "description": "Vệ sinh nhà xưởng, sắp xếp vật tư và phổ biến quy trình bảo hộ lao động, phòng cháy chữa cháy."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.DOMINGO",
+        "name": "Chi đoàn Công ty TNHH DOMINGO",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn DOMINGO",
+        "youth_project_2026": {
+          "name": "Đồng hành cùng thanh niên công nhân",
+          "description": "Thăm hỏi, vận động hỗ trợ thanh niên công nhân có hoàn cảnh khó khăn và chia sẻ kỹ năng an toàn lao động."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.THANHHAIANH",
+        "name": "Chi đoàn Công ty TM-DV Thanh Hải Anh",
+        "sector": "Ngoài nhà nước",
+        "member_count": 3,
+        "dues_6m_vnd": 30000,
+        "secretary": "BCH Chi đoàn Thanh Hải Anh",
+        "youth_project_2026": {
+          "name": "Đồng hành cùng thanh niên công nhân",
+          "description": "Chăm lo cho 02 thanh niên công nhân có hoàn cảnh khó khăn tại công ty (kinh phí 1.000.000 đồng)."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.CONGTYLE",
+        "name": "Chi đoàn Công ty Lê",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn Công ty Lê",
+        "youth_project_2026": {
+          "name": "Cơ sở an toàn",
+          "description": "Triển khai công tác bảo đảm an toàn lao động, phòng chống cháy nổ tại cơ sở sản xuất."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.NYJVINA",
+        "name": "Chi đoàn Công ty NYJ ViNa",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn NYJ ViNa",
+        "youth_project_2026": {
+          "name": "Sân chơi cho thanh niên công nhân",
+          "description": "Tổ chức sân chơi giao lưu và chăm lo cho 03 thanh niên công nhân khó khăn (kinh phí dự kiến 3.000.000 đồng)."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.DREAMHOUSE",
+        "name": "Chi đoàn Nhà trọ Dream House",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn Nhà trọ Dream House",
+        "youth_project_2026": {
+          "name": "Khu nhà trọ xanh, an toàn",
+          "description": "Vệ sinh khu vực sinh hoạt chung, tuyên truyền PCCC và giữ gìn an ninh trật tự tại khu nhà trọ thanh niên công nhân."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.FLAMINPOP",
+        "name": "Chi đoàn Công ty Flaminpop",
+        "sector": "Ngoài nhà nước",
+        "member_count": 3,
+        "dues_6m_vnd": 30000,
+        "secretary": "BCH Chi đoàn Flaminpop",
+        "youth_project_2026": {
+          "name": "Cơ sở an toàn",
+          "description": "Triển khai các giải pháp an toàn lao động và phòng chống cháy nổ tại cơ sở."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.MAYHOAHUNG",
+        "name": "Chi đoàn Công ty May Hoa Hưng",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn May Hoa Hưng",
+        "youth_project_2026": {
+          "name": "Góc tuyên truyền an toàn lao động cho thanh niên công nhân",
+          "description": "Bố trí góc tuyên truyền, hướng dẫn bảo hộ lao động và bảo đảm lối thoát nạn thông thoáng tại xưởng may."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.HANAMAN3",
+        "name": "Chi đoàn Công ty TNHH May Hà Nam An 3",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn May Hà Nam An 3",
+        "youth_project_2026": {
+          "name": "Đồng hành chăm lo con em thanh niên công nhân",
+          "description": "Vận động và trao tặng đồ dùng học tập cho con em thanh niên công nhân có hoàn cảnh khó khăn."
+        },
+        "rating_2026": "Hoàn thành Tốt"
+      },
+      {
+        "code": "TTH.CD.HTXTN",
+        "name": "Chi đoàn Hợp tác xã Thương mại Dịch vụ Thanh niên",
+        "sector": "Ngoài nhà nước",
+        "member_count": 5,
+        "dues_6m_vnd": 50000,
+        "secretary": "BCH Chi đoàn HTX TMDV Thanh niên",
+        "youth_project_2026": {
+          "name": "Gian hàng thanh niên văn minh, thân thiện",
+          "description": "Niêm yết thông tin minh bạch, khuyến khích thanh toán không dùng tiền mặt và hạn chế túi ni lông."
+        },
+        "rating_2026": "Hoàn thành Tốt"
       }
     ],
     "lien_doi_units": [
@@ -2020,11 +2855,14 @@
     "clubs_and_teams": [
       {
         "name": "Câu lạc bộ Sức Trẻ",
-        "type": "Sở thích & Tình nguyện"
+        "type": "Sở thích & Tình nguyện",
+        "leader": "Vũ Hoàng Nam (Chủ nhiệm - 0344448790)",
+        "award_note": "Đơn vị nòng cốt Trại RL 2026 (9 trại sinh)"
       },
       {
         "name": "Câu lạc bộ Kiến Lam",
-        "type": "Sở thích & Văn hóa"
+        "type": "Sở thích & Văn hóa",
+        "leader": "Nguyễn Quốc Chí (Chủ nhiệm)"
       },
       {
         "name": "Câu lạc bộ Phụ trách thiếu nhi",

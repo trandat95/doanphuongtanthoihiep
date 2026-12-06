@@ -767,6 +767,43 @@ export default function UnitDetailDrawer({
                   )}
                 </div>
               )}
+
+              {/* 2026 Youth Project, Rating & Awards */}
+              {(unit.data.rating_2026 || unit.data.youth_project_2026 || unit.data.tntt_2026_nominees) && (
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2">
+                  {unit.data.rating_2026 && (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-gray-800">Xếp loại năm 2026:</span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          unit.data.rating_2026.includes('Xuất sắc') || unit.data.rating_2026.includes('Bằng khen')
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-emerald-100 text-emerald-700'
+                        }`}
+                      >
+                        ★ {unit.data.rating_2026}
+                      </span>
+                    </div>
+                  )}
+                  {unit.data.youth_project_2026 && (
+                    <div>
+                      <p className="font-bold text-emerald-800">
+                        Công trình Thanh niên 2026: {unit.data.youth_project_2026.name}
+                      </p>
+                      <p className="text-[11px] text-emerald-900/90 mt-0.5">
+                        {unit.data.youth_project_2026.description}
+                      </p>
+                    </div>
+                  )}
+                  {unit.data.tntt_2026_nominees && unit.data.tntt_2026_nominees.length > 0 && (
+                    <div className="pt-1 border-t border-emerald-200/60">
+                      <p className="font-bold text-amber-800 text-[11px]">
+                        Thanh niên tiên tiến 2026: {unit.data.tntt_2026_nominees.join(' • ')}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>

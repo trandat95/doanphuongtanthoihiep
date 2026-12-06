@@ -134,37 +134,37 @@ function UnitsPageInner() {
       unitOverrides[item.data.code]?.memberCount ?? item.data.member_count;
     const kpItems = allUnifiedBranches.filter((i) => i.kind === 'KP');
     const schItems = allUnifiedBranches.filter((i) => i.kind === 'SCHOOL');
+    const isPrivateEnt = (i: UnifiedBranch) =>
+      i.kind === 'HCSN' && (i.data.sector === 'Ngoài nhà nước' || i.data.code.startsWith('TTH.DT.'));
     const hcsnItems = allUnifiedBranches.filter(
-      (i) => i.kind === 'HCSN' && !i.data.code.startsWith('TTH.DT.')
+      (i) => i.kind === 'HCSN' && !isPrivateEnt(i)
     );
-    const dnItems = allUnifiedBranches.filter(
-      (i) => i.kind === 'HCSN' && i.data.code.startsWith('TTH.DT.')
-    );
+    const dnItems = allUnifiedBranches.filter((i) => isPrivateEnt(i));
     return [
       {
         block: 'Khu phố' as const,
-        label: '26 Chi đoàn Khu phố',
+        label: `${kpItems.length} Chi đoàn Khu phố`,
         units: kpItems.length,
         members: kpItems.reduce((s, i) => s + getCount(i), 0),
         color: 'from-sky-50 to-blue-100/70 border-sky-200 text-[#0056A3]',
       },
       {
         block: 'Trường học' as const,
-        label: '16 Chi đoàn Trường học',
+        label: `${schItems.length} Chi đoàn Trường học`,
         units: schItems.length,
         members: schItems.reduce((s, i) => s + getCount(i), 0),
         color: 'from-indigo-50 to-violet-100/70 border-indigo-200 text-indigo-700',
       },
       {
         block: 'HCSN & LLVT' as const,
-        label: '5 HCSN & LLVT',
+        label: `${hcsnItems.length} HCSN & LLVT`,
         units: hcsnItems.length,
         members: hcsnItems.reduce((s, i) => s + getCount(i), 0),
         color: 'from-emerald-50 to-teal-100/70 border-emerald-200 text-emerald-700',
       },
       {
         block: 'Ngoài nhà nước' as const,
-        label: 'Ngoài nhà nước / DN',
+        label: `${dnItems.length} Ngoài nhà nước / DN`,
         units: dnItems.length,
         members: dnItems.reduce((s, i) => s + getCount(i), 0),
         color: 'from-amber-50 to-orange-100/70 border-amber-200 text-amber-700',
@@ -188,7 +188,8 @@ function UnitsPageInner() {
     const q = normalizeVi(search);
     return allUnifiedBranches.filter((item) => {
       const isPrivateEnterprise =
-        item.kind === 'HCSN' && item.data.code.startsWith('TTH.DT.');
+        item.kind === 'HCSN' &&
+        (item.data.sector === 'Ngoài nhà nước' || item.data.code.startsWith('TTH.DT.'));
 
       if (blockFilter === 'Khu phố' && item.kind !== 'KP') return false;
       if (blockFilter === 'Trường học' && item.kind !== 'SCHOOL') return false;

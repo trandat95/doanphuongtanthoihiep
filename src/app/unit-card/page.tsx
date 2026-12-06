@@ -48,6 +48,11 @@ function UnitCardInner() {
         meetingLocation:
           ov?.congressLocation || kp.congress_2026_2027?.location || `Văn phòng Khu phố ${kp.kp_number}`,
         youthProject: kp.youth_project_2026,
+        rating2026: kp.rating_2026,
+        deputySecretary: undefined as string | undefined,
+        tnttNominees: kp.tntt_2026_nominees,
+        nhcsxhGroup: kp.nhcsxh_group,
+        attendanceSummary: kp.attendance_summary_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -66,6 +71,11 @@ function UnitCardInner() {
         meetingTime: 'Theo lịch sinh hoạt Chi đoàn trường',
         meetingLocation: sch.name,
         youthProject: sch.youth_project_2026,
+        rating2026: sch.rating_2026,
+        deputySecretary: sch.deputy_secretary,
+        tnttNominees: sch.tntt_2026_nominees,
+        nhcsxhGroup: undefined as string | undefined,
+        attendanceSummary: sch.attendance_summary_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -77,6 +87,8 @@ function UnitCardInner() {
         name: hcsn.name,
         orgLabel: hcsn.code.startsWith('TTH.DT.')
           ? 'Đoàn cơ sở Doanh nghiệp'
+          : hcsn.sector === 'Ngoài nhà nước'
+          ? 'Chi đoàn Ngoài nhà nước / DN'
           : 'Chi đoàn HCSN / LLVT',
         members: ov?.memberCount ?? hcsn.member_count,
         secretary: ov?.secretaryName || hcsn.secretary || 'Đang cập nhật',
@@ -84,6 +96,11 @@ function UnitCardInner() {
         meetingTime: 'Sinh hoạt định kỳ hàng tháng',
         meetingLocation: ov?.address || hcsn.address || db.metadata.address,
         youthProject: hcsn.youth_project_2026,
+        rating2026: hcsn.rating_2026,
+        deputySecretary: hcsn.deputy_secretary,
+        tnttNominees: hcsn.tntt_2026_nominees,
+        nhcsxhGroup: undefined as string | undefined,
+        attendanceSummary: hcsn.attendance_summary_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -100,6 +117,11 @@ function UnitCardInner() {
         meetingTime: `${ld.chi_doi_count} Chi đội đang sinh hoạt`,
         meetingLocation: ld.name,
         youthProject: undefined,
+        rating2026: 'Liên đội Hoàn thành Xuất sắc',
+        deputySecretary: undefined as string | undefined,
+        tnttNominees: undefined as string[] | undefined,
+        nhcsxhGroup: undefined as string | undefined,
+        attendanceSummary: undefined,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -112,9 +134,14 @@ function UnitCardInner() {
         members: db.metadata.administrative_context.total_union_members,
         secretary: 'Phạm Hữu Lộc (Bí thư Đoàn phường)',
         phone: '0938603982',
-        meetingTime: 'Điều hành thường xuyên 55 cơ sở Đoàn – Đội',
+        meetingTime: 'Điều hành thường xuyên các cơ sở Đoàn – Đội',
         meetingLocation: db.metadata.address,
         youthProject: undefined,
+        rating2026: 'Bằng khen Thành Đoàn TP.HCM 2026',
+        deputySecretary: 'Võ Thị Thùy Dương & Huỳnh Công Luận',
+        tnttNominees: undefined as string[] | undefined,
+        nhcsxhGroup: undefined as string | undefined,
+        attendanceSummary: undefined,
         avatarOverride: undefined,
       };
     }
@@ -220,6 +247,17 @@ function UnitCardInner() {
                     <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 font-bold text-[#0056A3]">
                       {unitInfo.code}
                     </span>
+                    {unitInfo.rating2026 && (
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
+                          unitInfo.rating2026.includes('Xuất sắc') || unitInfo.rating2026.includes('Bằng khen')
+                            ? 'bg-amber-50 border-amber-200 text-amber-800'
+                            : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        }`}
+                      >
+                        ★ {unitInfo.rating2026}
+                      </span>
+                    )}
                     <span>•</span>
                     <span className="font-medium">{unitInfo.orgLabel}</span>
                     <span>•</span>
@@ -288,6 +326,12 @@ function UnitCardInner() {
                   <strong className="text-gray-800">Phụ trách / Bí thư:</strong>{' '}
                   {unitInfo.secretary}
                 </p>
+                {unitInfo.deputySecretary && (
+                  <p>
+                    <strong className="text-gray-800">Phó Bí thư / Phụ trách thêm:</strong>{' '}
+                    {unitInfo.deputySecretary}
+                  </p>
+                )}
                 <p className="flex items-start gap-2">
                   <MapPin className="h-4 w-4 shrink-0 text-[#0056A3] mt-0.5" />
                   <span>
@@ -302,7 +346,36 @@ function UnitCardInner() {
                     {unitInfo.meetingTime}
                   </span>
                 </p>
+                {unitInfo.attendanceSummary && (
+                  <p className="text-gray-600">
+                    <strong className="text-gray-800">Tham gia &amp; Điểm danh 2026:</strong>{' '}
+                    {unitInfo.attendanceSummary.total_attended} kỳ
+                    {unitInfo.attendanceSummary.monthly_report_nov ? ' • Đã nộp BC tháng 11' : ''}
+                  </p>
+                )}
               </div>
+
+              {unitInfo.tnttNominees && unitInfo.tnttNominees.length > 0 && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1 text-gray-700">
+                  <p className="font-bold text-amber-800">
+                    Gương Thanh niên tiên tiến làm theo lời Bác 2026
+                  </p>
+                  <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-amber-900">
+                    {unitInfo.tnttNominees.map((nom, i) => (
+                      <li key={i}>{nom}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {unitInfo.nhcsxhGroup && (
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 text-[11px] text-indigo-900">
+                  <strong className="block font-bold text-indigo-800 mb-0.5">
+                    Ủy thác Vay vốn NHCSXH:
+                  </strong>
+                  <span>{unitInfo.nhcsxhGroup}</span>
+                </div>
+              )}
 
               {unitInfo.youthProject && (
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-1 text-gray-700">
