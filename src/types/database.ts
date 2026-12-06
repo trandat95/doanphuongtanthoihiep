@@ -78,6 +78,22 @@ export interface KhuPhoBranch {
     location: string;
     time: string;
   };
+  youth_project_2026?: { name: string; description: string };
+  november_2026_report?: {
+    reporter: string;
+    email: string;
+    activities: string;
+    proof_links: string;
+    meeting_proof: string;
+    next_month_plan: string;
+  };
+  nov_cds_campaign?: {
+    participated: string;
+    volunteers: string;
+    frequency: string;
+    notes: string;
+    suggestion: string;
+  };
 }
 
 export interface SchoolYouthUnion {
@@ -87,6 +103,16 @@ export interface SchoolYouthUnion {
   member_count: number;
   dues_6m_vnd: number;
   secretary?: string;
+  deputy_secretary?: string;
+  youth_project_2026?: { name: string; description: string };
+  november_2026_report?: {
+    reporter: string;
+    email: string;
+    activities: string;
+    proof_links: string;
+    meeting_proof: string;
+    next_month_plan: string;
+  };
 }
 
 export interface HcsnUnit {
@@ -99,6 +125,15 @@ export interface HcsnUnit {
   established_decision?: string;
   secretary?: string;
   total_workers?: number;
+  youth_project_2026?: { name: string; description: string };
+  november_2026_report?: {
+    reporter: string;
+    email: string;
+    activities: string;
+    proof_links: string;
+    meeting_proof: string;
+    next_month_plan: string;
+  };
 }
 
 export interface UnionMember {
@@ -136,6 +171,8 @@ export interface LienDoiUnit {
   tpt_teachers?: number;
   tpt_fulltime?: number;
   tpt_name?: string;
+  total_students?: number;
+  classes_count?: number;
 }
 
 export interface KpiTarget {
@@ -189,6 +226,7 @@ export interface DocumentItem {
   title: string;
   scope: string;
   type: string;
+  drive_url?: string;
 }
 
 export interface NgttbCandidate {

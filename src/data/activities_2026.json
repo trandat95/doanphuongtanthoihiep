@@ -406,5 +406,65 @@
     "impact_summary": "Tư liệu hoạt động thực tế năm 2026 lưu trữ từ Google Drive Đoàn phường (chuẩn WebP).",
     "image_url": "/images/activities-2026/tap-huan-bch-doan-toan-thanh-2026.webp",
     "drive_folder": "Điểm cầu Tập huấn Ban Chấp hành Đoàn Toàn Thành nhiệm kỳ 2026 – 2027"
+  },
+  {
+    "slug": "bien-gioi-nghia-tinh-2026",
+    "title": "Chương trình \"Biên giới Nghĩa tình\" – Chia sẻ yêu thương, Tiếp sức đến trường tại Tân Biên, Tây Ninh",
+    "category": "Thiện nguyện - An sinh",
+    "unit_code": "TTH.BTV",
+    "unit_name": "Ủy ban MTTQ & Đoàn phường Tân Thới Hiệp",
+    "activity_date": "2026-08-21",
+    "location": "Xã Tân Biên, tỉnh Tây Ninh",
+    "impact_summary": "Trao tặng 10 xe đạp, 5.000 tập trắng và 100 cặp học sinh khó khăn vùng biên giới.",
+    "image_url": "/images/activities-2026/bien-gioi-nghia-tinh-2026.webp",
+    "drive_folder": "Biên giới nghĩa tình 2026"
+  },
+  {
+    "slug": "chu-nhat-xanh-168-mam-non",
+    "title": "Ngày Chủ nhật xanh lần thứ 168 tại Cụm Trường Mầm non – Chung tay giữ gìn sân chơi xanh",
+    "category": "Công trình Thanh niên",
+    "unit_code": "TTH.CD.MNHD",
+    "unit_name": "Chi đoàn Trường Mầm non Hoa Đào & Cụm Trường học",
+    "activity_date": "2026-09-20",
+    "location": "Trường Mầm non Hoa Đào, Phường Tân Thới Hiệp",
+    "impact_summary": "Đoàn viên giáo viên tổng vệ sinh sân trường, thu gom lá rụng, chăm sóc bồn hoa cho trẻ.",
+    "image_url": "/images/activities-2026/chu-nhat-xanh-168-mam-non.webp",
+    "drive_folder": "hinh anh cnx 168"
+  },
+  {
+    "slug": "chu-nhat-xanh-168-khu-pho",
+    "title": "Ngày Chủ nhật xanh lần thứ 168 tại Địa bàn Dân cư – Xóa cỏ dại, làm sạch vỉa hè tuyến hẻm",
+    "category": "Công trình Thanh niên",
+    "unit_code": "TTH.CD.KP12",
+    "unit_name": "Chi đoàn Khu phố & Nhân dân Tân Thới Hiệp",
+    "activity_date": "2026-09-20",
+    "location": "Tuyến đường khu dân cư Phường Tân Thới Hiệp",
+    "impact_summary": "Phát quang cỏ dại, dọn dẹp vệ sinh, giữ gìn mỹ quan đô thị xanh – sạch – đẹp.",
+    "image_url": "/images/activities-2026/chu-nhat-xanh-168-khu-pho.webp",
+    "drive_folder": "hinh anh cnx 168"
+  },
+  {
+    "slug": "tiep-xuc-cu-tri-khu-pho-2026",
+    "title": "Đoàn viên Khu phố tham gia Hội nghị Tiếp xúc Cử tri & Sinh hoạt Cộng đồng tại Khu dân cư",
+    "category": "Truyền thống & Văn hóa",
+    "unit_code": "TTH.CD.KP24",
+    "unit_name": "Chi đoàn Khu phố 24 & Khu dân cư",
+    "activity_date": "2026-11-28",
+    "location": "Nhà sinh hoạt cộng đồng Khu phố, P. Tân Thới Hiệp",
+    "impact_summary": "Đoàn viên nòng cốt tham gia hỗ trợ hậu cần, ghi nhận ý kiến cử tri khu dân cư.",
+    "image_url": "/images/activities-2026/tiep-xuc-cu-tri-khu-pho-2026.webp",
+    "drive_folder": "Hoạt động Khu phố cuối năm 2026"
+  },
+  {
+    "slug": "tap-huan-bi-thu-doan-toan-quoc-2026",
+    "title": "Tổng kết Lớp Bồi dưỡng Bí thư Đoàn xã, phường, đặc khu năm 2026 – Lớp số 7, 8, 9",
+    "category": "Chuyển đổi số",
+    "unit_code": "TTH.BTV",
+    "unit_name": "Thường trực Đoàn phường Tân Thới Hiệp",
+    "activity_date": "2026-10-27",
+    "location": "Điểm cầu Trung ương Đoàn TNCS Hồ Chí Minh",
+    "impact_summary": "Nâng cao năng lực lãnh đạo, điều hành công tác Đoàn cấp cơ sở theo mô hình mới.",
+    "image_url": "/images/activities-2026/tap-huan-bi-thu-doan-toan-quoc-2026.webp",
+    "drive_folder": "Doan 2027"
   }
 ]

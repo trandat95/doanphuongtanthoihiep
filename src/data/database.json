@@ -20,8 +20,16 @@
       "total_pioneers_and_children": 21158,
       "total_youth_union_members_lhtn": 798
     },
-    "generated_at": "2026-12-05T09:28:00+07:00",
-    "schema_reference": "architecture_doan_phuong_tan_thoi_hiep.md (17 tables)"
+    "generated_at": "2026-12-06T09:15:00+07:00",
+    "schema_reference": "architecture_doan_phuong_tan_thoi_hiep.md (17 tables)",
+    "drive_sync_summary": {
+      "last_deep_dive": "2026-12-06T09:15:00+07:00",
+      "november_reports_synced": 33,
+      "cds_reports_synced": 22,
+      "cttn_projects_synced": 47,
+      "documents_total": 25,
+      "gallery_photos_total": 39
+    }
   },
   "rbac_roles": [
     {
@@ -79,7 +87,9 @@
         "position": "Bí thư Đoàn phường; Phó Chủ tịch Ủy ban MTTQ Việt Nam phường; Chủ tịch Hội đồng Đội phường; Phó ban kiêm nhiệm Ban Kinh tế - Ngân sách HĐND phường",
         "phone": "0935794634",
         "email": "doanphuongtanthoihiep@gmail.com",
-        "kpi_2026": 95.19
+        "kpi_2026": 95.19,
+        "education_degree": "Cử nhân Luật; Cử nhân QT Du lịch Nhà hàng - Khách sạn",
+        "political_level": "Trung cấp LLCT"
       },
       {
         "id": "btv_02",
@@ -91,7 +101,9 @@
         "position": "Phó Bí thư Đoàn phường; Phó Chủ tịch Hội LHTN Việt Nam phường; Chuyên viên Ủy ban MTTQ Việt Nam phường",
         "phone": "0359939225",
         "email": "doanphuongtanthoihiep@gmail.com",
-        "responsibility": "Phụ trách hồ sơ thi đua, khen thưởng và công tác Hội"
+        "responsibility": "Phụ trách hồ sơ thi đua, khen thưởng và công tác Hội",
+        "education_degree": "Cử nhân Quản lý Nhà nước",
+        "political_level": "Trung cấp LLCT"
       },
       {
         "id": "btv_03",
@@ -101,8 +113,10 @@
         "hometown": "Phường Tân Thới Hiệp, TP. Hồ Chí Minh",
         "role_code": "TT",
         "position": "Phó Bí thư Đoàn phường; Chủ tịch Hội LHTN Việt Nam phường; Phó Chánh Văn phòng HĐND và UBND phường",
-        "phone": "",
-        "email": ""
+        "phone": "0356579791",
+        "email": "",
+        "education_degree": "Kỹ sư Điện; Cử nhân Luật Kinh tế",
+        "political_level": "Trung cấp LLCT"
       },
       {
         "id": "btv_04",
@@ -113,7 +127,10 @@
         "role_code": "BTV",
         "position": "Ủy viên Ban Thường vụ Đoàn phường; Phó Chủ tịch Hội LHTN Việt Nam phường",
         "phone": "",
-        "email": ""
+        "email": "",
+        "education_degree": "Cử nhân Luật",
+        "political_level": "Sơ cấp LLCT",
+        "workplace": "TT Cung ứng Dịch vụ công phường"
       },
       {
         "id": "btv_05",
@@ -124,7 +141,10 @@
         "role_code": "BTV",
         "position": "Ủy viên Ban Thường vụ, Phó Chủ nhiệm UBKT Đoàn phường; Phó Bí thư Chi đoàn các Cơ quan Đảng",
         "phone": "",
-        "email": ""
+        "email": "",
+        "education_degree": "Kỹ sư Điều khiển tàu biển; Kỹ sư CNTT",
+        "political_level": "Sơ cấp LLCT",
+        "workplace": "Văn phòng Đảng ủy phường"
       }
     ],
     "hoi_dong_doi_thuong_truc": [
@@ -172,6 +192,281 @@
         "phone": "",
         "email": ""
       }
+    ],
+    "bch_roster_2025_2030": [
+      {
+        "stt": 1,
+        "group": "Cơ cấu cơ quan chuyên trách",
+        "full_name": "Phạm Hữu Lộc",
+        "birth_year": 1992,
+        "gender": "Nam",
+        "degree": "Cử nhân Luật; Cử nhân Quản trị du lịch nhà hàng - khách sạn",
+        "political_level": "Trung  cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "Phó ban kiêm nhiệm ban KTNS - HĐND phường",
+        "union_position": "Bí thư Đoàn phường",
+        "workplace": "UB MTTQ VN phường"
+      },
+      {
+        "stt": 2,
+        "group": "Cơ cấu cơ quan chuyên trách",
+        "full_name": "Võ Thị Thùy Dương",
+        "birth_year": 1999,
+        "gender": "Nữ",
+        "degree": "Cử nhân QLNN",
+        "political_level": "Trung cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Phó Bí thư Đoàn phường",
+        "workplace": "UB MTTQ VN phường"
+      },
+      {
+        "stt": 3,
+        "group": "Cơ cấu cơ quan chuyên trách",
+        "full_name": "Huỳnh Công Thắng",
+        "birth_year": 2001,
+        "gender": "Nam",
+        "degree": "Cử nhân Luật",
+        "political_level": "Sơ cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Ủy viên Ban Thường vụ Đoàn phường",
+        "workplace": "TT CUDVC"
+      },
+      {
+        "stt": 4,
+        "group": "Cơ cấu địa bàn dân cư",
+        "full_name": "Nguyễn Hữu Tiến",
+        "birth_year": 2000,
+        "gender": "Nam",
+        "degree": "ĐH Quản trị nhân lực",
+        "political_level": "Sơ cấp",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "Ủy viên Ban chấp hành, Bí thư chi Đoàn khu phố 3",
+        "workplace": "Khu phố 3"
+      },
+      {
+        "stt": 5,
+        "group": "Cơ cấu địa bàn dân cư",
+        "full_name": "Nguyễn Bảo Ngọc",
+        "birth_year": 2002,
+        "gender": "Nữ",
+        "degree": "TC mầm non",
+        "political_level": "Sơ cấp",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "Ủy viên Ban chấp hành, Bí thư chi đoàn khu phố 11",
+        "workplace": "Khu phố 11"
+      },
+      {
+        "stt": 6,
+        "group": "Cơ cấu địa bàn dân cư",
+        "full_name": "Nguyễn Hữu Trường Thi",
+        "birth_year": 2003,
+        "gender": "Nam",
+        "degree": "Cử nhân quản lý nhà nươc",
+        "political_level": "Sơ cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Bí thư Chi đoàn khu phố 44",
+        "workplace": "Khu phố 44"
+      },
+      {
+        "stt": 7,
+        "group": "Cơ cấu địa bàn dân cư",
+        "full_name": "Trương Phạm Minh Thư",
+        "birth_year": 2008,
+        "gender": "Nữ",
+        "degree": "",
+        "political_level": "Sơ cấp",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "Bí thư chi đoàn khu phố 55",
+        "workplace": "Khu phố 55"
+      },
+      {
+        "stt": 8,
+        "group": "Cơ cấu địa bàn dân cư",
+        "full_name": "Lê Trung Kiên",
+        "birth_year": 2005,
+        "gender": "Nam",
+        "degree": "Đang học Quản lý nhà nước",
+        "political_level": "Sơ cấp",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "Bí thư chi đoàn khu phố 46",
+        "workplace": "Khu phố 46"
+      },
+      {
+        "stt": 9,
+        "group": "Cơ cấu địa bàn dân cư",
+        "full_name": "Đang khuyết",
+        "birth_year": "",
+        "gender": "",
+        "degree": "",
+        "political_level": "",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "",
+        "workplace": ""
+      },
+      {
+        "stt": 10,
+        "group": "Cơ cấu khu vực Trường học",
+        "full_name": "Võ Trần Lâm",
+        "birth_year": 1996,
+        "gender": "Nam",
+        "degree": "Giáo viên Tiểu học",
+        "political_level": "Sơ cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Ủy viên Ban chấp hành, Bí thư Chi đoàn TH Võ Thị Sáu",
+        "workplace": "Trường tiểu học  Võ Thị Sáu"
+      },
+      {
+        "stt": 11,
+        "group": "Cơ cấu khu vực Trường học",
+        "full_name": "Đỗ Đình Đề",
+        "birth_year": 1993,
+        "gender": "Nam",
+        "degree": "Cử nhân",
+        "political_level": "Sơ cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Ủy viên Ban chấp hành, Bí thư chi Đoàn THCS Nguyễn Chí Thanh",
+        "workplace": "Trường THCS  Nguyễn Chí Thanh"
+      },
+      {
+        "stt": 12,
+        "group": "Cơ cấu khu vực Trường học",
+        "full_name": "Nguyễn Thị Huế",
+        "birth_year": 1994,
+        "gender": "Nữ",
+        "degree": "Cử nhân sư phạm tiểu học",
+        "political_level": "Sơ cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Bí thư Chi đoàn trường tiểu học Lê Văn Thọ",
+        "workplace": "Trường tiểu học  Lê Văn Thọ"
+      },
+      {
+        "stt": 13,
+        "group": "Cơ cấu khu vực Trường học",
+        "full_name": "Lương Đỗ Phương Vy",
+        "birth_year": 1999,
+        "gender": "Nữ",
+        "degree": "Cử nhân Sư phạm GDMN",
+        "political_level": "Sơ cấp",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "Bí thư Chi đoàn trường Mầm non Hoa Phong Lan",
+        "workplace": "Trường Mầm non  Hoa Phong Lan"
+      },
+      {
+        "stt": 14,
+        "group": "Cơ cấu hành chính sự nghiệp",
+        "full_name": "Huỳnh Công Luận",
+        "birth_year": 1996,
+        "gender": "Nam",
+        "degree": "Kỹ sư điện, Cử nhân Luật kinh tế",
+        "political_level": "Trung  cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "Phó Chánh VP HĐND và UBND/P",
+        "union_position": "Phó Bí thư Đoàn phường",
+        "workplace": "Văn phòng UBND  phường Tân Thới Hiệp"
+      },
+      {
+        "stt": 15,
+        "group": "Cơ cấu hành chính sự nghiệp",
+        "full_name": "Phạm Hồng Huy",
+        "birth_year": 1997,
+        "gender": "Nam",
+        "degree": "Kỹ sư Điều khiển tàu biển, Kỹ sư CNTT (Đang học liên thông Đại học CNTT)",
+        "political_level": "Sơ cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Ủy viên Ban Thường vụ Đoàn phường",
+        "workplace": "Văn phòng Đảng ủy  phường Tân Thới Hiệp"
+      },
+      {
+        "stt": 16,
+        "group": "Cơ cấu hành chính sự nghiệp",
+        "full_name": "Đang khuyết",
+        "birth_year": "",
+        "gender": "",
+        "degree": "",
+        "political_level": "",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "",
+        "workplace": ""
+      },
+      {
+        "stt": 17,
+        "group": "Cơ cấu hành chính sự nghiệp",
+        "full_name": "Đang khuyết",
+        "birth_year": "",
+        "gender": "",
+        "degree": "",
+        "political_level": "",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "",
+        "workplace": ""
+      },
+      {
+        "stt": 18,
+        "group": "Cơ cấu lực lượng vũ trang",
+        "full_name": "Đang khuyết",
+        "birth_year": "",
+        "gender": "",
+        "degree": "",
+        "political_level": "",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "Bí thư Chi đoàn dân quân phường",
+        "workplace": "Ban Chỉ huy Quân sự phường Tân Thới Hiệp"
+      },
+      {
+        "stt": 19,
+        "group": "Cơ cấu lực lượng vũ trang",
+        "full_name": "Đinh Công Luận",
+        "birth_year": 1996,
+        "gender": "Nam",
+        "degree": "Cử nhân Cảnh sát  PCCC",
+        "political_level": "Trung cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Bí thư Chi đoàn Công an phường",
+        "workplace": "Ban Chỉ huy Công  an phường Tân Thới Hiệp"
+      },
+      {
+        "stt": 20,
+        "group": "Cơ cấu Khu vực công nhân lao động",
+        "full_name": "Trương Thị Như Ý",
+        "birth_year": 1997,
+        "gender": "Nữ",
+        "degree": "Cử nhân Sư phạm GDMN",
+        "political_level": "Sơ cấp",
+        "party_status": "Đảng viên",
+        "gov_position": "",
+        "union_position": "Bí thư Chi đoàn trường mầm non Hoa Mai 2",
+        "workplace": "Trường mầm non  tư thục Hoa Mai 2"
+      },
+      {
+        "stt": 21,
+        "group": "Cơ cấu Khu vực công nhân lao động",
+        "full_name": "Đang khuyết",
+        "birth_year": "",
+        "gender": "",
+        "degree": "",
+        "political_level": "",
+        "party_status": "",
+        "gov_position": "",
+        "union_position": "",
+        "workplace": ""
+      }
     ]
   },
   "units": {
@@ -199,6 +494,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 1",
           "time": "18h ngày 31/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "tuyến hẻm sáng xanh sạch đẹp",
+          "description": "Đăng ký thực hiện tuyến hẻm sáng, xanh, sạch, đẹp tại hẻm 60 Nguyễn Thị Kiểu và hẻm 119 Lê Văn Khương."
+        },
+        "november_2026_report": {
+          "reporter": "Lương Gia Huy - Bí Thư Chi Đoàn -0938154403",
+          "email": "huyinu333@gmail.com",
+          "activities": "Chủ động huy động lực 11 thành viên đoàn khám sức khoẻ, tổ chức đại hội 4 thành viên , tham gia làm trò chơi ném vòng cho cụm",
+          "proof_links": "https://www.facebook.com/share/p/1cmiJ8SNQe/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/19zYjc1xyt/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/p/1Fp59j3c1W/?mibextid=wwXIfr",
+          "next_month_plan": "Sẽ kêu gọi thêm đoàn viên mới có trong khu phố"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "4 đoàn viên",
+          "frequency": "2 ngày / tuần",
+          "notes": "Thuận lợi :người dân tích cực tham gia quá trình\nKhó khắn : ko có",
+          "suggestion": ""
         }
       },
       {
@@ -224,6 +538,18 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 2",
           "time": "18h ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Tuyến đường Thanh Niên",
+          "description": "Đăng ký treo 252 lá cờ Tổ quốc nhân dịp Quốc khánh 2/9 trên 02 tuyến đường Nguyễn Thị Kiểu và HT33."
+        },
+        "november_2026_report": {
+          "reporter": "NGUYỄN THANH TRÚC - BÍ THƯ - 0793463215",
+          "email": "thanhhtruc110@gmail.com",
+          "activities": "Tổ chức Đoàn Viên hỗ trợ cài app công dân số người dân và hỗ trợ thu tiền KT thường niên KP, số lượng ĐV khoảng 1-2 bạn phân bố nhau hỗ trợ\nChi Đoàn số lượng hiện tahi 8 bạn số lượng giữ nguyên từ lúc trao Quyết định",
+          "proof_links": "Chi Đoàn chụp lại chưa post bài trên các trang mạng ạ",
+          "meeting_proof": "Dạ vẫn chưa ạ",
+          "next_month_plan": "Tập hợp ĐV thanh niên chủ yếu Chủ nhật vừa sinh hoạt Đoàn viên, vừa làm CN xanh và triển khai hoạt động công trình Thanh niên cuối năm."
         }
       },
       {
@@ -249,6 +575,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 3",
           "time": "18h ngày 23/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "đường cờ tổ quốc",
+          "description": "Đăng ký treo 206 lá cờ Tổ quốc nhân dịp Quốc khánh 2/9 trên 04 tuyến đường HT35, HT33, Nguyễn Thị Kiểu và Nguyễn Thị Đặng."
+        },
+        "november_2026_report": {
+          "reporter": "Vũ Thị Hoài Thư - Bí thư chi Đoàn - 0355295216",
+          "email": "tuhhoai12345@gmail.com",
+          "activities": "Tham gia hỗ trợ khám sức khoẻ toàn dân và tuyên truyền người dân cài đặt app công dân số TPHCM",
+          "proof_links": "https://drive.google.com/drive/folders/1yOqntKQ2hbb9pgyn8o0gPjrC5cuRTXXW",
+          "meeting_proof": "Dự kiến sinh hoạt vào 28/11",
+          "next_month_plan": "Chủ động rà soát, nắm danh sách thanh niên trên địa bàn, đặc biệt là thanh niên mới chuyển đến, thanh niên chưa tham gia tổ chức Đoàn để vận động, kết nối và giới thiệu tham gia sinh hoạt.\nĐẩy mạnh tuyên truyền các chủ trương của Đảng, chính sách, pháp luật của Nhà nước và các hoạt động của Đoàn – Hội.\nTích cực tham gia các hoạt động, phong trào do Đoàn phường phát động.\nTổ chức các hoạt động tình nguyện, an sinh xã hội và chăm lo cho thiếu nhi, người dân có hoàn cảnh khó khăn trên địa bàn."
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "3",
+          "frequency": "1 ngày/tuần đi vào buổi tối",
+          "notes": "Thuận lợi: Được hỗ trợ từ ban điều hành khu phố, Cskv và LL ANCS cùng đi đến các tuyến hẻm\nKhó khăn: một số người dân chưa chịu hợp tác để ra khám sức khoẻ cũng như cài app cds",
+          "suggestion": ""
         }
       },
       {
@@ -274,6 +619,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 4",
           "time": "18h ngày 29/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "đường cờ tổ quốc",
+          "description": "Đăng ký thực hiện tuyến đường cờ Tổ quốc với 40 lá cờ trên đường HT45, dọc theo khu phố, chào mừng Quốc khánh 2/9. Tổng kinh phí dự kiến: 7.000.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Bảo Ngọc- Bí thư- 0812128561",
+          "email": "chipnhonguyen@gmail.com",
+          "activities": "Phối hợp với chi đoàn kp 1, hỗ trợ công tác khám sức khoẻ. Phối hợp cùng khu phố 4 hỗ trợ công tác khám sức khoẻ. Tham gia hỗ trợ đại hội đoàn kết dân tộc tại kp4",
+          "proof_links": "Không đăng bài tuyên truyền",
+          "meeting_proof": "Không có",
+          "next_month_plan": "Họp chi đoàn tháng 12, lên ý tưởng và phân công thực hiện công trình thanh niên"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "1",
+          "frequency": "1n/tuần, tối,",
+          "notes": "K có",
+          "suggestion": ""
         }
       },
       {
@@ -299,6 +663,18 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 5",
           "time": "14h30 ngày 01/11/2026"
+        },
+        "youth_project_2026": {
+          "name": "trao tặng học bổng cho 02 em thiếu nhi khó khăn",
+          "description": "Đăng ký trao tặng học bổng cho 02 em thiếu nhi khó khăn với tổng kinh phí dự kiến 1.000.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "Bùi Đức Thiện",
+          "email": "thienbuiduc2@gmail.com",
+          "activities": "Không",
+          "proof_links": "Không",
+          "meeting_proof": "https://www.facebook.com/share/1E6FMaBiX9/?mibextid=wwXIfr",
+          "next_month_plan": "Chủ động triển khai các hoạt động thiện nguyện ( chủ nhật xanh ) và mỗi đoàn viên giới thiệu thêm một thành viên mới"
         }
       },
       {
@@ -324,6 +700,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng KP 6, 7",
           "time": "8h30 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Tuyến đường cờ Tổ quốc",
+          "description": "Đăng ký vận động các hộ dân treo cờ các ngày lễ lớn 30/4, 19/5, 2/9 trên các tuyến đường hẻm 56, HT45, LVK."
+        },
+        "november_2026_report": {
+          "reporter": "Vũ Thị Xuân Anh - Bí thư Chi đoàn - 0326773538",
+          "email": "xuananh201003@gmail.com",
+          "activities": "1. Tổ chức lễ kết nạp Đảng cho Đoàn viên ưu tú\n2. Kết hợp với HTCT khu phố thực hiện Đại hội Đại đoàn kết toàn dân tộc",
+          "proof_links": "1. https://www.facebook.com/share/p/1A8ET2zt9M/?mibextid=wwXIfr\n2. https://www.facebook.com/share/p/1D4LpSNSdt/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/p/1DcuGHmAoz/?mibextid=wwXIfr",
+          "next_month_plan": "- Chi đoàn đã làm kế hoạch CTTN và gửi Cấp uỷ xem xét\n- Tháng T12 bắt đầu tập hợp các bạn đoàn viên và phân chia công việc phù hợp để làm CTTN"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "1",
+          "frequency": "2-3 ngày/ tuần, đi vào khoảng 9-11g, 15-16g",
+          "notes": "Khó khăn là người dân tưởng lừa đảo, khó hợp tác",
+          "suggestion": ""
         }
       },
       {
@@ -349,6 +744,17 @@
         "congress_2026_2027": {
           "location": "Văn phòng KP 6, 7",
           "time": "19h ngày 29/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Tuyến đường cờ tổ quốc",
+          "description": "Đăng ký treo 200 lá cờ vào các ngày lễ lớn 30/4, 1/5, 2/9 trên tuyến hẻm 25 và đường Lê Văn Khương."
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "5",
+          "frequency": "2 ngày/tuần, 3 buổi, đi buổi tối",
+          "notes": "Bận công việc, học tập giờ hành chính nên chỉ tận dụng đi buổi tối, tối thường chỉ đi đc 2 tiếng, 8h trở đi là người dân đóng cửa nghỉ",
+          "suggestion": ""
         }
       },
       {
@@ -374,6 +780,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng KP 8",
           "time": "18h ngày 28/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Tuyến đường cờ tổ quốc",
+          "description": "Đăng ký treo 40 lá cờ Tổ quốc nhân dịp Quốc khánh 2/9 trên đường HT45, phường Tân Thới Hiệp."
+        },
+        "november_2026_report": {
+          "reporter": "Phạm Quỳnh Như - Bí Thư - 0522184753",
+          "email": "fenny3550@gmail.com",
+          "activities": "Hỗ trợ tham gia các hoạt động hưởng ứng ngày Văn Hoá 24/11",
+          "proof_links": "https://www.facebook.com/share/p/1ERBB5jAwg/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/1AEVQgvz5Y/?mibextid=wwXIfr",
+          "meeting_proof": "Bổ sung sau",
+          "next_month_plan": "Sẽ huy động đoàn viên hiện có kêu gọi thêm các bạn đoàn viên mới"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "3 đến 5",
+          "frequency": "2b/1 tuần , có tuần 1b , đoàn viên trong giai đoạn thi nên cũng không thường xuyên được ạ",
+          "notes": "người dân đi làm cũng nhiều ạ nên chưa vận động được tốt",
+          "suggestion": ""
         }
       },
       {
@@ -399,6 +824,17 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 9",
           "time": "18h ngày 01/11/2026"
+        },
+        "youth_project_2026": {
+          "name": "ấn phẩm tuyên truyền phòng cháy chữa cháy",
+          "description": "Đăng ký thực hiện ấn phẩm tuyên truyền phòng cháy chữa cháy tại khu dân cư."
+        },
+        "nov_cds_campaign": {
+          "participated": "Không",
+          "volunteers": "",
+          "frequency": "",
+          "notes": "Bí thư chi đoàn không thông tin",
+          "suggestion": ""
         }
       },
       {
@@ -424,6 +860,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 10",
           "time": "17h30 ngày 31/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Công viên xanh – sạch – đẹp",
+          "description": "Đăng ký vẽ tranh tường phân loại rác tại nguồn, thường xuyên dọn dẹp, chăm sóc, trồng thêm 05 cây xanh tại công viên."
+        },
+        "november_2026_report": {
+          "reporter": "Đặng Hoàng Phát - Bí thư Chi đoàn - 0909517439",
+          "email": "dangphat19112007@gmail.com",
+          "activities": "Trong tháng 11 năm 2026, Chi đoàn Khu phố 10 tập trung triển khai công tác phối hợp với hệ thống chính trị Khu phố và chuẩn bị các nội dung hoạt động trong thời gian tới, cụ thể:\n- Phối hợp với hệ thống chính trị Khu phố trong công tác tuyên truyền, vận động người dân tham gia đợt khám sức khỏe, tải app SOS ANTT.\n- Phối hợp, hỗ trợ công tác tổ chức Ngày hội Đại đoàn kết toàn dân tộc ở  Khu phố nhân kỷ niệm 96 năm Ngày truyền thống Mặt trận Tổ quốc Việt Nam (18/11/1930 – 18/11/2026).\n- Duy trì việc thông tin, tuyên truyền các hoạt động của Khu phố và địa phương trên các nền tảng mạng xã hội.\n- Rà soát lực lượng đoàn viên, thanh niên, chuẩn bị nội dung và xây dựng phương hướng tổ chức các hoạt động Đoàn, phong trào thanh niên trong thời gian tới.",
+          "proof_links": "Không có",
+          "meeting_proof": "Chi đoàn dự kiến tổ chức sinh hoạt định kỳ tháng 11 vào ngày 26/11/2026. Link bài viết và hình ảnh minh chứng sẽ được cập nhật sau khi hoạt động diễn ra.",
+          "next_month_plan": "- Tiếp tục duy trì tổ chức sinh hoạt Chi đoàn định kỳ.\n- Chủ động phối hợp với Chi bộ, Ban điều hành Khu phố, Ban Công tác Mặt trận và các đoàn thể trong triển khai các hoạt động tại địa phương.\n- Căn cứ kế hoạch triển khai Chiến dịch “Xuân tình nguyện” năm 2027 của Đoàn phường, chủ động xây dựng kế hoạch tổ chức các hoạt động phù hợp với tình hình thực tế tại Khu phố 10; phối hợp với hệ thống chính trị Khu phố triển khai các hoạt động chăm lo Tết, thăm hỏi và trao tặng quà cho các hộ gia đình có hoàn cảnh khó khăn, thanh thiếu nhi và các đối tượng cần được quan tâm trên địa bàn.\n- Tăng cường vận động đoàn viên, thanh niên và huy động các nguồn lực xã hội cùng tham gia, góp phần mang đến một mùa xuân vui tươi, ấm áp, nghĩa tình cho người dân tại địa phương.\n- Tiếp tục triển khai công trình, phần việc thanh niên gắn với bảo vệ môi trường, xây dựng tuyến hẻm xanh – sạch – đẹp và giữ gìn an ninh trật tự tại địa bàn dân cư."
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "3",
+          "frequency": "Thời gian thực hiện: 04 buổi, tổ chức vào 04 buổi tối.\nThành phần tham gia: Đồng chí Trưởng Khu phố, Phó Trưởng Khu phố, Trưởng Ban CTMT, Cảnh sát khu vực, lực lượng ANCS cùng đại diện các ban, ngành, đoàn thể của Khu phố phối hợp thực hiện.",
+          "notes": "- Thuận lợi: Chi đoàn nhận đồng thời phối hợp với các ban, ngành, đoàn thể, Cảnh sát khu vực và lực lượng An ninh cơ sở tổ chức đến từng nhà, từng ngõ, từng khu nhà trọ để tuyên truyền, vận động và hỗ trợ người dân cài đặt ứng dụng SOS ANTT, Công dân số, vận động tham gia khám sức khỏe.\n- Khó khăn: Mặc dù đã tích cực tuyên truyền, vận động trong nhiều ngày, trực tiếp đến từng hộ dân và khu nhà trọ, nhưng số lượng người dân đến khám sức khỏe thực tế vẫn còn khá ít. Một số người dân làm việc tại các công ty, doanh nghiệp nên không có nhu cầu khám tại địa phương; một số trường hợp bận công việc, chưa sắp xếp được thời gian tham gia.",
+          "suggestion": ""
         }
       },
       {
@@ -449,6 +904,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 11",
           "time": "15h ngày 01/11/2026"
+        },
+        "youth_project_2026": {
+          "name": "sân chơi tái chế",
+          "description": "Đăng ký tái chế vỏ xe thành sân chơi cho thiếu nhi tại công viên Hạnh phúc xanh."
+        },
+        "november_2026_report": {
+          "reporter": "Dương Thị Thanh - Bí Thư - 0936779568",
+          "email": "thanh20893@gmail.com",
+          "activities": "1. Đại hội chi đoàn kp11: số lượng 12 đoàn viên, kinh phí 530.000₫\n2. Hỗ trợ khám sức khoẻ, cài đặt ap công dân (số 2-3đv)\n3. Kết hợp cụm 3 tham gia chò trơi dân gian: ô ăn quan ( số lượng 4 đv) \n4. Ngày đại đoàn kết khu phố 3 đv",
+          "proof_links": "1. Link đại hội chi đoàn: https://www.facebook.com/share/p/19xxErsACV/?mibextid=wwXIfr\n2. Hỗ trợ khám sức khoẻ, cài đặt ap công dân số: \nhttps://www.facebook.com/share/p/1Fq7MzqjiJ/?mibextid=wwXIfr\n3. Kết hợp cụm 3 tham gia chò trơi dân gian: \nhttps://www.facebook.com/share/p/1F4cN4YuEB/?mibextid=wwXIfr",
+          "meeting_proof": "Sau đại hội và buổi họp dự bị có họp mặt đoàn viên nhưng quên không chụp hình \nhttps://www.facebook.com/share/p/19xxErsACV/?mibextid=wwXIfr",
+          "next_month_plan": "Cũng cố thêm số lượng đoàn viên"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "1",
+          "frequency": "Đồng chí bí thư cũ Phan Châu Thành từ đợt phát động KSK toàn dân chỉ tham gia vài buổi, đến có mặt chút rồi về.",
+          "notes": "Trước đó tôi tham gia với chức danh CTV sức khỏe cộng đồng có những thuận lợi và khó khăn như sau:\n1.Khi đi riêng lẻ(nhóm 2-3 người) thì người dân sợ lừa đảo không phối hợp do gộp khu phố mới => đi theo đoàn kết hợp dân quân thì hiệu quả hơn.\n2. Người dân không chịu tải do nhà nước đưa ra nhiều ứng dụng quá nặng máy hoặc trong 1 hộ chỉ tải 1-2 người đại diện, tải xong là xóa \n3. Điện thoại người dân dùng đời cũ sẽ không tải được, hoặc không kết nối được do hệ điều hành không phù hợp. \n4. Người dân mua điện thoại từ cửa hàng, mật khẩu icloud của cửa hàng, không thể đổi => không thể tải ứng dụng mới. \n5. Mới đây khi có thông tin về việc hiến tạng ở trẻ em => Người dân càng cảnh giác, ngại đi khám sợ thử máu, kiểm tra sau này lấy nội tạng của họ.",
+          "suggestion": "Phần lớn người dân cho rằng quá nhiều ứng dụng, trong khi mỗi ứng dụng đều có sổ khám chữa bệnh, sổ theo dõi sức khỏe, hồ sơ sức khỏe. Việc tải thêm là không cần thiết, nhiều bất cập, rủi ro lộ thông tin cá nhân nên họ không phối hợp. Kiến nghị các đồng chí tối ưu ứng dụng, trấn an nhân dân trước những thông tin tiêu cực gần đây."
         }
       },
       {
@@ -474,6 +948,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 12",
           "time": "18h ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Trồng cây ở công viên hạnh phúc xanh",
+          "description": "Đăng ký dọn dẹp trồng 05 cây xanh tại công viên."
+        },
+        "november_2026_report": {
+          "reporter": "Võ Nhật Minh - Bí thư Chi Đoàn - 0966200508",
+          "email": "8.3vonhatminh2008@gmail.com",
+          "activities": "Ngày 15/11 sinh hoạt chi đoàn\nNgày 24/11 tổ chức hoạt động dọn dẹp, giữ gìn vệ sinh công viên Lê Văn Thọ\nĐã thực hiện chủ trương 1+1, kết nạp thêm được 1 bạn đoàn viên",
+          "proof_links": "https://www.facebook.com/share/p/19mnZMowVW/",
+          "meeting_proof": "https://www.facebook.com/share/p/1C7RstmpKi/",
+          "next_month_plan": "Tiếp tục đẩy mạnh 1+1\nCTTN dự kiến: lắp thêm các dụng cụ tập thể dục tại Công viên Lê Văn Thọ"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "4 - 5 bạn đoàn viên",
+          "frequency": "Khu phố 12: 85% người dân đã cài app công dân số và cập nhật số liệu khám sức khoẻ.(số liệu khu phố báo)\nChi đoàn thường xuyên hỗ trợ khu phố trong các đợt khám sức khỏe tại nhà sinh hoạt cộng đồng. Tham gia các đoàn do khu phố triển khai, thực hiện rà soát mời hộ dân và cập nhật ứng dụng công dân số. Mỗi đợt có 4-5 đoàn viên hỗ trợ.\nTrong đợt cao điểm ngày 09/11/2026 Khu phố 12 đã vận động được 60 người ra khám tại nhà sinh hoạt cộng đồng (tổng cả 3 khu phố 11.12.13 là 106 người ra khám). Đoàn viên khu phố 12 hỗ trợ cài đặt app Công dân số cho tất cả Ông bà, cô chú đến khám tại điểm.",
+          "notes": "App dễ thao tác, cập nhật, xem thông tin hồ sơ sức khỏe thuận tiện\nĐăng nhập hơi cực",
+          "suggestion": "chiều tối khu phố em có tổ chức khám sức khoẻ\nmột số anh chị , cô chú đăng nhập vô app công dân số bằng vneid nhưng mà nó lại hiện sang trang web tải vneid\nem có thử mở app vneid đăng nhập trước rồi nhưng vẫn không đăng nhập được\nem muốn hỏi là còn cách đăng nhập nào khác không ạ?\nem xin cảm ơn"
         }
       },
       {
@@ -500,6 +993,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 12",
           "time": "18h ngày 31/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Trao tặng 01 học bổng cho 01 đoàn viên có hoàn cảnh khó khăn",
+          "description": "Đăng ký trao tặng 01 học bổng cho 01 đoàn viên có hoàn cảnh khó khăn trị giá dự kiến 500.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "Trần Thị Như Ý",
+          "email": "nhuy83027@gmail.com",
+          "activities": "30/10/2026 tổ chức ĐHCĐ khu phố 13 với 11 đoàn viên tham gia\nTừ ngày 3-11/11, 2 đoàn viên đi cùng cô chú tuyên truyền, tải app CDS, SOS và lấy thông tin người dân đi khám và chưa đi khám sức khỏe tại địa phương\n9/11/2026, 7 đoàn viên hỗ trợ khám sức khỏe và tải app công dân số, đăng nhập VNID cho người dân tại Nhà sinh hoạt cộng đồng \n16/11, 4 đoàn viên tham gia hỗ trợ Đại hội đại đoàn kết dân tộc KP13 tại nhà sinh hoạt cộng đồng\n14/11 gắn cờ tại các tuyến đường HT49, HT22, Lê Văn Khương, Nguyễn Ảnh Thủ chào mừng ngày Đại hội đại đoàn kết và ngày Văn hóa Việt nam 24/11/2026\n21/11 Hoạt động cụm 3vien/kp Hưởng ứng Ngày hội “Tuần lễ Văn hóa – Đại đoàn kết” tại TTCUDV\n17/11 Hoạt động cụm 1 điven/kp GIÁO DỤC, CẢM HÓA THANH THIẾU NIÊN CHƯA NGOAN THÔNG QUA HOẠT ĐỘNG LAO ĐỘNG CÔNG ÍCH, VỆ SINH ĐÀI TƯỞNG NIỆM LIỆT SĨ\n21/11, 1 đoàn viên THAM GIA HỖ TRỢ RÀ SOÁT, THU THẬP HỒ SƠ PHÁP LÝ, CẬP NHẬT VÀ HOÀN THIỆN CƠ SỞ DỮ LIỆU QUỐC GIA VỀ ĐẤT ĐAI",
+          "proof_links": "https://www.facebook.com/share/1FKYSAkDCe/ (Đại hội đại đoàn kết 4dvien/kp13)\nhttps://www.facebook.com/share/p/1EH24mKohY/ (Hưởng ứng Ngày hội “Tuần lễ Văn hóa – Đại đoàn kết 3dvien/kp13)\nhttps://www.facebook.com/share/p/1HpwzPyrU6/ (gắn cờ chào mừng Đại hội Đại đoàn kết)\nhttps://www.facebook.com/share/p/1AC2zPu1i2/ (hỗ trợ khám skhoe 7 đoàn viên/kp13)\nhttps://www.facebook.com/share/p/1EAh1Hg8QP/ (đại hội chi đoàn khu phố)",
+          "meeting_proof": "Phó bí thư Khu phố 13, sẽ bổ sung link sau ngày khác trong tháng",
+          "next_month_plan": "- Đăng ký và thực hiện công trình thanh niên\n- Tạo các hdong tại địa phương thu hút đoàn viên TN tại địa phương\n- Tạo các hdong thể thao, tình nguyện cho cụm để các bạn đoàn viên giao lưu với nhau"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "4",
+          "frequency": "Ngày 3/11 đến 11/11 chia nhóm đi 2 bạn đi KP33 cũ, 2 bạn đi KP32 cũ, sáng trung trung bình đi từ 9h-11, chiều 4h30 - 8h có hôm đi đến 9h",
+          "notes": "- Thuận lợi:\nĐi cùng cô chú khu phố, lâu lâu có ancs hoặc dân quân hỗ trợ\n- Khó khăn:\nNgười dân kh hợp tác, đi kết hợp tải app công dân số và app SOS, không thống nhất được việc tải app giữa các thành viên trong tổ vận động (vdu người thì chỉ muốn hướng dẫn tải mỗi CDS thôi còn người thì muốn tải hết)",
+          "suggestion": "không"
         }
       },
       {
@@ -525,6 +1037,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 14",
           "time": "15h30 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Heo đất tặng bạn",
+          "description": "Đăng ký vận động đoàn viên chi đoàn tiết kiệm heo đất để trao tặng cho 01 thiếu nhi có hoàn cảnh khó khăn. Tổng kinh phí dự kiến: 500.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Trương Duy Thịnh- BTCĐ-0909489445",
+          "email": "2600030782@nttu.edu.vn",
+          "activities": "Dâng hương tại đài liệt sĩ An Phú Đông với 8 bạn Đoàn viên tham gia",
+          "proof_links": "https://www.facebook.com/share/p/1E5RdLEkcY/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/p/1E5RdLEkcY/?mibextid=wwXIfr",
+          "next_month_plan": "tập hợp được các bạn đoàn viên trên địa bàn nhiều hơn"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "4",
+          "frequency": "2 ngày 1 tuần,17g00 đến 19g00",
+          "notes": "đôi khi người dân k hợp tác ạ",
+          "suggestion": ""
         }
       },
       {
@@ -550,6 +1081,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 15",
           "time": "8h00 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Tặng quà cho các hộ gia đình chính sách, các hộ gia đình khó khăn của khu phố",
+          "description": "Đăng ký tặng quà cho 02 hộ gia đình chính sách nhân kỷ niệm ngày Thương binh – Liệt sĩ 27/7, với kinh phí dự kiến 800.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "Tô Thị Lan Anh - Bí thư - 0376244027",
+          "email": "riinkarashima27@gmail.com",
+          "activities": "Phối hợp cùng ban điều hành khu phố tổ chức Đại hội Đại đoàn kết khu phố 15\nPhối hợp cùng ban điều hành khu phố thực hiện gian hàng ẩm thực tại hội chợ phường",
+          "proof_links": "https://www.facebook.com/share/p/1A7qpYng46/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/1Dvxg1TWzd/?mibextid=wwXIfr",
+          "meeting_proof": "Tháng này khu phố 15 tổ chức sinh hoạt vào ngày 29/11 ạ",
+          "next_month_plan": "KP15 đang thực hiện công trình thanh niên trong tuần này, sẽ hoàn thành chậm nhất vào ngày 29/11."
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "2",
+          "frequency": "2 ngày/tuần, 2 buổi, 17h - 20h",
+          "notes": "Hầu hết nhân dân địa phương đều kiên nhẫn và hợp tác nghe hướng dẫn cài app, một bộ phận nhỏ cũng hỏi thêm một số vấn đề họ thắc mắc về app.",
+          "suggestion": ""
         }
       },
       {
@@ -575,6 +1125,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 16",
           "time": "18h30 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Tặng 02 phần quà cho trẻ em có hoàn cảnh khó khăn",
+          "description": "Đăng ký chăm lo, tặng 02 phần quà cho 02 trẻ em có hoàn cảnh khó khăn. Tổng kinh phí dự kiến: 1.000.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Trần Linh Phương- BTCĐ-0767483928",
+          "email": "linhphuong291205@gmail.com",
+          "activities": "Tham gia ngày hội Văn hoá VN \nHỗ trợ tổ chức ngày Đại đoàn kết dân tộc tại khu phố\nĐại hội chi đoàn",
+          "proof_links": "https://www.facebook.com/share/p/1JPeLyPDar/?mibextid=wwXIfr\nhttps://www.facebook.com/share/1939qBctob/?mibextid=wwXIfr\nhttps://www.facebook.com/share/14vxMZ4J2nh/?mibextid=wwXIfr",
+          "meeting_proof": "Do ngày 29/11 chi đoàn mới sắp xếp được lịch dinh hoạt nên sẽ báo cáo sau.",
+          "next_month_plan": "Vẫn tập hợp thêm nguồn đoàn viên"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "3",
+          "frequency": "1-2 ngày/ tuần, vào các buổi tối hoặc các ngày tổ chức khám sức khoẻ toàn dân tại khu phố",
+          "notes": "-Một số người dân còn hạn chế về thời gian tham gia khám sức khỏe; việc cài đặt và sử dụng ứng dụng Công dân số còn gặp khó khăn, nhất là đối với người cao tuổi và người chưa thành thạo công nghệ.\n-Số lượng đoàn viên tham gia công tác vận động còn hạn chế do đa số đoàn viên là học sinh, sinh viên, bận lịch học và lịch cá nhân nên khó bố trí thời gian tham gia, dẫn đến lực lượng hỗ trợ chưa đảm bảo.",
+          "suggestion": ""
         }
       },
       {
@@ -600,6 +1169,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 17",
           "time": "19h30 ngày 17/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Tuyến đường thanh niên",
+          "description": "Đăng ký vẽ tranh tường tuyên truyền bảo vệ môi trường, dọn dẹp vệ sinh, cạo xóa quảng cáo sai quy định tuyến đường Hoa Cúc."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Hữu Trường Thi - btcđ- 0902422410",
+          "email": "nguyenhuutruongthi2003@gmail.com",
+          "activities": "Đại hội chi đoàn khu phố; ngày hội đại đoàn kết toàn dân; tham dự, tổ chức gian hàng trò chơi hưởng ứng ngày văn hoá Việt Nam; hỗ trợ công tác khám sức khoẻ toàn dân; tham gia ngày hội Pháp luật Việt Nam",
+          "proof_links": "https://www.facebook.com/share/p/1MedNMiAUG/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/19zyPMbSdr/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/19pz5SGj9A/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/p/19instv4wW/?mibextid=wwXIfr",
+          "next_month_plan": "Không có"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "02",
+          "frequency": "1 buổi/1 ngày/ khi có lịch khám sức khoẻ tại địa bàn",
+          "notes": "Thiết bị không đủ đảm bảo để thu thập, kê khai các thông tin cho người dân; đa số đoàn viên bận lịch học chính, thêm nên còn bất cập trong việc hỗ trợ cho tổ.",
+          "suggestion": ""
         }
       },
       {
@@ -625,6 +1213,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 19",
           "time": "19h00 ngày 26/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Vườn xanh chung cư",
+          "description": "Đăng ký cải tạo khu vực đất trống ở hai đầu cổng ra vào chung cư, trồng các loại rau, hoa nhằm cải thiện cảnh quan, hạn chế việc thải rác bừa bãi tại khu vực quanh khu đất."
+        },
+        "november_2026_report": {
+          "reporter": "Lê Trung Kiên -BTCĐ- 0979025410",
+          "email": "trungkien210705@gmail.com",
+          "activities": "Hỗ trợ tổ chức ngày hội đại đoàn kết \nTham gia tổ chức gian hàng trò chơi dân gian ngày văn hoá Việt Nam 2026\nHỗ trợ công tác khám sức khoẻ cộng đồng",
+          "proof_links": "https://www.facebook.com/share/p/1RuHksA6sC/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/1DEcrkRM1K/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/19SRJLBb8f/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/p/1Huc1riTth/?mibextid=wwXIfr",
+          "next_month_plan": "Tổ chức các hoạt động gây quỹ chăm lo Tết cho các bạn có hoàn cảnh khó khăn"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "3",
+          "frequency": "Cuối tuần",
+          "notes": "Người dân vắng nhà",
+          "suggestion": ""
         }
       },
       {
@@ -656,6 +1263,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 19",
           "time": "19h00 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "đường cờ tổ quốc trên tuyến đường HT43",
+          "description": "Đăng ký thực hiện đường cờ Tổ quốc trên tuyến đường HT43 với 100 lá cờ."
+        },
+        "november_2026_report": {
+          "reporter": "Phạm Vũ Minh Anh",
+          "email": "pvma1401@gmail.com",
+          "activities": "- Kết nạp Đảng cho ĐVƯT ngày 8/11 (5 đoàn viên tham gia)  \n- Ra quân hỗ trợ khảo sát tình hình khám sức khoẻ, vận động người dân tham gia khám sức khoẻ và hướng dẫn cài đặt ứng dụng Công dân số TP. Hồ Chí Minh (10 đoàn viên tham gia)\n- Hỗ trợ điểm khám sức khoẻ ngày 15/11 (7 đoàn viên tham gia)\n- Tổ chức ngày Đại đoàn kế toàn dân tộc (15 đoàn viên tham gia)\n- Duy trì mô hình “SUẤT ĂN YÊU THƯƠNG - LAN TOẢ NGHĨA TÌNH” (5 đoàn viên tham gia)",
+          "proof_links": "https://www.facebook.com/share/p/1FTtm7EXaA/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/1CLiDyB8Cg/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/1A2DN569Yz/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/1Dmr4kkTtU/?mibextid=wwXIfr\nhttps://www.facebook.com/share/1AaPTxTBSG/?mibextid=wwXIfr",
+          "meeting_proof": "Các buổi sinh hoạt chi đoàn lồng ghép với các buổi tập văn nghệ cho ngày hội Đại đoàn kết toàn dân tộc",
+          "next_month_plan": "- Chuẩn bị thực hiện CTTN với mô hình “HỒI SINH ĐIỂM ĐEN - PHỦ XANH KHU PHỐ”\n- Tiếp tục tham gia, thực hiện các phong trào tại khu phố, phường\n- Dự kiến 20/12 kết hợp với CCB khu phố tổ chức chương trình ngày 22/12"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "10",
+          "frequency": "2 ngày/tuần",
+          "notes": "Cài đặt app Công dân số khá rắc rối",
+          "suggestion": "Không"
         }
       },
       {
@@ -681,6 +1307,10 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 20",
           "time": "18h30 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "an toàn giao thông qua những góc cua",
+          "description": "Đăng ký đặt 02 gương cầu lồi ở các góc cua tại tuyến đường Nguyễn Thị Búp."
         }
       },
       {
@@ -706,6 +1336,10 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 21",
           "time": "18h30 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Ngôi nhà xanh",
+          "description": "Đăng ký thực hiện thùng thu gom pin đã qua sử dụng tại khu phố nhằm bảo vệ môi trường."
         }
       },
       {
@@ -731,6 +1365,17 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 22",
           "time": "15h ngày 24/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "đường cờ tổ quốc",
+          "description": "Đăng ký treo 80 lá cờ Tổ quốc tại tuyến đường Nguyễn Ảnh Thủ."
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "1",
+          "frequency": "1 ngày/ tuần, 1 buổi, 18h",
+          "notes": "Khó khăn: đăng nhập app thông qua VNEID, có vài người không nhớ mật khẩu VNEID nên gặp khó khăn trong việc cài lại mật khẩu ạ",
+          "suggestion": ""
         }
       },
       {
@@ -756,6 +1401,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 23",
           "time": "8h30 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "trao tặng đồ dùng học tập cho các bạn trong khu phố",
+          "description": "Đăng ký trao tặng 02 bộ đồ dùng học tập cho em thiếu nhi học tốt, có hoàn cảnh khó khăn trong khu phố."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Đặng Thành Phúc - BTCĐ - 0932018543",
+          "email": "nguyenphuc018543@gmail.com",
+          "activities": "- Tổ chức thực hiện treo đường cờ Tổ quốc (18/11 và 24/11)\n- Hỗ trợ Ban Công tác Mặt trận tổ chức ngày hội Đại Đoàn kết toàn dân tộc 15/11\n- Ra quân hỗ trợ người dân cài app Công dân số TPHCM, VNIED.\n- Hỗ trợ Chi bộ thực hiện 4 Thủ tục hành chính của Đảng.\n- Tổ chức Đại hội Chi đoàn.\n- Tham gia ngày Hội tuyên truyền pháp luật.\n- Tham gia hỗ trợ Phòng Hạ Tầng thu thập làm sạch dữ liệu đất đai",
+          "proof_links": "https://www.facebook.com/share/1Dd7oENDJD/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/1Dd7oENDJD/?mibextid=wwXIfr",
+          "next_month_plan": "Tiếp tục kêu gọi đoàn viên tham gia chi đoàn.\nTích cực học tập đổi mới nghiên cứu, để tham gia hỗ trợ các tổ công nghệ số."
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "4 ĐOÀN VIÊN",
+          "frequency": "Từ ngày 9/11 đến hiện tại, Thời gian từ 18g00 đến 21h00",
+          "notes": "Thuận lợi: không\nKhó khắn: Trong quá trình tổ hổ trợ đi gặp rất nhiều khó khăn, nhiều người dân lớn tuổi không sử dụng điện thoại thông minh, quên mật khẩu icloud nên không thể cài được app CDS, app VNIED. Nhiều trường hợp người dân bảo là sẽ tự cài, và không cho cầm vào điện thoại.",
+          "suggestion": ""
         }
       },
       {
@@ -786,6 +1450,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 26",
           "time": "15h ngày 18/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "Công trình Tủ sách thanh niên",
+          "description": "Đăng ký thu thập, quyên góp sách, báo, truyện từ đoàn viên thanh niên, dân cư khu phố. Tạo không gian đọc sách cho thanh thiếu nhi và người dân của khu phố."
+        },
+        "november_2026_report": {
+          "reporter": "Cao Đỗ Vinh - Bí Thư Chi Đoàn Khu Phố 24 - 0325248904",
+          "email": "dovinh5523@gmail.com",
+          "activities": "-Ngày 3/11: Họp Giao Ban công tác Đoàn-Hội-Đội.\n-Ngày 6/11: Hỗ Trợ Trao Huy Hiệu Đảng Đợt Ngày 7/11/2026.\n-Ngày 8/11: Cùng Cấp Uỷ VPKP tham gia hưởng ứng Ngày Hội Pháp Luật tại trường THCS Nguyễn Chí Thanh.\n-Ngày 12/11: Cùng Cấp Uỷ VPKP hỗ trợ người dân cài app Công Dân Số và rà soát khám sức khoẻ cho người dân.\n-Ngày 13/11: Hỗ trợ khám sức khoẻ tại VPKP 26 và nhà chú Đàn tại khu phố 25 cùng cụm Đoàn Thanh Niên Số 5.\n-Ngày 15/11: Tổ chức Đại Hội Đại Đoàn Kết Toàn Dân Tộc cùng Cấp Uỷ VPKP.\n-Ngày 20/11: Cùng Cấp Uỷ VPKP treo cờ hưởng ứng Ngày Hội Văn Hoá 24/11, Họp nội dung Thống Kê Dữ Liệu Đất Đai cùng đoàn Phường và hạ tần Phường.\n-Ngày 21/11: Tổ chức gian hàng trò chơi cùng cụm số 5 Đoàn Thanh Niên, cùng Chi Hội Phụ Nữ tổ chức gian hàng ẩm thực.\n-Ngày 24/11: Hỗ trợ Cấp Uỷ Chi Bộ chuẩn bị Hội Nghị Kiểm Điểm Đánh Giá Xếp Loại, Chất Lượng Đoàn Thể Chi Bộ Và Cá Nhân Đảng Viên.\n-Ngày 28/11: Hỗ Trợ Tiếp Xúc Cử Tri Tổ Đại Biểu Số 6 tại nhà chú Tùng Bí Thư Chi Bộ Khu Phố 24.",
+          "proof_links": "https://www.facebook.com/share/p/1EDX3Gb8mq/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/14wcmcANh6g/?mibextid=wwXIfr\nhttps://www.facebook.com/share/p/1EDX3Gb8mq/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/p/1EKoja1Prk/?mibextid=wwXIfr",
+          "next_month_plan": "-Sinh Hoạt Chi Đoàn tháng 12.\n-Họp với Cấp Uỷ Chi Bộ để thực hiện CTTN năm 2027.\n-Tiệp Tục Đẩy Mạnh Các Hoạt Động Của Đoàn Phường và Phối Hợp Cấp Uỷ VPKP Các Công Tác Dân Vận An Sinh Xã Hội."
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "9",
+          "frequency": "2 ngày, sáng chiều",
+          "notes": "Không có",
+          "suggestion": ""
         }
       },
       {
@@ -816,6 +1499,25 @@
         "congress_2026_2027": {
           "location": "500/93/8 hẻm 163 mới Hương lộ 80B",
           "time": "18h15 ngày 18/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "trao 4 phần quà cho các gia đình khó khăn",
+          "description": "Đăng ký trao 4 phần quà cho các gia đình khó khăn trị giá dự kiến 1.000.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "VÕ HẢI ĐĂNG",
+          "email": "vhd17105@gmail.com",
+          "activities": "hỗ trơ khám sức khỏe",
+          "proof_links": "https://www.facebook.com/share/p/1coA7TqFEs/",
+          "meeting_proof": "https://www.facebook.com/share/p/1coA7TqFEs/",
+          "next_month_plan": "Kêu gọi đoàn viên trong chi đoàn mời gọi thêm đoàn viên"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "3",
+          "frequency": "chủ nhật 13-17h\nTừ thứ 2 đến thứ 4 này 18h-20h",
+          "notes": "đoàn viên đi học thêm khó kêu đi hỗ trợ \nngười dân không muốn đi khám \nNgười dân có việc trong ngày tổ chức khám \nMột số người dân không biết đia điểm khám \nMột số người không sử dụng điện thoại thông minh chưa nhận được thông tin",
+          "suggestion": ""
         }
       },
       {
@@ -841,6 +1543,25 @@
         "congress_2026_2027": {
           "location": "Văn phòng Khu phố 26",
           "time": "9h00 ngày 25/10/2026"
+        },
+        "youth_project_2026": {
+          "name": "tuyến đường cờ tổ quốc",
+          "description": "Đăng ký vận động các hộ dân trên tuyến đường HT06 treo 100 lá cờ Tổ quốc."
+        },
+        "november_2026_report": {
+          "reporter": "Lê Thị Xuân Hương - BTCĐ - 0764568080",
+          "email": "lehuong14072000@gmail.com",
+          "activities": "Tham gia hỗ trợ  ngày đại đoàn kết 15/11/2026\nTham gia hỗ trợ cụm tổ chức gian hàng trò chơi ngày 21/11/2026\nTổ chức tham gia họp giao ban ngày 23/11/2026",
+          "proof_links": "https://www.facebook.com/share/p/19o2i52PKf/",
+          "meeting_proof": "https://www.facebook.com/share/p/1CBgBG37FF/",
+          "next_month_plan": "Tham gia hỗ trợ khu phố"
+        },
+        "nov_cds_campaign": {
+          "participated": "Có",
+          "volunteers": "02",
+          "frequency": "Buổi tối trong tuần",
+          "notes": "Khó khăn",
+          "suggestion": ""
         }
       }
     ],
@@ -849,9 +1570,21 @@
         "code": "TTH.CD.MNSC6",
         "name": "Chi đoàn Trường Mầm non Sơn Ca 6",
         "level": "Mầm non",
-        "member_count": 8,
+        "member_count": 10,
         "dues_6m_vnd": 80000,
-        "secretary": "Nguyễn Thị Ngọc Xuân (0961983008)"
+        "secretary": "Nguyễn Thị Ngọc Xuân (0961983008)",
+        "youth_project_2026": {
+          "name": "Công trình \"Cổng trường xanh",
+          "description": "Đăng ký trồng cây xanh và hoa cỏ đậu tại bồn cây trước cổng Trường Mầm non Sơn Ca 6, nhằm tạo cảnh quan xanh – sạch – đẹp, góp phần xây dựng môi trường giáo dục thân thiện, an toàn cho trẻ."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Thị Ngọc Xuân - Bí Thư - 0961983008",
+          "email": "ntngocxuan2011@gmail.com",
+          "activities": "- Tham gia ngày hộ pháp luật hưởng ứng ngày pháp luật viêt nam 9/11 \n- Tham gia ngày hội hưởng ứng tuần văn hoá \n- Thành viên chi đoàn cùng tham gia liên hoan nghệ thuật quần chúng\n- Bổ sung các câu chuyện, tư liệu không gian văn hoá\n- Thực hiện CTTN chăm sóc vườn rau chi đoàn",
+          "proof_links": "https://drive.google.com/drive/folders/1z6utoHnbpDYRsk0dVbE8IGbeZn3PTF6U",
+          "meeting_proof": "https://drive.google.com/drive/folders/1z6utoHnbpDYRsk0dVbE8IGbeZn3PTF6U",
+          "next_month_plan": "-Họp chi đoàn tháng 12\n- Phối hợp với BGH nhà trường cùng tham gia hoạt động nhân ngày kỷ niệm QĐNDVN (nếu có)\n- Tiếp tục bổ sung chăm sóc thu hoạch CTTN \n- Tham gia dọn dẹp vệ sinh nơi cơ quan làm việc"
+        }
       },
       {
         "code": "TTH.CD.MNHD",
@@ -859,35 +1592,101 @@
         "level": "Mầm non",
         "member_count": 19,
         "dues_6m_vnd": 190000,
-        "secretary": "Lê Công Sự (0963209213)"
+        "secretary": "Lê Công Sự (0963209213)",
+        "youth_project_2026": {
+          "name": "Vườn cây của bé",
+          "description": "Đăng ký cải tạo vườn cây của bé, sử dụng nguyên vật liệu tái chế, nguyên vật liệu mở để làm chậu trồng cây. Kinh phí dự kiến: 1.000.000 đồng."
+        },
+        "november_2026_report": {
+          "reporter": "Lê Công Sự - Bí thư chi đoàn - 0963209213",
+          "email": "lesu94@gmail.com",
+          "activities": "- Tổ chức ngày hội thể dục, thể thao 2026 cho hơn 500 bé học sinh tham gia.\n- Tổ chức Hội giảng cho phụ huynh tham dự, mỗi đoàn viên thiết kế tiết dạy ứng dụng chuyển đổi số trong giảng dạy và lên tiết ( hơn 100 phụ huynh tham gia)\n- Tổ chức thao giảng cho phụ huynh tham dự “đổi mới hình thức bữa ăn cho trẻ 5-6 tuổi” ( hơn 100 phụ huynh tham gia )\n- Tổ chức ngày hội văn hoá quốc tế cho hơn 500 trẻ tham gia.\n- Tham gia hội thi văn nghệ và trình diễn thời trang công sở chào mừng ngày 20-11 ( đạt giải khuyến khích)\n- Tổ chức cho hơn 400 học sinh tham gia ngoại khoá tại Kidtopia.",
+          "proof_links": "https://www.facebook.com/share/1HNmAXJrRe/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/1HNmAXJrRe/?mibextid=wwXIfr",
+          "next_month_plan": "- Tổ chức cho học sinh tham quan doanh trại bộ đội nhân dịp 22-12\n- Tổ chức chương trình lễ hội giáng sinh cho học sinh vui chơi\n- Tổ chức chương trình NGTTB thắm áo xanh tình nguyện 2026"
+        }
       },
       {
         "code": "TTH.CD.MNHM2",
         "name": "Chi đoàn Trường Mầm non Họa Mi 2",
         "level": "Mầm non",
         "member_count": 8,
-        "dues_6m_vnd": 80000
+        "dues_6m_vnd": 80000,
+        "secretary": "Tôn Thị Nga (0797925193)",
+        "youth_project_2026": {
+          "name": "Thực hiện cải tạo khu vui chơi ngoài trời thành khu vườn âm nhạc ngoài trời cho trẻ.",
+          "description": "Đăng ký cải tạo khu vui chơi ngoài trời thành khu vườn âm nhạc cho trẻ. Kinh phí dự kiến: 10.000.000 đồng. Công trình nhằm tạo môi trường học tập đa dạng, lấy trẻ làm trung tâm; khuyến khích đoàn viên nâng cao năng lực tự học để hướng dẫn trẻ vui chơi tại khu vườn âm nhạc."
+        },
+        "november_2026_report": {
+          "reporter": "Tôn Thị Nga - Bí thư - 0797925193",
+          "email": "nga24a@gmail.com",
+          "activities": "Tổ chức Gian hàng Sân chơi Pháp luật vào ngày hội Pháp Luật 09/11/2026",
+          "proof_links": "https://drive.google.com/drive/folders/1s7MYue0bos10FwkZUrFvq5qHYxZzNv0o?usp=drive_link",
+          "meeting_proof": "https://drive.google.com/drive/folders/1s7MYue0bos10FwkZUrFvq5qHYxZzNv0o?usp=drive_link",
+          "next_month_plan": "Tham mưu với Cấp ủy để tạo thêm hoạt động nhằm có thêm kinh phí thực hiện CTTN"
+        }
+      },
+      {
+        "code": "TTH.CD.MNHPL",
+        "name": "Chi đoàn Trường Mầm non Hoa Phong Lan",
+        "level": "Mầm non",
+        "member_count": 7,
+        "dues_6m_vnd": 70000,
+        "secretary": "Lương Đỗ Phương Vy",
+        "youth_project_2026": {
+          "name": "Xe đạp yêu thương",
+          "description": "Đăng ký trao tặng 15 xe đạp cho các em học sinh có hoàn cảnh khó khăn tại trường Tiểu học Cao Văn Ngọc (đặc khu Côn Đảo)."
+        }
       },
       {
         "code": "TTH.CD.MNHMAI2",
         "name": "Chi đoàn Trường Mầm non Hoa Mai 2",
         "level": "Mầm non",
         "member_count": 13,
-        "dues_6m_vnd": 130000
+        "dues_6m_vnd": 130000,
+        "secretary": "Trương Thị Như Ý",
+        "youth_project_2026": {
+          "name": "Vườn rau và góc trải nghiệm của bé",
+          "description": "Đăng ký cải tạo góc trồng rau, tận dụng vật liệu phù hợp làm chậu cây và tổ chức cho trẻ trải nghiệm chăm sóc cây dưới sự hướng dẫn của giáo viên. Công trình nhằm tạo môi trường giáo dục gần gũi thiên nhiên, giúp trẻ hình thành ý thức bảo vệ cây xanh."
+        },
+        "november_2026_report": {
+          "reporter": "Trương Thị Như Ý",
+          "email": "truongthinhuy97@gmail.com",
+          "activities": "đơn vị chi đoàn Hoa Mai 2 đã tổ chức \" Chiến dịch hè sôi động \" số lượng tất cả các bạn đoàn viên. Tổ chức đại hội chi đoàn NK 2026-2027 với sự tham gia tất cả các bạn đoàn viên. Tham gia \" Nhà giáo trẻ tiêu biểu đạt 6 đồng chí \". Tham gia ngày \" Pháp Luật Việt Nam 09/11 \" với 3 đồng chí. tham gia\"  hưởng ứng tuần văn hóa - đại đoàn kết \" tại cung ứng dịch vụ TTH với 4 đồng chí",
+          "proof_links": "https://www.facebook.com/share/14uQnmkmBYK/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/14uQnmkmBYK/?mibextid=wwXIfr",
+          "next_month_plan": "Công trình thanh niên: “Góc thư viện thân thiện và phát triển văn hóa đọc cho trẻ mầm non” Tại trường MN Hoa Mai 2\n\n- Nội dung thực hiện:\n\n+ Quy mô & Số lượng: Cải tạo, nâng cấp 100% không gian góc đọc sách thân thiện tại các nhóm/lớp và khu vực trải nghiệm chung của trường; trang bị/bổ sung ít nhất 150 - 200 đầu sách, truyện tranh, sách tương tác, rối ngón tay phù hợp với độ tuổi mầm non.\n\n+ Chất lượng: Đảm bảo các nguyên tắc an toàn, thẩm mỹ cao, màu sắc sinh động, bố trí nội thất vừa tầm vóc của trẻ; sách được phân loại, bọc dán bảo vệ cẩn thận.\n\n+ Các công việc chính: Tham mưu Cấp ủy/BGH; phát động phong trào “Kế hoạch nhỏ - Quyên góp sách hay”; thiết kế, trang trí không gian góc đọc sách; phân loại sách truyện; tổ chức các hoạt động “Giờ đọc sách của bé”, “Ngày hội đọc sách”; đánh giá và duy trì mô hình.\n\n- Thời gian thực hiện:\n\n+ Giai đoạn 1 (01/2027 – 02/2027): Khảo sát, tham mưu, phát động quyên góp sách và chuẩn bị kinh phí/vật tư.\n\n+ Giai đoạn 2 (01/03/2027 – 20/03/2027): Thi công, trang trí, sắp xếp góc thư viện.\n\n+ Giai đoạn 3 (26/03/2027): Khánh thành, bàn giao và nghiệm thu công trình.\n\n+ Giai đoạn 4 (04/2027 – 11/2027): Vận hành định kỳ, bổ sung sách và đánh giá tổng kết.\n\n- Phương thức thực hiện:\n\n+ Huy động nguồn lực: Vận động 100% đoàn viên đóng góp ý tưởng, công sức thi công, quyên góp sách truyện từ phụ huynh, giáo viên và các nguồn xã hội hóa.\n\n+ Tổ chức lực lượng: Phân công đoàn viên thanh niên Chi đoàn chịu trách nhiệm chính theo từng mảng (thiết kế trang trí, phân loại sách, tổ chức hoạt động trải nghiệm cho trẻ)"
+        }
       },
       {
         "code": "TTH.CD.MNSM2",
         "name": "Chi đoàn Trường Mầm non Sao Mai 2",
         "level": "Mầm non",
         "member_count": 6,
-        "dues_6m_vnd": 60000
+        "dues_6m_vnd": 60000,
+        "youth_project_2026": {
+          "name": "Góc chơi từ vật liệu tái chế",
+          "description": "Đăng ký thu gom, xử lý và sử dụng vật liệu tái chế an toàn để làm đồ dùng, đồ chơi cho trẻ. Công trình nhằm làm phong phú hoạt động trải nghiệm, phát huy tính sáng tạo của giáo viên và giáo dục trẻ ý thức tiết kiệm, bảo vệ môi trường."
+        }
+      },
+      {
+        "code": "TTH.CD.MNTL",
+        "name": "Chi đoàn Trường Mầm non Thiên Lộc",
+        "level": "Mầm non",
+        "member_count": 6,
+        "dues_6m_vnd": 60000,
+        "secretary": "Ban Chấp hành Chi đoàn MN Thiên Lộc"
       },
       {
         "code": "TTH.CD.MNAK",
         "name": "Chi đoàn Trường Mầm non Anh Kiệt",
         "level": "Mầm non",
         "member_count": 3,
-        "dues_6m_vnd": 30000
+        "dues_6m_vnd": 30000,
+        "youth_project_2026": {
+          "name": "Góc kể chuyện và đọc sách của bé",
+          "description": "Đăng ký bố trí góc đọc sách, vận động bổ sung truyện tranh phù hợp lứa tuổi và tổ chức hoạt động kể chuyện cho trẻ. Công trình nhằm góp phần phát triển ngôn ngữ, khả năng giao tiếp và hình thành hứng thú đọc sách."
+        }
       },
       {
         "code": "TTH.CD.THLVT",
@@ -895,7 +1694,19 @@
         "level": "Tiểu học",
         "member_count": 11,
         "dues_6m_vnd": 110000,
-        "secretary": "Nguyễn Thị Huế (0931144508)"
+        "secretary": "Nguyễn Thị Huế (0931144508)",
+        "youth_project_2026": {
+          "name": "Xây dựng công trình hàng rào chắn khu vực cổng sau trường để người dân không đổ rác thải quanh trường",
+          "description": "Đăng ký thiết kế và lắp đặt hàng rào chắn lại, treo bảng hiệu tuyên truyền cấm đổ rác thải xung quanh khu vực trường học."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Thị Huế - Bí thư Chi đoàn - 0931144508",
+          "email": "huenguyen311294@gmail.com",
+          "activities": "- Thực hiện chăm lo cho học sinh lớp phổ cập ( kinh phí 2.000.000 đồng )\n- Thực hiện game trực tuyến Kỷ niệm ngày Nhà giáo Việt Nam 20/11\n- Thực hiện hỗ trợ Liên đội tổ chức Hội thi Nghi thức Đội cấp Trường.",
+          "proof_links": "https://www.facebook.com/share/p/1ByaXoY2dv/\nhttps://www.facebook.com/share/p/1Fd97p2y2X/\nhttps://www.facebook.com/share/p/1Exdkidxxu/",
+          "meeting_proof": "Đã tổ chức ( Nhưng không có hình ảnh để đăng bài do tổ chức sinh hoạt nhanh và lồng ghép các nội dung khác )",
+          "next_month_plan": "- Thực hiện Hoạt động thăm hỏi với đơn vị kết nghĩa nhân ngày 22/12.\n- Thực hiện sản phẩm tuyên truyền chia sẻ về ngày 22/12."
+        }
       },
       {
         "code": "TTH.CD.THNT",
@@ -903,7 +1714,19 @@
         "level": "Tiểu học",
         "member_count": 17,
         "dues_6m_vnd": 170000,
-        "secretary": "Đỗ Khoa Bảo Ngọc (0902602363)"
+        "secretary": "Đỗ Khoa Bảo Ngọc (0902602363)",
+        "youth_project_2026": {
+          "name": "Trao đồng phục thể dục cho các em học sinh khó khăn",
+          "description": "Đăng ký hỗ trợ 20 bộ đồng phục thể dục cho 20 em học sinh có hoàn cảnh khó khăn. Kinh phí dự kiến: 2.500.000 đồng, nhằm khích lệ tinh thần, tạo động lực cho các em học sinh khi đến trường."
+        },
+        "november_2026_report": {
+          "reporter": "Đỗ Khoa Bảo Ngọc - Bí thư chi đoàn - 0902602363",
+          "email": "ngocdo07072001@gmail.com",
+          "activities": "- Đã tổ chức sinh hoạt chi đoàn tháng 11 vào ngày 26/11/2026.\n- Đã tổ chức hội thi trực tuyến tìm hiểu lịch sử về ngày Nam Kỳ Khởi Nghĩa (23/11/1940 - 23/11/2026) vào ngày 26/11/2026.\n- Đã tổ chức sinh hoạt dưới cờ với chủ điểm Ngày hội văn hoá Việt Nam - Tự hào bản sắc dân tộc vào ngày 23/11/2026.\n- Đã tổ chức hoạt động hướng dẫn học sinh tham gia các trò chơi dân gian vẽ trên sân vào ngày 23/11/2026.",
+          "proof_links": "https://www.facebook.com/share/p/1EQ4DoC9fa/",
+          "meeting_proof": "Thứ Năm mới tổ chức nên bây giờ chưa có bài ạ.",
+          "next_month_plan": "- Tổ chức sinh hoạt chi đoàn tháng 12 dự kiến vào ngày 11/12/2026.\n- Tổ chức hội thi trực tuyến tìm hiểu lịch sử về ngày Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 - 23/11/2026) dự kiến vào ngày 11/12/2026.\n- Tổ chức chuỗi hoạt động \"Breaktime Club House – Giờ ra chơi sáng tạo, hội nhập\" tháng 12 với chủ đề \"Festive Season\" dự kiến vào ngày 25/12/2026.\n- Tham gia một số hoạt động do Đoàn phường tổ chức."
+        }
       },
       {
         "code": "TTH.CD.THNTB",
@@ -911,7 +1734,19 @@
         "level": "Tiểu học",
         "member_count": 24,
         "dues_6m_vnd": 240000,
-        "secretary": "Nguyễn Lư Hải (0938165295)"
+        "secretary": "Nguyễn Lư Hải (0938165295)",
+        "youth_project_2026": {
+          "name": "Hoạt động bảo vệ môi trường",
+          "description": "Đăng ký sử dụng sản phẩm hữu cơ thuần việt. Phối hợp chi đoàn khu phố 9,10,11,12 tổ chức hội thi \" Sáng tạo nghệ thuật\" từ nguyên vật liệu mở dành cho thiếu nhi 6-11 tuổi."
+        },
+        "november_2026_report": {
+          "reporter": "Nguyễn Lư Hải - Bí thư - 0938165295",
+          "email": "nguyenluhai2511@gmail.com",
+          "activities": "1.  Sinh hoạt chủ điểm tháng 11 “Ngày Nhà Giáo Việt Nam 20/11”.\n2. Sinh hoạt dưới cờ “Ngày Nhà Giáo Việt Nam 20/11”.",
+          "proof_links": "https://www.facebook.com/profile.php?id=100064153506962",
+          "meeting_proof": "https://www.facebook.com/profile.php?id=100064153506962",
+          "next_month_plan": "1. Sinh hoạt “Chủ điểm tháng 12”\n2. Thăm hỏi và tặng quà cho gia đình cựu Chiến Bình trên địa bàn phường.\n3. Tổ chức cho Đoàn viên và Học sinh dâng hương dâng hoa tại đài liệt sĩ Phường Tân Thới Hiệp\nCTTN: Chi ĐOÀN đang quyên góp cũng như tìm thêm 1 số mạnh thường quân để thực hiện"
+        }
       },
       {
         "code": "TTH.CD.THVTS",
@@ -928,7 +1763,11 @@
         "member_count": 29,
         "dues_6m_vnd": 290000,
         "secretary": "Đỗ Đình Đề",
-        "deputy_secretary": "Nguyễn Văn Nam (0968963987)"
+        "deputy_secretary": "Nguyễn Văn Nam (0968963987)",
+        "youth_project_2026": {
+          "name": "Thư viện xanh học đường",
+          "description": "Đăng ký thay đổi, sắp xếp kệ sách và thiết kế không gian thư viện xanh. Công trình nhằm tạo không gian đọc sách thân thiện, thuận tiện cho học sinh tra cứu tài liệu và phát triển văn hóa đọc."
+        }
       },
       {
         "code": "TTH.CD.THCSNHI",
@@ -936,7 +1775,19 @@
         "level": "THCS",
         "member_count": 13,
         "dues_6m_vnd": 130000,
-        "secretary": "Phan Thị Thùy Linh (0967498893)"
+        "secretary": "Phan Thị Thùy Linh (0967498893)",
+        "youth_project_2026": {
+          "name": "Thư viện xanh và góc đọc sách học đường",
+          "description": "Đăng ký sắp xếp, bổ sung sách và cải tạo góc đọc sách tại trường; tổ chức giới thiệu sách, hướng dẫn học sinh bảo quản và sử dụng tài liệu. Công trình nhằm tạo không gian học tập thân thiện, góp phần phát triển văn hóa đọc và khả năng tự học của học sinh."
+        },
+        "november_2026_report": {
+          "reporter": "Phan Thị Thuỳ Linh - Bí thư chi đoàn- 0967498893",
+          "email": "ngaqb98@gmail.com",
+          "activities": "- Chi đoàn trường THCS Nguyễn Hiền hưởng ứng ngày Văn hoá Việt Nam\n- Chi đoàn trường THCS Nguyễn Hiền hỗ trợ hội thu kế hoạch nhỏ",
+          "proof_links": "- Hưởng ứng ngày văn hoá Việt Nam: https://www.facebook.com/share/154CvtCkgUv/?mibextid=wwXIfr\n- Chi đoàn hỗ trợ hội thu kế hoạch nhỏ: https://www.facebook.com/share/1dKkWgUgk1/?mibextid=wwXIfr",
+          "meeting_proof": "https://www.facebook.com/share/p/1S2dYhsrXg/?mibextid=wwXIfr",
+          "next_month_plan": "1. Công tác tuyên truyền, giáo dục và tập hợp đoàn viên thanh niên:\n* Đẩy mạnh tuyên truyền các ngày lễ lớn, sự kiện chính trị quan trọng trong tháng tới thông qua các kênh truyền thông nội bộ (nhóm Zalo Chi đoàn, bảng tin, sinh hoạt dưới cờ).\n* Đổi mới hình thức sinh hoạt Chi đoàn theo hướng thiết thực, lồng ghép các hoạt động giao lưu văn hóa, thể thao hoặc tọa đàm chuyên môn để thu hút, tập hợp đông đảo đoàn viên thanh niên tham gia.\n* Nắm bắt kịp thời tâm tư, nguyện vọng của đoàn viên trẻ và đội viên/học sinh để có hình thức động viên, hỗ trợ phù hợp; tiếp tục bồi dưỡng, giới thiệu thanh niên ưu tú đứng vào hàng ngũ của Đoàn.\n**3. Công tác chuyên môn và hoạt động phong trào khác:**\n* Tiếp tục phát huy vai trò xung kích của đoàn viên trong việc ứng dụng công nghệ thông tin, chuyển đổi số vào công tác giảng dạy và quản lý.\n* Tham gia đầy đủ, nhiệt tình các phong trào thi đua, hoạt động tình nguyện vì cộng đồng do Đoàn phường/xã và Đoàn cấp trên phát động."
+        }
       },
       {
         "code": "TTH.CD.THCSNHU",
@@ -944,14 +1795,31 @@
         "level": "THCS",
         "member_count": 19,
         "dues_6m_vnd": 190000,
-        "deputy_secretary": "Trần Thị Hà (0326084160)"
+        "deputy_secretary": "Trần Thị Hà (0326084160)",
+        "secretary": "Trần Thế Hoàng Thiên (0898136870)",
+        "youth_project_2026": {
+          "name": "Cải tạo sân chơi và không gian sinh hoạt học đường",
+          "description": "Đăng ký cải tạo khu vực sân chơi, vệ sinh và sắp xếp không gian sinh hoạt phù hợp với học sinh THCS. Công trình nhằm tạo môi trường học đường an toàn, thân thiện, phục vụ hoạt động tập thể và rèn luyện thể chất."
+        },
+        "november_2026_report": {
+          "reporter": "Trần Thế Hoàng Thiên - Bí thư chi đoàn - 0898136870",
+          "email": "thienhoang199934@gmail.com",
+          "activities": "Tổ chức đại hội chi đoàn: 19 đoàn viên \nTổ chức trò chơi và quản lý HS ngày hội pháp luật: 6 đoàn viên\nTổ chức điểm cầu tập huấn BCH liên đội: 4 đoàn viên",
+          "proof_links": "https://drive.google.com/drive/folders/1tFnTT4q97_G9lOz0oeiJZS6V5jc8DF83?usp=sharing",
+          "meeting_proof": "https://drive.google.com/drive/folders/1tFnTT4q97_G9lOz0oeiJZS6V5jc8DF83?usp=sharing",
+          "next_month_plan": "Tiếp tục thực hiện giai đoạn 2 công trình thanh niên \nSinh hoạt chi đoàn tháng 12 , Họp giao ban....\nTiếp tục tham gia và hỗ trợ các phong trào của lien doi,trường và đoàn phường tổ chức....\nTiếp tục bồi dưỡng tư tưởng và chuyên môn theo quy định của Đảng và nhà nước."
+        }
       },
       {
         "code": "TTH.CD.GVTHPTVTT",
         "name": "Chi đoàn Giáo viên Trường THPT Võ Trường Toản",
         "level": "THPT (Giáo viên)",
         "member_count": 3,
-        "dues_6m_vnd": 30000
+        "dues_6m_vnd": 30000,
+        "youth_project_2026": {
+          "name": "Kho học liệu số hỗ trợ học sinh",
+          "description": "Đăng ký tập hợp, phân loại và chia sẻ bài giảng, tài liệu ôn tập, bài tập tham khảo cho học sinh. Công trình nhằm hỗ trợ giáo viên đổi mới phương pháp giảng dạy, tạo điều kiện để học sinh tự học và củng cố kiến thức."
+        }
       },
       {
         "code": "TTH.DT.THPTVTT",
@@ -959,14 +1827,40 @@
         "level": "THPT",
         "member_count": 1389,
         "dues_6m_vnd": 1852000,
-        "deputy_secretary": "Dư Trương Lan Ngọc (0776123043)"
+        "deputy_secretary": "Dư Trương Lan Ngọc (0776123043)",
+        "secretary": "Dư Trương Lan Ngọc (Phó Bí thư phụ trách)",
+        "youth_project_2026": {
+          "name": "Trường học xanh, không rác thải nhựa",
+          "description": "Đăng ký bố trí điểm thu gom rác tái chế, vệ sinh khuôn viên trường và tuyên truyền hạn chế đồ nhựa dùng một lần. Công trình nhằm góp phần hình thành thói quen phân loại rác, giữ gìn môi trường học đường xanh, sạch, đẹp."
+        },
+        "november_2026_report": {
+          "reporter": "Dư Trương Lan Ngọc - Phó bí thư - 0776123043",
+          "email": "du4444161@gmail.com",
+          "activities": "Ban Chấp hành Đoàn trường đã triển khai đồng bộ các tuyến bài tuyên truyền trên trang Fanpage Đoàn trường THPT Võ Trường Toản nhằm giáo dục truyền thống, nâng cao nhận thức chính trị, pháp luật và ý thức xã hội cho đoàn viên, thanh niên:\n- Tuyên truyền Kỷ niệm 80 năm Ngày Pháp luật Việt Nam (09/11/1946 – 09/11/2026): Đăng tải bài viết tuyên truyền vào ngày 09/11/2026, giúp học sinh nâng cao ý thức thượng tôn pháp luật và chấp hành nội quy nhà trường (đạt 60 lượt tiếp cận và tương tác).\n- Tuyên truyền Kỷ niệm 96 năm Ngày truyền thống Mặt trận Tổ quốc Việt Nam (18/11/1930 – 18/11/2026): Đăng tải bài viết vào ngày 18/11/2026, góp phần giáo dục tinh thần đại đoàn kết toàn dân tộc trong đoàn viên, thanh niên.\n- Tuyên truyền Kỷ niệm 80 năm Ngày thành lập Hội Chữ thập đỏ Việt Nam (23/11/1946 – 23/11/2026): Triển khai tuyến bài tuyên truyền vào ngày 23/11/2026, lan tỏa tinh thần nhân ái, tương thân tương ái trong học đường.\n- Hưởng ứng Ngày thế giới tưởng niệm nạn nhân tử vong do tai nạn giao thông: Đăng tải bài viết tuyên truyền vào ngày 26/11/2026, nhắc nhở học sinh nâng cao ý thức tự giác chấp hành Luật Giao thông đường bộ khi đến trường.\n\nNhằm tạo môi trường thi đua sôi nổi, thiết thực lập thành tích chào mừng Ngày Nhà giáo Việt Nam, Đoàn trường đã tổ chức thành công chuỗi hoạt động thu hút đông đảo sự tham gia của 42 Chi đoàn:\n1. Công tác triển khai: Tổ chức họp triển khai kế hoạch hoạt động vào ngày 19/10/2026 tại Thư viện nhà trường với sự tham gia đầy đủ của đại diện Ban Chấp hành các Chi đoàn.\n2. Hội thi văn nghệ chào mừng 20/11:\n+ Tổ chức vòng thi văn nghệ vào lúc 07h30 ngày 14/11/2026 tại sân trường.\n+ Kết quả: Thu hút 34 tiết mục đăng ký dự thi từ các Chi đoàn; Ban Tổ chức đã chọn ra 14 tiết mục xuất sắc để trao 14 giải thưởng cho các tập thể có phần trình diễn ấn tượng.\n3. Cuộc thi sáng tạo trang sách Tri ân thầy cô:\n+ Tổ chức vào giờ sinh hoạt dưới cờ ngày 16/11/2026 tại Thư viện trường.\n+ Kết quả: Đã tiếp nhận 36 sản phẩm dự thi có sự đầu tư công phu về nội dung lẫn hình thức, thể hiện tình cảm chân thành của học sinh đối với quý thầy cô.\n4. Cuộc thi cắm hoa handmade (tái chế):\n+ Tổ chức vào giờ sinh hoạt dưới cờ ngày 16/11/2026 tại sân trường.\n+ Kết quả: Có 36 đội thi tham gia; các tác phẩm không chỉ mang tính thẩm mỹ, ý nghĩa tri ân sâu sắc mà còn lan tỏa thông điệp bảo vệ môi trường thông qua việc sử dụng vật liệu tái chế.\n5. Cuộc thi ảnh “Khoảnh khắc tri ân 20/11”:\n+ Diễn ra từ ngày 11/11/2026 đến ngày 18/11/2026 trên Fanpage Đoàn trường THPT Võ Trường Toản.\n+ Kết quả: Nhận được 37 tác phẩm ảnh dự thi từ các Chi đoàn, thu hút hơn 1000 lượt thích, chia sẻ và bình luận tích cực.\n6. Lễ chào mừng Ngày Nhà giáo Việt Nam (20/11/2026):\n+ Phối hợp tổ chức trang trọng, ấm áp vào ngày 20/11/2026 tại sân trường với sự tham dự của Đảng ủy, Ban Lãnh đạo, toàn thể quý thầy cô giáo, nhân viên và học sinh toàn trường.",
+          "proof_links": "- Tuyên truyền Kỷ niệm 80 năm Ngày Pháp luật Việt Nam (09/11/1946 – 09/11/2026): https://www.facebook.com/share/p/18rRSZJKDY/?mibextid=wwXIfr\n- Tuyên truyền Kỷ niệm 96 năm Ngày truyền thống Mặt trận Tổ quốc Việt Nam (18/11/1930 – 18/11/2026): https://www.facebook.com/share/p/1JXF9fq34V/?mibextid=wwXIfr\n- Tuyên truyền Kỷ niệm 80 năm Ngày thành lập Hội Chữ thập đỏ Việt Nam (23/11/1946 – 23/11/2026): https://www.facebook.com/share/p/1JRz1wj3qu/?mibextid=wwXIfr\n- Hội thi văn nghệ chào mừng 20/11: https://www.facebook.com/share/p/19vtKzfuVB/?mibextid=wwXIfr\n- Cuộc thi sáng tạo trang sách Tri ân thầy cô và Cuộc thi cắm hoa handmade (tái chế): https://www.facebook.com/share/p/19pruEbRCA/?mibextid=wwXIfr\n- Cuộc thi ảnh “Khoảnh khắc tri ân 20/11”: \n+ Khối 10: https://www.facebook.com/share/p/1CQniojLrt/?mibextid=wwXIfr\n+ Khối 11: https://www.facebook.com/share/p/1Ax5rDj1Xd/?mibextid=wwXIfr\n+ Khối 12: https://www.facebook.com/share/p/19qnyiiifg/?mibextid=wwXIfr\n- Lễ chào mừng Ngày Nhà giáo Việt Nam (20/11/2026): https://www.facebook.com/share/p/1EVCLukEgA/?mibextid=wwXIfr",
+          "meeting_proof": "Không có",
+          "next_month_plan": "- Tổ chức các hoạt động tuyên truyền, giáo dục truyền thống nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 — 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân.\n- Phát động phong trào thi đua học tập tốt, rèn luyện nghiêm túc chuẩn bị cho kỳ thi kiểm tra cuối học kỳ 1 năm học 2026 — 2027.\n- Duy trì nền nếp trực cờ đỏ, kiểm tra tác phong học sinh và giữ vệ sinh môi trường học đường xanh — sạch — đẹp.\n- Triển khai các hoạt động tình nguyện mùa đông, chăm lo cho học sinh có hoàn cảnh khó khăn nhân dịp cuối năm"
+        }
       },
       {
         "code": "TTH.DT.THPTVA",
         "name": "Đoàn Trường THPT Việt Âu",
         "level": "THPT",
         "member_count": 732,
-        "dues_6m_vnd": 976000
+        "dues_6m_vnd": 976000,
+        "secretary": "Huỳnh Văn Toàn (0336606062)",
+        "youth_project_2026": {
+          "name": "Góc học tập và đọc sách thanh niên",
+          "description": "Đăng ký xây dựng góc học tập, vận động bổ sung sách và tài liệu tham khảo; tổ chức trao đổi phương pháp học tập trong đoàn viên, học sinh. Công trình nhằm hỗ trợ học sinh tự học, chia sẻ tài liệu và phát triển văn hóa đọc."
+        },
+        "november_2026_report": {
+          "reporter": "Huỳnh Văn Toàn - Bí thư Đoàn trường - 0336606062",
+          "email": "huynh.toan.260995@gmail.com",
+          "activities": "1. Các hoạt động chào mừng ngày nhà giáo Việt Nam 20/11: Bóng đá, bóng chuyền, kéo co, báo tường, làm video clip tri ân thầy cô, trang trí nón lá, văn nghệ. Số lượng tham gia khoảng 1089 hs. Kinh phí tổ chức khoảng 70 triệu đồng.                                                                                             \n2. Tổ chức và phối hợp với đội công an An Sương, công an Phường Tân Thới Hiệp tổ chức chương trình hướng dẫn lái xe an toàn cho học sinh trường THPT Việt Âu. Với sự tham gia của 1089 hs. \n3. Tổ chức hoạt động quyên góp ủng hộ học sinh đồng bào vùng sâu, vùng xa. Số lượng học sinh và giáo viên tham gia hơn 1100. Tổng số tiền quyên góp: 41.042.000 đồng.\n4. Tổ chức và phối hợp cùng công an phường Tân Thới hiệp tuyên truyền về phòng, chống ma tuý trong trường học, đồng thời hưởng ứng chiến dịch “Không một mình” – Phòng, chống xâm hại trực tuyến, góp phần xây dựng môi trường giáo dục an toàn, lành mạnh và thân thiện. Số lượng học sinh tham gia: 1089 học sinh.",
+          "proof_links": "1. https://www.facebook.com/share/p/1TwQcBJfyM/ ;  https://www.facebook.com/share/v/155CribUfA3/\n2. https://www.facebook.com/share/v/19wPyyBxPt/\n3. https://www.facebook.com/share/p/1CMwdCk4x1/\n4. https://www.facebook.com/share/p/1CUXaJgMaU/",
+          "meeting_proof": "BCH Đoàn trường chủ trì tổ chức sinh hoạt Chi đoàn với các nội dung sau:\n1. Triển khai, kiểm tra và đánh giá các hoạt động chào mừng Ngày Nhà giáo Việt Nam 20/11.\n2. Triển khai các chương trình, hoạt động do Đoàn cấp trên phát động.\n3. Đánh giá tình hình hoạt động, công tác Đoàn và phong trào thanh niên của các Chi đoàn trong tháng 11.\n4. Nắm bắt tình hình tư tưởng, tâm tư, nguyện vọng của đoàn viên, thanh niên.\n5. Tuyên truyền ý thức chấp hành nội quy nhà trường, xây dựng văn hóa học đường và nâng cao tinh thần trách nhiệm của đoàn viên.\n6. Triển khai phương hướng, nhiệm vụ và các hoạt động trọng tâm trong tháng 12.\n7. Trao đổi, giải đáp thắc mắc và tiếp nhận các ý kiến, đề xuất, kiến nghị của các Chi đoàn.",
+          "next_month_plan": "1. Chuẩn bị công tác hội trại 9/1.\n2. chuẩn bị công tác triển khai hội trại xuân truyền thống Việt Âu.\n3. Tiếp tục tham gia các hoạt động do Sở GD, Đoàn cấp trên tổ chức nếu phù hợp điều kiện nhà trường.\n4. Triển khai công trình thanh niên: Tiến hành biên tập tư liệu, thiết kế không gian hồ chí minh số; Tổ chức thực hiện và kiểm tra các chi đoàn thực hiện công trình không gian xanh Việt Âu."
+        }
       }
     ],
     "hcsn_llvt_dn_units": [
@@ -977,41 +1871,71 @@
         "member_count": 11,
         "party_members": 4,
         "dues_6m_vnd": 110000,
-        "established_decision": "29-QĐ/ĐTN ngày 17/03/2026"
+        "established_decision": "29-QĐ/ĐTN ngày 17/03/2026",
+        "secretary": "Huỳnh Công Thắng (UV BTV phụ trách)",
+        "youth_project_2026": {
+          "name": "Số hóa tài liệu và hỗ trợ khai thác thư viện điện tử",
+          "description": "Đăng ký sắp xếp, số hóa tài liệu phục vụ tuyên truyền và hướng dẫn người dân, thanh thiếu nhi khai thác thư viện điện tử. Công trình nhằm góp phần phát triển văn hóa đọc, nâng cao khả năng tiếp cận thông tin và phục vụ hoạt động văn hóa tại địa phương."
+        }
       },
       {
         "code": "TTH.CD.DVCI",
         "name": "Chi đoàn Công ty TNHH MTV Dịch vụ Công ích Quận 12",
         "member_count": 6,
         "dues_6m_vnd": 60000,
-        "secretary": "Nguyễn Hùng Vĩ"
+        "secretary": "Nguyễn Hùng Vĩ",
+        "youth_project_2026": {
+          "name": "Tuyến đường xanh, sạch, đẹp",
+          "description": "Đăng ký vệ sinh tuyến đường, thu gom rác, chăm sóc cây xanh và tuyên truyền bỏ rác đúng nơi quy định. Công trình nhằm góp phần cải thiện cảnh quan, nâng cao ý thức bảo vệ môi trường và chất lượng phục vụ cộng đồng."
+        }
       },
       {
         "code": "TTH.CD.BQLDA",
         "name": "Chi đoàn Ban Quản lý dự án đầu tư xây dựng",
         "member_count": 5,
-        "dues_6m_vnd": 50000
+        "dues_6m_vnd": 50000,
+        "secretary": "Lê Lý Hùng (0909367251)",
+        "november_2026_report": {
+          "reporter": "Lê Lý Hùng - Bí thư chi đoàn - 0909367251",
+          "email": "lelyhung2341998@gmail.com",
+          "activities": "Sinh hoạt chi đoàn định kỳ, 05 (đoàn viên), tham gia hưởng ứng ngày pháp luật Việt Nam - 09/11 năm 2026",
+          "proof_links": "Bổ sung sau",
+          "meeting_proof": "Bổ sung sau",
+          "next_month_plan": "Duy trì sinh hoạt chi đoàn hàng tháng, tổ chức dọn về sinh tại đơn vị,"
+        }
       },
       {
         "code": "TTH.CD.QUANSU",
         "name": "Chi đoàn Quân sự phường Tân Thới Hiệp",
         "member_count": 47,
         "dues_6m_vnd": 470000,
-        "secretary": "Nguyễn Huỳnh Đông Phước"
+        "secretary": "Nguyễn Huỳnh Đông Phước",
+        "youth_project_2026": {
+          "name": "Heo đất đồng đội",
+          "description": "Đăng ký thực hiện công trình “Heo đất đồng đội”, vận động đoàn viên đóng góp hằng tháng tùy theo khả năng, kết hợp nguồn tăng gia sản xuất của chi đoàn để chăm lo cho đoàn viên quân nhân có hoàn cảnh khó khăn đột xuất. Tổng kinh phí dự kiến: 4.560.000 đồng."
+        }
       },
       {
         "code": "TTH.CD.CONGAN",
         "name": "Chi đoàn Công an phường Tân Thới Hiệp",
         "member_count": 23,
         "dues_6m_vnd": 230000,
-        "secretary": "Đinh Công Luận"
+        "secretary": "Đinh Công Luận",
+        "youth_project_2026": {
+          "name": "Học bổng chiến sỹ",
+          "description": "Đăng ký trao 03 học bổng, mỗi học bổng trị giá 1.000.000 đồng, cho thiếu nhi có hoàn cảnh khó khăn; đồng thời chăm lo dụng cụ học tập cho 01 thiếu nhi trong suốt năm học 2025 - 2026. Kinh phí học bổng dự kiến: 3.000.000 đồng."
+        }
       },
       {
         "code": "TTH.DT.THIENLOC",
         "name": "Đoàn Công ty Cổ phần Giày Thiên Lộc",
         "member_count": 106,
         "total_workers": 2100,
-        "secretary": "Nguyễn Ngọc Luôn"
+        "secretary": "Nguyễn Ngọc Luôn",
+        "youth_project_2026": {
+          "name": "Cổng trường an toàn, thân thiện",
+          "description": "Đăng ký vệ sinh khu vực cổng trường, bố trí nội dung tuyên truyền và hỗ trợ phụ huynh đưa đón trẻ đúng vị trí. Công trình nhằm góp phần giữ gìn trật tự, hạn chế ùn tắc và tạo môi trường an toàn cho trẻ."
+        }
       }
     ],
     "lien_doi_units": [
@@ -1021,7 +1945,10 @@
         "pioneers_count": 1262,
         "children_count": 1867,
         "chi_doi_count": 27,
-        "tpt_teachers": 1
+        "tpt_teachers": 1,
+        "tpt_name": "Trần Văn Tuấn",
+        "total_students": 3126,
+        "classes_count": 69
       },
       {
         "code": "TTH.LD.THLVT",
@@ -1029,7 +1956,10 @@
         "pioneers_count": 1591,
         "children_count": 2353,
         "chi_doi_count": 34,
-        "tpt_teachers": 1
+        "tpt_teachers": 1,
+        "tpt_name": "Hoàng Viết Hòa",
+        "total_students": 3946,
+        "classes_count": 85
       },
       {
         "code": "TTH.LD.THNTB",
@@ -1038,7 +1968,9 @@
         "children_count": 2220,
         "chi_doi_count": 28,
         "tpt_teachers": 1,
-        "tpt_name": "Trần Bá Minh"
+        "tpt_name": "Trần Bá Minh",
+        "total_students": 3603,
+        "classes_count": 78
       },
       {
         "code": "TTH.LD.THVTS",
@@ -1046,7 +1978,10 @@
         "pioneers_count": 419,
         "children_count": 630,
         "chi_doi_count": 12,
-        "tpt_teachers": 1
+        "tpt_teachers": 1,
+        "tpt_name": "Võ Hồng Thắng",
+        "total_students": 1050,
+        "classes_count": 30
       },
       {
         "code": "TTH.LD.THCSNHI",
@@ -1054,7 +1989,10 @@
         "pioneers_count": 4127,
         "children_count": 0,
         "chi_doi_count": 84,
-        "tpt_fulltime": 1
+        "tpt_fulltime": 1,
+        "tpt_name": "Ngô Thị Thu Hương",
+        "total_students": 4168,
+        "classes_count": 84
       },
       {
         "code": "TTH.LD.THCSNHU",
@@ -1063,7 +2001,9 @@
         "children_count": 0,
         "chi_doi_count": 79,
         "tpt_teachers": 1,
-        "tpt_name": "Trần Thị Hà"
+        "tpt_name": "Trần Thị Hà",
+        "total_students": 3777,
+        "classes_count": 79
       },
       {
         "code": "TTH.LD.THCSNCT",
@@ -1072,7 +2012,9 @@
         "children_count": 0,
         "chi_doi_count": 45,
         "tpt_teachers": 1,
-        "tpt_name": "Nguyễn Văn Nam"
+        "tpt_name": "Nguyễn Văn Nam",
+        "total_students": 1555,
+        "classes_count": 45
       }
     ],
     "clubs_and_teams": [
@@ -1102,7 +2044,24 @@
       },
       {
         "name": "Đội hình Mùa hè số",
-        "type": "Chuyển đổi số & Bình dân học vụ số"
+        "type": "Chuyển đổi số & Bình dân học vụ số",
+        "captain": "Huỳnh Công Luận (0356579791)",
+        "deputy": "Nguyễn Đặng Thành Phúc (0932018543)",
+        "members_count": 12,
+        "members": [
+          "Huỳnh Công Luận (Đội trưởng)",
+          "Nguyễn Đặng Thành Phúc (Đội phó)",
+          "Nguyễn Thị Tố Uyên",
+          "Trần Thủy Tiên",
+          "Huỳnh Trung Tín",
+          "Phạm Nguyễn Mai Phương",
+          "Nguyễn Thị Thanh Thúy",
+          "Trần Thị Như Ý",
+          "Nguyễn Đình Tấn Phát",
+          "Nguyễn Trần Linh Phương",
+          "Cao Đỗ Vinh",
+          "Vũ Hoàng Nam"
+        ]
       }
     ],
     "sister_units_2027": [
@@ -1263,20 +2222,21 @@
       "title": "Chương trình Lễ hội Mùa đông năm 2026",
       "start_at": "2026-12-19T14:00:00+07:00",
       "end_at": "2026-12-19T18:00:00+07:00",
-      "location": "Trung tâm Chính trị phường (347 Trương Thị Hoa, P. Tân Thới Hiệp)",
+      "location": "Trung tâm Cung ứng Dịch vụ công phường",
       "organizer": "Ban Thường trực UB.MTTQ Việt Nam phường & Các đoàn thể",
       "is_public": true,
       "activities": [
         "Trang trí bánh kem Giáng sinh an lành (26 KP)",
         "Trang trí cây thông vật liệu tái chế (Trường học)",
         "Trình diễn thời trang mùa đông (Bảng A: 26 KP; Bảng B: Trường học, HCSN, LLVT)"
-      ]
+      ],
+      "date": "2026-12-20T08:00:00+07:00"
     },
     {
       "id": "evt_02",
       "title": "Hạn nộp 03 báo cáo tham luận Hội nghị Tổng kết Đoàn 2026",
       "start_at": "2026-12-27T17:00:00+07:00",
-      "location": "Văn phòng Đoàn phường (226 Trương Thị Hoa)",
+      "location": "Văn phòng Đoàn phường Tân Thới Hiệp",
       "is_public": false,
       "assigned_units": [
         {
@@ -1291,14 +2251,15 @@
           "unit": "Chi đoàn Khu phố 3",
           "topic": "Giáo dục đoàn viên thanh niên bằng việc phát huy di tích lịch sử, cơ sở tín ngưỡng trên địa bàn"
         }
-      ]
+      ],
+      "date": "2026-12-18T17:00:00+07:00"
     },
     {
       "id": "evt_03",
       "title": "Hội nghị Tổng kết công tác Đoàn và phong trào thanh thiếu nhi phường Tân Thới Hiệp năm 2026",
       "start_at": "2026-12-30T18:00:00+07:00",
       "end_at": "2026-12-30T21:00:00+07:00",
-      "location": "Hội trường UBND phường Tân Thới Hiệp (Số 226 đường Trương Thị Hoa, KP9)",
+      "location": "Hội trường Đảng ủy – UBND phường (294 Lê Văn Khương)",
       "expected_attendees": 150,
       "is_public": true,
       "agenda": [
@@ -1308,7 +2269,35 @@
         "Phát biểu chỉ đạo của Thành Đoàn và Thường trực Đảng ủy phường",
         "Ký kết liên tịch với 07 đơn vị kết nghĩa, đồng hành năm 2027",
         "Khen thưởng tập thể, cá nhân xuất sắc năm 2026 & phát động thi đua năm 2027"
-      ]
+      ],
+      "date": "2026-12-27T14:00:00+07:00"
+    },
+    {
+      "id": "evt_04",
+      "title": "Hội nghị tập huấn & Tổng kết Bảo vệ nền tảng tư tưởng của Đảng trong ĐVTN 2026",
+      "location": "Hội trường Đảng ủy – UB MTTQVN phường Tân Đông Hiệp",
+      "organizer": "Thành Đoàn TP.HCM & Thường trực Đoàn phường",
+      "scope": "BTV, Bí thư Chi đoàn nòng cốt",
+      "start_at": "2026-12-10T08:00:00+07:00",
+      "is_public": true
+    },
+    {
+      "id": "evt_05",
+      "title": "Hoạt động Thăm hỏi Đơn vị Quân đội kết nghĩa nhân kỷ niệm 82 năm QĐND Việt Nam (22/12)",
+      "location": "Trung đoàn Tên lửa 276, Tiểu đoàn 2-4 Lữ 77 & Đài Tưởng niệm Liệt sĩ phường",
+      "organizer": "Đoàn phường Tân Thới Hiệp & Khối Trường học / Khu phố",
+      "scope": "55 Cơ sở Đoàn trực thuộc & 7 Liên đội",
+      "start_at": "2026-12-21T08:00:00+07:00",
+      "is_public": true
+    },
+    {
+      "id": "evt_06",
+      "title": "Phát động Chương trình \"Xuân Tình nguyện 2027\" & Ngày hội Đổi rác lấy quà Mùa Đông",
+      "location": "Sân Trung tâm Cung ứng Dịch vụ công – 493 Dương Thị Mười",
+      "organizer": "BCH Đoàn phường & Hội LHTN phường Tân Thới Hiệp",
+      "scope": "Toàn phường",
+      "start_at": "2027-01-03T07:30:00+07:00",
+      "is_public": true
     }
   ],
   "map_locations": [
@@ -1662,7 +2651,170 @@
         "phone": "0968963987",
         "rank": "C"
       }
-    ]
+    ],
+    "ngttb_2026_summary": {
+      "total_honored": 99,
+      "category_a": 80,
+      "category_b": 19,
+      "category_c": 3,
+      "campaign": "Nhà giáo trẻ tiêu biểu thắm áo xanh tình nguyện cùng em thơ (18/11 – 30/11/2026)"
+    },
+    "trai_ren_luyen_2026": {
+      "event_name": "Trại Rèn luyện bậc Cơ bản năm 2026",
+      "total_campers": 25,
+      "campers": [
+        {
+          "stt": 1,
+          "name": "Nguyễn Thanh Trúc",
+          "birth_year": 2002,
+          "unit": "Khu phố 2"
+        },
+        {
+          "stt": 2,
+          "name": "Phạm Vũ Ngọc Huyền",
+          "birth_year": 2011,
+          "unit": "Khu phố 3"
+        },
+        {
+          "stt": 3,
+          "name": "Phạm Vạn Thiên Ngân",
+          "birth_year": 2007,
+          "unit": "Khu phố 6"
+        },
+        {
+          "stt": 4,
+          "name": "Lê Trần Khánh Linh",
+          "birth_year": 2005,
+          "unit": "Khu phố 7"
+        },
+        {
+          "stt": 5,
+          "name": "Bùi Nguyễn Gia Phát",
+          "birth_year": 2007,
+          "unit": "Khu phố 8"
+        },
+        {
+          "stt": 6,
+          "name": "Lâm Minh Quân",
+          "birth_year": 2008,
+          "unit": "Khu phố 9"
+        },
+        {
+          "stt": 7,
+          "name": "Lê Hải An",
+          "birth_year": 2008,
+          "unit": "Khu phố 9"
+        },
+        {
+          "stt": 8,
+          "name": "Phan Châu Thành",
+          "birth_year": 2007,
+          "unit": "Khu phố 11"
+        },
+        {
+          "stt": 9,
+          "name": "Văn Công Tuấn Anh",
+          "birth_year": 2011,
+          "unit": "Khu phố 12"
+        },
+        {
+          "stt": 10,
+          "name": "Đỗ Ngọc Khoa",
+          "birth_year": 2010,
+          "unit": "Khu phố 15"
+        },
+        {
+          "stt": 11,
+          "name": "Lê Tiến Minh",
+          "birth_year": 2011,
+          "unit": "Khu phố 16"
+        },
+        {
+          "stt": 12,
+          "name": "Mã Nhật Huy",
+          "birth_year": 2010,
+          "unit": "Khu phố 17"
+        },
+        {
+          "stt": 13,
+          "name": "Phạm Nhật Tường",
+          "birth_year": 2007,
+          "unit": "Khu phố 21"
+        },
+        {
+          "stt": 14,
+          "name": "Đàm Duy Hưng",
+          "birth_year": 2010,
+          "unit": "Khu phố 22"
+        },
+        {
+          "stt": 15,
+          "name": "Vũ Thị Thảo My",
+          "birth_year": 2009,
+          "unit": "Khu phố 24"
+        },
+        {
+          "stt": 16,
+          "name": "Nguyễn Gia Phúc",
+          "birth_year": 2010,
+          "unit": "Khu phố 23"
+        },
+        {
+          "stt": 17,
+          "name": "Trần Ngọc Hoàn Thy",
+          "birth_year": 2012,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 18,
+          "name": "Lê Nguyễn Tuyết Nhung",
+          "birth_year": 2010,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 19,
+          "name": "Nguyễn An Minh Anh",
+          "birth_year": 2010,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 20,
+          "name": "Nguyễn Duy Lâm",
+          "birth_year": 2010,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 21,
+          "name": "Nguyễn Quang Huy",
+          "birth_year": 2004,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 22,
+          "name": "Nguyễn Mai Hoàng Oanh",
+          "birth_year": 2010,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 23,
+          "name": "Huỳnh Ngọc Diễm",
+          "birth_year": 2008,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 24,
+          "name": "Nguyễn Thị Thảo Vy",
+          "birth_year": 2011,
+          "unit": "CLB Sức Trẻ"
+        },
+        {
+          "stt": 25,
+          "name": "Võ Phạm Phương Linh",
+          "birth_year": 2009,
+          "unit": "CLB Sức Trẻ"
+        }
+      ]
+    }
   },
   "initiatives_and_models": [
     {
@@ -1690,9 +2842,150 @@
       "name": "Không gian văn hóa Hồ Chí Minh trên nền tảng số",
       "field": "Tuyên truyền & Giáo dục",
       "metrics": "100% chi đoàn, Liên đội, Chi đội triển khai; Chi đoàn Trung tâm Cung ứng DVC đạt Giải Nhất cấp phường"
+    },
+    {
+      "name": "Tổ chức \"Ngày hội sáng kiến nhân dân\" (MTTQ & Đoàn phường 2026)",
+      "field": "Dân vận & Cải cách hành chính",
+      "period": "2026-06 đến 2026-12",
+      "authors": [
+        "Trần Minh Tâm (Chủ tịch UB MTTQ VN phường)"
+      ],
+      "metrics": "Quý III/2026 thu hút >90 đại biểu dự, >19 ý kiến hiến kế về vệ sinh môi trường và trật tự đô thị được UBND phường tiếp thu triển khai."
+    },
+    {
+      "name": "Mô hình \"Ngày Chủ nhật góp yêu thương\" gắn bảo vệ môi trường & an sinh",
+      "field": "An sinh xã hội & Môi trường",
+      "period": "2025-10 đến 2026-11",
+      "authors": [
+        "Phạm Thị Mộng Hằng",
+        "Nguyễn Thị Kim Chi"
+      ],
+      "metrics": "Thu gom 16.760,77 kg phế liệu, tạo quỹ 78,5 triệu đồng, chăm lo 130 hội viên khó khăn & trao 03 sổ BHXH tự nguyện (73,5 triệu đồng)."
+    },
+    {
+      "name": "Bộ 10 Mô hình – Giải pháp Hội đồng Đội Tân Thới Hiệp năm học 2026–2027",
+      "field": "Công tác Đội & Phong trào thiếu nhi",
+      "period": "2026-11-22 đến 2027-06",
+      "authors": [
+        "Phạm Hữu Lộc (Chủ tịch HĐĐ phường)",
+        "7 Liên đội trực thuộc"
+      ],
+      "metrics": "Phiên chợ Kế hoạch nhỏ cấp phường • Bộ tư liệu số nghiệp vụ Đội • Việc tốt quanh ta mỗi tháng • Bữa cơm tri ân 3 thế hệ • Em yêu Sử Việt qua hành lang lịch sử • Phòng tâm lý học đường do đội viên làm chủ • Liên đội cùng tiến 1+1."
     }
   ],
   "documents_repository": [
+    {
+      "doc_number": "KHLT-HĐĐ-BVNĐ1",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Hội đồng Đội phường – Đoàn Bệnh viện Nhi Đồng 1 năm 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1Mui-V4VLVUI-xwQ9NO-7m3BsGoLqKv47/view"
+    },
+    {
+      "doc_number": "KHLT-HĐĐ-NAB",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Hội đồng Đội phường – Nam Á Bank chăm lo thiếu nhi 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1SPOjvaFLoVk-psng8i7mE47xq3R1GJTL/view"
+    },
+    {
+      "doc_number": "KHLT-APD/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Đoàn phường – Chi đoàn Điện lực An Phú Đông 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/184Gg_M6XmiIW4Mpck8cDcaE08L1y-O2k/view"
+    },
+    {
+      "doc_number": "KHLT-TA/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Đoàn phường – Chi đoàn Công ty Cấp nước Trung An 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1-PYdIY1wgRCMqj4d276v55KOAHHJmZ3r/view"
+    },
+    {
+      "doc_number": "KHLT-276/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Đoàn phường – Đoàn Trung đoàn Tên lửa 276 năm 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/15_Qqm0yD48CGSURqjsZzyAo9qQF9UaTm/view"
+    },
+    {
+      "doc_number": "KHLT-L77/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Đoàn phường – Đoàn Tiểu đoàn 2-4, Lữ đoàn 77 năm 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1ByBU0PFDBuBmzbtekJEn7JkgU7qsd6vi/view"
+    },
+    {
+      "doc_number": "KHLT-286/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Đoàn phường – Đoàn Trung tâm 286, Bộ Tư lệnh 86 năm 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1Kf0J7Ee3BZ2uoDfkA7hEcRybD-EXrLtu/view"
+    },
+    {
+      "doc_number": "KHLT-AGR/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Đoàn phường – Chi đoàn Agribank Chi nhánh Tây Sài Gòn",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1_NnQ1qLPDFLiNeKZqe1oofjqiSfJujQg/view"
+    },
+    {
+      "doc_number": "KHLT-KHTN/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch tổ chức hoạt động tình nguyện Đoàn phường – ĐH Khoa học Tự nhiên",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1JDpJxjfLUaURZ76Fmgs9BNaQrwFmTJVN/view"
+    },
+    {
+      "doc_number": "KHLT-NTT/2027",
+      "date": "2026-12-03",
+      "title": "Kế hoạch liên tịch Đoàn phường – Đoàn/HSV Trường ĐH Nguyễn Tất Thành năm 2027",
+      "scope": "Công khai",
+      "type": "Kế hoạch",
+      "drive_url": "https://drive.google.com/file/d/1zb37NQLuB2dGRRjjrolONFGI-AgblkFt/view"
+    },
+    {
+      "doc_number": "DS-CTTN/ĐTN",
+      "date": "2026-10-28",
+      "title": "Danh sách Công trình thanh niên năm 2026 của 55 cơ sở Đoàn trực thuộc",
+      "scope": "Công khai",
+      "type": "Báo cáo",
+      "drive_url": "https://drive.google.com/file/d/190lUVFFj-Xt63GUy4-9Qat7SqpIkERva/view"
+    },
+    {
+      "doc_number": "MH-2026/HĐĐ",
+      "date": "2026-11-22",
+      "title": "Đăng ký 10 Mô hình – Giải pháp Công tác Đội và Phong trào thiếu nhi năm học 2026–2027",
+      "scope": "Công khai",
+      "type": "Chương trình",
+      "drive_url": "https://drive.google.com/file/d/1jg_EugIR8aUYFWwN5beVR4Jlw1Rks0Al/view"
+    },
+    {
+      "doc_number": "SK-2026/MTTQ",
+      "date": "2026-11-30",
+      "title": "Công văn & Danh sách 03 Sáng kiến đề nghị công nhận năm 2026 (MTTQ & Đoàn phường)",
+      "scope": "Công khai",
+      "type": "Công văn",
+      "drive_url": "https://drive.google.com/file/d/1-W2LhHWN8SB4rL0Inl5bkeEjLyptbUep/view"
+    },
+    {
+      "doc_number": "49-LT/VPĐU",
+      "date": "2026-12-07",
+      "title": "Lịch làm việc Tuần 49 (07/12 – 13/12/2026) của Đảng ủy – HĐND – UBND – UBMTTQVN phường",
+      "scope": "Công khai",
+      "type": "Lịch tuần",
+      "drive_url": "https://drive.google.com/file/d/1lmUuWf_zL4vfvx00vKy18zhhonYLGPxZ/view"
+    },
     {
       "doc_number": "33-BC/ĐTN",
       "date": "2026-11-02",
@@ -2179,6 +3472,66 @@
       "impact_summary": "Tư liệu hoạt động thực tế năm 2026 lưu trữ từ Google Drive Đoàn phường (chuẩn WebP).",
       "image_url": "/images/activities-2026/tap-huan-bch-doan-toan-thanh-2026.webp",
       "drive_folder": "Điểm cầu Tập huấn Ban Chấp hành Đoàn Toàn Thành nhiệm kỳ 2026 – 2027"
+    },
+    {
+      "slug": "bien-gioi-nghia-tinh-2026",
+      "title": "Chương trình \"Biên giới Nghĩa tình\" – Chia sẻ yêu thương, Tiếp sức đến trường tại Tân Biên, Tây Ninh",
+      "category": "Thiện nguyện - An sinh",
+      "unit_code": "TTH.BTV",
+      "unit_name": "Ủy ban MTTQ & Đoàn phường Tân Thới Hiệp",
+      "activity_date": "2026-08-21",
+      "location": "Xã Tân Biên, tỉnh Tây Ninh",
+      "impact_summary": "Trao tặng 10 xe đạp, 5.000 tập trắng và 100 cặp học sinh khó khăn vùng biên giới.",
+      "image_url": "/images/activities-2026/bien-gioi-nghia-tinh-2026.webp",
+      "drive_folder": "Biên giới nghĩa tình 2026"
+    },
+    {
+      "slug": "chu-nhat-xanh-168-mam-non",
+      "title": "Ngày Chủ nhật xanh lần thứ 168 tại Cụm Trường Mầm non – Chung tay giữ gìn sân chơi xanh",
+      "category": "Công trình Thanh niên",
+      "unit_code": "TTH.CD.MNHD",
+      "unit_name": "Chi đoàn Trường Mầm non Hoa Đào & Cụm Trường học",
+      "activity_date": "2026-09-20",
+      "location": "Trường Mầm non Hoa Đào, Phường Tân Thới Hiệp",
+      "impact_summary": "Đoàn viên giáo viên tổng vệ sinh sân trường, thu gom lá rụng, chăm sóc bồn hoa cho trẻ.",
+      "image_url": "/images/activities-2026/chu-nhat-xanh-168-mam-non.webp",
+      "drive_folder": "hinh anh cnx 168"
+    },
+    {
+      "slug": "chu-nhat-xanh-168-khu-pho",
+      "title": "Ngày Chủ nhật xanh lần thứ 168 tại Địa bàn Dân cư – Xóa cỏ dại, làm sạch vỉa hè tuyến hẻm",
+      "category": "Công trình Thanh niên",
+      "unit_code": "TTH.CD.KP12",
+      "unit_name": "Chi đoàn Khu phố & Nhân dân Tân Thới Hiệp",
+      "activity_date": "2026-09-20",
+      "location": "Tuyến đường khu dân cư Phường Tân Thới Hiệp",
+      "impact_summary": "Phát quang cỏ dại, dọn dẹp vệ sinh, giữ gìn mỹ quan đô thị xanh – sạch – đẹp.",
+      "image_url": "/images/activities-2026/chu-nhat-xanh-168-khu-pho.webp",
+      "drive_folder": "hinh anh cnx 168"
+    },
+    {
+      "slug": "tiep-xuc-cu-tri-khu-pho-2026",
+      "title": "Đoàn viên Khu phố tham gia Hội nghị Tiếp xúc Cử tri & Sinh hoạt Cộng đồng tại Khu dân cư",
+      "category": "Truyền thống & Văn hóa",
+      "unit_code": "TTH.CD.KP24",
+      "unit_name": "Chi đoàn Khu phố 24 & Khu dân cư",
+      "activity_date": "2026-11-28",
+      "location": "Nhà sinh hoạt cộng đồng Khu phố, P. Tân Thới Hiệp",
+      "impact_summary": "Đoàn viên nòng cốt tham gia hỗ trợ hậu cần, ghi nhận ý kiến cử tri khu dân cư.",
+      "image_url": "/images/activities-2026/tiep-xuc-cu-tri-khu-pho-2026.webp",
+      "drive_folder": "Hoạt động Khu phố cuối năm 2026"
+    },
+    {
+      "slug": "tap-huan-bi-thu-doan-toan-quoc-2026",
+      "title": "Tổng kết Lớp Bồi dưỡng Bí thư Đoàn xã, phường, đặc khu năm 2026 – Lớp số 7, 8, 9",
+      "category": "Chuyển đổi số",
+      "unit_code": "TTH.BTV",
+      "unit_name": "Thường trực Đoàn phường Tân Thới Hiệp",
+      "activity_date": "2026-10-27",
+      "location": "Điểm cầu Trung ương Đoàn TNCS Hồ Chí Minh",
+      "impact_summary": "Nâng cao năng lực lãnh đạo, điều hành công tác Đoàn cấp cơ sở theo mô hình mới.",
+      "image_url": "/images/activities-2026/tap-huan-bi-thu-doan-toan-quoc-2026.webp",
+      "drive_folder": "Doan 2027"
     }
   ]
 }

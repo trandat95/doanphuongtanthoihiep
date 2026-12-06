@@ -47,6 +47,7 @@ function UnitCardInner() {
         meetingTime: ov?.congressTime || kp.congress_2026_2027?.time || 'Sinh hoạt định kỳ hàng tháng',
         meetingLocation:
           ov?.congressLocation || kp.congress_2026_2027?.location || `Văn phòng Khu phố ${kp.kp_number}`,
+        youthProject: kp.youth_project_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -64,6 +65,7 @@ function UnitCardInner() {
         phone: ov?.secretaryPhone ?? basePhone,
         meetingTime: 'Theo lịch sinh hoạt Chi đoàn trường',
         meetingLocation: sch.name,
+        youthProject: sch.youth_project_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -81,6 +83,7 @@ function UnitCardInner() {
         phone: ov?.secretaryPhone ?? '',
         meetingTime: 'Sinh hoạt định kỳ hàng tháng',
         meetingLocation: ov?.address || hcsn.address || db.metadata.address,
+        youthProject: hcsn.youth_project_2026,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -96,6 +99,7 @@ function UnitCardInner() {
         phone: '',
         meetingTime: `${ld.chi_doi_count} Chi đội đang sinh hoạt`,
         meetingLocation: ld.name,
+        youthProject: undefined,
         avatarOverride: ov?.avatarDataUrl,
       };
     }
@@ -110,6 +114,7 @@ function UnitCardInner() {
         phone: '0938603982',
         meetingTime: 'Điều hành thường xuyên 55 cơ sở Đoàn – Đội',
         meetingLocation: db.metadata.address,
+        youthProject: undefined,
         avatarOverride: undefined,
       };
     }
@@ -298,6 +303,17 @@ function UnitCardInner() {
                   </span>
                 </p>
               </div>
+
+              {unitInfo.youthProject && (
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-1 text-gray-700">
+                  <p className="font-bold text-emerald-800">
+                    Công trình Thanh niên 2026: {unitInfo.youthProject.name}
+                  </p>
+                  <p className="text-[11px] leading-relaxed text-emerald-900/90">
+                    {unitInfo.youthProject.description}
+                  </p>
+                </div>
+              )}
 
               <div className="rounded-xl border border-sky-100 bg-sky-50/70 p-3.5 space-y-1 text-gray-700">
                 <p className="font-bold text-[#0056A3]">
