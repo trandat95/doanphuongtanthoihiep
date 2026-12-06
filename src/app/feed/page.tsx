@@ -32,6 +32,7 @@ const COMMENT_EMOTIONS = ['👍', '❤️', '👏', '🔥', '🎉', '😍', '�
 const CATEGORIES: Array<'Tất cả' | SocialPostCategory> = [
   'Tất cả',
   'Hoạt động Chi đoàn',
+  'Công trình Thanh niên',
   'Thiện nguyện - An sinh',
   'Chuyển đổi số',
   'Gương sáng ĐVTN',
@@ -40,6 +41,7 @@ const CATEGORIES: Array<'Tất cả' | SocialPostCategory> = [
 
 const CATEGORY_COLORS: Record<SocialPostCategory, string> = {
   'Hoạt động Chi đoàn': 'bg-sky-50 text-[#0056A3] border-sky-200',
+  'Công trình Thanh niên': 'bg-teal-50 text-teal-800 border-teal-200',
   'Thiện nguyện - An sinh': 'bg-rose-50 text-rose-700 border-rose-200',
   'Chuyển đổi số': 'bg-indigo-50 text-indigo-700 border-indigo-200',
   'Gương sáng ĐVTN': 'bg-amber-50 text-amber-800 border-amber-200',
@@ -193,7 +195,7 @@ export default function FeedPage() {
 
   return (
     <AppLayout pageTitle="Mạng xã hội Chi đoàn">
-      <div className="max-w-4xl mx-auto space-y-5">
+      <div className="max-w-4xl mx-auto w-full min-w-0 overflow-x-hidden space-y-5">
         {/* Hero Banner */}
         <section className="rounded-2xl bg-gradient-to-r from-[#0056A3] via-[#0068C3] to-[#0284C7] p-4 sm:p-6 text-white shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -435,7 +437,7 @@ export default function FeedPage() {
               return (
                 <article
                   key={post.id}
-                  className="rounded-2xl border border-slate-200/90 bg-white shadow-xs overflow-hidden"
+                  className="min-w-0 rounded-2xl border border-slate-200/90 bg-white shadow-xs overflow-hidden"
                 >
                   {/* Author Header */}
                   <div className="p-4 sm:p-5 space-y-3">
@@ -539,11 +541,11 @@ export default function FeedPage() {
                     </div>
 
                     {/* Title & Content */}
-                    <div className="space-y-1.5">
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                    <div className="space-y-1.5 min-w-0">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug break-words [overflow-wrap:anywhere]">
                         {post.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line break-words [overflow-wrap:anywhere]">
                         {post.content}
                       </p>
                     </div>
@@ -635,7 +637,7 @@ export default function FeedPage() {
                               >
                                 <AvatarBadge name={cmt.authorName} src={cmtAvatar} size="md" />
                               </button>
-                              <div className="flex-1 rounded-2xl bg-white border border-slate-200/80 px-3.5 py-2 text-xs">
+                              <div className="min-w-0 flex-1 rounded-2xl bg-white border border-slate-200/80 px-3.5 py-2 text-xs">
                                 <div className="flex flex-wrap items-center justify-between gap-1">
                                   {cmt.authorCode && cmt.authorCode !== 'GUEST' ? (
                                     <Link
@@ -658,7 +660,7 @@ export default function FeedPage() {
                                     })}
                                   </span>
                                 </div>
-                                <p className="text-slate-700 mt-0.5 leading-relaxed">
+                                <p className="text-slate-700 mt-0.5 leading-relaxed break-words [overflow-wrap:anywhere]">
                                   {cmt.content}
                                 </p>
                               </div>

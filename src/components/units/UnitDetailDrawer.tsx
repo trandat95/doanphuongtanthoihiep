@@ -30,6 +30,7 @@ import AvatarBadge from '@/components/common/AvatarBadge';
 import { getUnitAvatar } from '@/lib/avatars';
 import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
+import { useUnitsStore } from '@/store/unitsStore';
 import type {
   HcsnUnit,
   KhuPhoBranch,
@@ -72,6 +73,8 @@ export default function UnitDetailDrawer({
 }: UnitDetailDrawerProps) {
   const { showToast } = useToastStore();
   const socialPosts = useM4Store((s) => s.socialPosts);
+  const members = useUnitsStore((s) => s.members);
+  const loans = useUnitsStore((s) => s.loans);
   const [drawerTab, setDrawerTab] = useState<'info' | 'deep' | 'feed'>('info');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -158,6 +161,8 @@ export default function UnitDetailDrawer({
   const unitCode = unit.data.code;
   const isOwnUnit = viewerCode.toUpperCase() === unitCode.toUpperCase();
   const canViewSensitive = isExecutive || isOwnUnit;
+  const drawerMembers = members.filter((m) => (m.unit_code || '').toUpperCase() === unitCode.toUpperCase());
+  const drawerLoans = loans.filter((l) => (l.unit_code || '').toUpperCase() === unitCode.toUpperCase());
   const canEditUnit = isExecutive || (viewerRole === 'CD' && isOwnUnit);
   const canToggleDues = isExecutive;
 
@@ -481,6 +486,40 @@ export default function UnitDetailDrawer({
                             <span className="truncate">{url}</span>
                           </a>
                         ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {unit.data.deep_profile_2026.suggestions && (
+                    <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 space-y-1">
+                      <p className="font-bold text-rose-800">Kiến nghị từ Chi đoàn cơ sở</p>
+                      <p className="text-gray-800 whitespace-pre-line leading-relaxed">
+                        {unit.data.deep_profile_2026.suggestions}
+                      </p>
+                    </div>
+                  )}
+
+                  {(drawerMembers.length > 0 || drawerLoans.length > 0) && (
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3">
+                        <p className="text-[11px] font-bold text-[#0056A3]">
+                          ĐV số hóa: {drawerMembers.length}
+                        </p>
+                        <p className="text-[10px] text-gray-600 mt-0.5 truncate">
+                          {drawerMembers[0]?.full_name || 'Chưa đồng bộ'}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3">
+                        <p className="text-[11px] font-bold text-indigo-800">
+                          Vốn NHCSXH: {drawerLoans.length} hộ
+                        </p>
+                        <p className="text-[10px] text-gray-600 mt-0.5">
+                          {drawerLoans.reduce((s, l) => s + l.amount_vnd, 0) > 0
+                            ? `${(
+                                drawerLoans.reduce((s, l) => s + l.amount_vnd, 0) / 1_000_000
+                              ).toLocaleString('vi-VN')} triệu ₫`
+                            : 'Chưa phát sinh'}
+                        </p>
                       </div>
                     </div>
                   )}

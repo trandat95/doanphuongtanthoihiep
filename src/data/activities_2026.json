@@ -466,5 +466,57 @@
     "impact_summary": "Nâng cao năng lực lãnh đạo, điều hành công tác Đoàn cấp cơ sở theo mô hình mới.",
     "image_url": "/images/activities-2026/tap-huan-bi-thu-doan-toan-quoc-2026.webp",
     "drive_folder": "Doan 2027"
+  },
+  {
+    "slug": "chi-doan-kp03-cong-dan-so-vneid-2026",
+    "folderId": "1yOqntKQ2hbb9pgyn8o0gPjrC5cuRTXXW",
+    "title": "Chi đoàn Khu phố 3 ra quân hướng dẫn người dân cài đặt App Công dân số & VNeID",
+    "category": "Chuyển đổi số",
+    "unit_code": "TTH.CD.KP03",
+    "unit_name": "Chi đoàn Khu phố 3",
+    "activity_date": "2026-11-22",
+    "location": "Điểm sinh hoạt cộng đồng Khu phố 3, P. Tân Thới Hiệp",
+    "impact_summary": "ĐVTN KP3 phối hợp DQTV và Hội Phụ nữ hướng dẫn người dân đăng ký Công dân số và kích hoạt định danh VNeID.",
+    "image_url": "/images/activities-2026/chi-doan-kp03-cong-dan-so-vneid-2026.webp",
+    "drive_folder": "KP 03"
+  },
+  {
+    "slug": "chi-doan-mn-son-ca-6-chu-nhat-xanh-2026",
+    "folderId": "1yX0gfxXZIx295rVQUjRrAIa7UKR7Jz6d",
+    "title": "Chi đoàn Trường Mầm non Sơn Ca 6 thực hiện mảng xanh bồn hoa trước cổng trường",
+    "category": "Công trình Thanh niên",
+    "unit_code": "TTH.CD.MNSC6",
+    "unit_name": "Chi đoàn Trường Mầm non Sơn Ca 6",
+    "activity_date": "2026-11-23",
+    "location": "Trường Mầm non Sơn Ca 6, P. Tân Thới Hiệp",
+    "impact_summary": "Đoàn viên giáo viên tỉa cây, dọn cỏ, chỉnh trang bồn hoa tạo cảnh quan xanh - sạch - đẹp trước cổng trường.",
+    "image_url": "/images/activities-2026/chi-doan-mn-son-ca-6-chu-nhat-xanh-2026.webp",
+    "drive_folder": "MN Sơn Ca 6"
+  },
+  {
+    "slug": "dai-hoi-chi-doan-thcs-nguyen-hue-2026",
+    "folderId": "1tFnTT4q97_G9lOz0oeiJZS6V5jc8DF83",
+    "title": "Đại hội Chi đoàn Trường THCS Nguyễn Huệ nhiệm kỳ 2026 – 2027",
+    "category": "Truyền thống & Văn hóa",
+    "unit_code": "TTH.CD.THCSNHU",
+    "unit_name": "Chi đoàn Trường THCS Nguyễn Huệ",
+    "activity_date": "2026-10-29",
+    "location": "Hội trường Trường THCS Nguyễn Huệ, P. Tân Thới Hiệp",
+    "impact_summary": "19 đoàn viên tham dự, tổng kết công tác Đoàn 2025-2026 và bầu BCH nhiệm kỳ 2026-2027.",
+    "image_url": "/images/activities-2026/dai-hoi-chi-doan-thcs-nguyen-hue-2026.webp",
+    "drive_folder": "THCS Nguyễn Huệ"
+  },
+  {
+    "slug": "chi-doan-mn-hoa-mi-2-ngay-hoi-phap-luat-2026",
+    "folderId": "1s7MYue0bos10FwkZUrFvq5qHYxZzNv0o",
+    "title": "Chi đoàn Trường Mầm non Họa Mi 2 tham gia Ngày hội Pháp luật nước CHXHCN Việt Nam 09/11/2026",
+    "category": "Truyền thống & Văn hóa",
+    "unit_code": "TTH.CD.MNHM2",
+    "unit_name": "Chi đoàn Trường Mầm non Họa Mi 2",
+    "activity_date": "2026-11-09",
+    "location": "Trường học tại Phường Tân Thới Hiệp",
+    "impact_summary": "Tổ chức gian hàng Sân chơi Pháp luật hưởng ứng Ngày Pháp luật Việt Nam 09/11.",
+    "image_url": "/images/activities-2026/chi-doan-mn-hoa-mi-2-ngay-hoi-phap-luat-2026.webp",
+    "drive_folder": "MN Họa Mi 2"
   }
 ]

@@ -37,6 +37,7 @@ const COMMENT_EMOTIONS = ['👍', '❤️', '👏', '🔥', '🎉', '😍', '�
 
 const POST_CATEGORIES: SocialPostCategory[] = [
   'Hoạt động Chi đoàn',
+  'Công trình Thanh niên',
   'Thiện nguyện - An sinh',
   'Chuyển đổi số',
   'Gương sáng ĐVTN',
@@ -45,6 +46,7 @@ const POST_CATEGORIES: SocialPostCategory[] = [
 
 const CATEGORY_COLORS: Record<SocialPostCategory, string> = {
   'Hoạt động Chi đoàn': 'bg-sky-50 text-[#0056A3] border-sky-200',
+  'Công trình Thanh niên': 'bg-teal-50 text-teal-800 border-teal-200',
   'Thiện nguyện - An sinh': 'bg-rose-50 text-rose-700 border-rose-200',
   'Chuyển đổi số': 'bg-indigo-50 text-indigo-700 border-indigo-200',
   'Gương sáng ĐVTN': 'bg-amber-50 text-amber-800 border-amber-200',
@@ -482,11 +484,11 @@ export default function UnitProfileFeed({
                       )}
                     </div>
 
-                    <div>
-                      <h4 className="text-sm sm:text-base font-bold text-gray-900">
+                    <div className="min-w-0">
+                      <h4 className="text-sm sm:text-base font-bold text-gray-900 break-words [overflow-wrap:anywhere]">
                         {post.title}
                       </h4>
-                      <p className="mt-1 text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line">
+                      <p className="mt-1 text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line break-words [overflow-wrap:anywhere]">
                         {post.content}
                       </p>
                     </div>

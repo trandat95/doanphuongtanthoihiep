@@ -147,6 +147,7 @@ export interface SocialPostComment {
 
 export type SocialPostCategory =
   | 'Hoạt động Chi đoàn'
+  | 'Công trình Thanh niên'
   | 'Thiện nguyện - An sinh'
   | 'Chuyển đổi số'
   | 'Gương sáng ĐVTN'

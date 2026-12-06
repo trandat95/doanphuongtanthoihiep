@@ -105,3 +105,19 @@ export const DOCUMENT_DRIVE_LINKS: Record<string, string> = {
   'KHLT-HĐĐ-NAB': 'https://drive.google.com/file/d/1SPOjvaFLoVk-psng8i7mE47xq3R1GJTL/view',
   'KHLT-HĐĐ-BVNĐ1': 'https://drive.google.com/file/d/1Mui-V4VLVUI-xwQ9NO-7m3BsGoLqKv47/view',
 };
+
+export const CAM_TINH_DOAN_WARD_SUMMARY = {
+  totalCandidates: 37,
+  sheetUrl:
+    'https://docs.google.com/spreadsheets/d/13RX8Bq_l3_YpruQ9nKK58IJXEOL7xsBpRdt3bq9rvxY/view',
+  byLabel: [
+    { unitLabel: 'Khu phố 34 (cũ)', count: 8 },
+    { unitLabel: 'Khu phố 58 (cũ)', count: 8 },
+    { unitLabel: 'Khu phố 67 (cũ)', count: 4 },
+    { unitLabel: 'Khu phố 12', count: 2 },
+    { unitLabel: 'Khu phố 22', count: 2 },
+    { unitLabel: 'Khu phố 30 (cũ)', count: 2 },
+    { unitLabel: 'Khu phố 36, 38, 41, 44, 55, 62, 69 (cũ)', count: 7 },
+    { unitLabel: 'Đoàn viên/TN ghi chung Khu phố', count: 4 },
+  ],
+};
