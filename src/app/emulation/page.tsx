@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import * as XLSX from 'xlsx';
 import {
   Award,
@@ -16,6 +17,7 @@ import {
 import AppLayout from '@/components/layout/AppLayout';
 import { db } from '@/lib/database';
 import {
+  canAccessTeamEmulation,
   canExportOrCopyZalo,
   isDirectOperator,
   isHighLevelLeader,
@@ -211,6 +213,30 @@ export default function EmulationPage() {
     showToast('Đã xuất Excel Bảng tổng hợp Thi đua!', 'success');
   };
 
+  if (!canAccessTeamEmulation(user)) {
+    return (
+      <AppLayout pageTitle="Thi đua & Chuyên đề Đội">
+        <div className="max-w-xl mx-auto my-12 rounded-2xl border border-amber-200 bg-white p-6 text-center shadow-sm space-y-3">
+          <Shield className="h-10 w-10 text-amber-500 mx-auto" />
+          <h1 className="text-lg font-bold text-slate-900">
+            Phân hệ Thi đua &amp; Chuyên đề Đội dành riêng cho Khối Trường học &amp; Liên đội
+          </h1>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Mục này chỉ hiển thị cho Chi đoàn Trường Tiểu học, Trung học, 07 Liên đội và Lãnh đạo / Ban Thường vụ Đoàn phường.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0056A3] px-4 py-2 text-xs font-bold text-white hover:bg-[#004480]"
+            >
+              Quay về Bảng điều khiển
+            </Link>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  }
+
   return (
     <AppLayout pageTitle="Thi đua 71-TB/ĐTN & Chuyên đề Đội">
       <div className="max-w-7xl mx-auto space-y-5">
@@ -220,13 +246,13 @@ export default function EmulationPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-semibold mb-1.5">
                 <Trophy className="h-3.5 w-3.5" />
-                Milestone 5.2 • Thông báo 71-TB/ĐTN & 09-HD/ĐTN-HĐĐ
+                Thông báo 71-TB/ĐTN &amp; Hướng dẫn 09-HD/ĐTN-HĐĐ
               </span>
               <h1 className="text-lg sm:text-2xl font-bold">
-                Tự Chấm điểm Thi đua, Thẩm định & Chuyên đề 07 Liên đội
+                Tự Chấm điểm Thi đua, Thẩm định &amp; Chuyên đề 07 Liên đội
               </h1>
               <p className="text-xs sm:text-sm text-sky-100 mt-1">
-                55 đơn vị tự chấm điểm theo 5 nhóm tiêu chí (100đ) + điểm thưởng/trừ; Bí thư, Phó Bí thư & BTV thẩm định xếp hạng chính thức; 07 Liên đội báo cáo Kế hoạch nhỏ, Công trình măng non & Tin học trẻ.
+                Chấm điểm theo 5 nhóm tiêu chí (100đ) + điểm thưởng/trừ; 07 Liên đội báo cáo Kế hoạch nhỏ, Công trình măng non &amp; Tin học trẻ.
               </p>
             </div>
             {canExportData && (
@@ -244,7 +270,7 @@ export default function EmulationPage() {
             <div className="mt-3 rounded-xl bg-white/15 px-3.5 py-2 text-xs text-sky-50 flex items-center gap-2">
               <Shield className="h-4 w-4 text-amber-200 shrink-0" />
               <span>
-                <strong>Chế độ Xem Lãnh đạo (High-level):</strong> Phó Bí thư Thường trực Đảng ủy xem bảng xếp hạng toàn phường; Bí thư/Phó Bí thư/BTV trực tiếp thẩm định điểm thưởng/trừ.
+                <strong>Chế độ Lãnh đạo:</strong> Phó Bí thư Thường trực Đảng ủy xem bảng xếp hạng thi đua &amp; kết quả khối trường học.
               </span>
             </div>
           )}

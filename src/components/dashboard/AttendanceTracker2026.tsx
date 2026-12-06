@@ -166,23 +166,16 @@ export default function AttendanceTracker2026({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-gray-100">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-              <FileSpreadsheet className="h-3.5 w-3.5" />
-              Đồng bộ Google Drive 2026 + Nhost Live
-            </span>
-            {isLeaderView && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
-                <Eye className="h-3 w-3" /> Chế độ Giám sát Lãnh đạo
-              </span>
-            )}
-          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+            <FileSpreadsheet className="h-3.5 w-3.5" />
+            Số liệu Điểm danh năm 2026
+          </span>
           <h2 className="mt-1.5 text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
             <ClipboardCheck className="h-5 w-5 text-[#0056A3]" />
-            Dashboard Track Điểm danh Hoạt động năm 2026
+            Theo dõi Điểm danh Hoạt động năm 2026
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Theo dõi tham gia Giao ban, Báo cáo tháng 11 & Điểm danh QR/GPS trực tuyến của 55 cơ sở Đoàn – Đội.
+            Tổng hợp tình hình tham gia Giao ban, Báo cáo tháng &amp; Điểm danh QR/GPS của 55 cơ sở Đoàn – Đội.
           </p>
         </div>
 
@@ -364,18 +357,19 @@ export default function AttendanceTracker2026({
               </div>
             </div>
 
-            <div className="max-h-[360px] overflow-x-auto overflow-y-auto rounded-xl border border-gray-200">
-              <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 z-10 bg-gray-50 text-[11px] font-bold text-gray-600 border-b border-gray-200">
-                  <tr>
-                    <th className="py-2.5 px-2.5 sm:px-3 min-w-[140px]">Đơn vị / Phụ trách</th>
-                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">GB 07/09</th>
-                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">GB 05/10</th>
-                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">BC T11</th>
-                    <th className="py-2.5 px-1.5 text-center whitespace-nowrap">App T12</th>
-                    <th className="py-2.5 px-2.5 text-right whitespace-nowrap">Tổng</th>
-                  </tr>
-                </thead>
+            <div className="mt-3 rounded-xl border border-gray-200 overflow-hidden">
+              <div className="max-h-[360px] overflow-x-auto overflow-y-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="sticky top-0 z-10 bg-gray-50 text-[11px] font-bold text-gray-600 border-b border-gray-200">
+                    <tr>
+                      <th className="py-2.5 px-2.5 sm:px-3 min-w-[140px]">Đơn vị / Phụ trách</th>
+                      <th className="py-2.5 px-1.5 text-center whitespace-nowrap">GB 07/09</th>
+                      <th className="py-2.5 px-1.5 text-center whitespace-nowrap">GB 05/10</th>
+                      <th className="py-2.5 px-1.5 text-center whitespace-nowrap">BC T11</th>
+                      <th className="py-2.5 px-1.5 text-center whitespace-nowrap">T12/26</th>
+                      <th className="py-2.5 px-2.5 text-right whitespace-nowrap">Tổng</th>
+                    </tr>
+                  </thead>
                 <tbody className="divide-y divide-gray-100">
                   {filteredUnits.map((u) => {
                     const isMine = currentUnitCode && u.code === currentUnitCode;
@@ -462,6 +456,7 @@ export default function AttendanceTracker2026({
                   )}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         </div>

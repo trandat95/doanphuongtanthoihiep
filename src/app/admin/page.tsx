@@ -332,7 +332,7 @@ export default function AdminUsersPage() {
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-semibold mb-1.5">
                     <KeyRound className="h-3.5 w-3.5" />
-                    Nhost Postgres RBAC • Mật khẩu mặc định 123456
+                    Hệ thống Phân quyền Tài khoản • Mật khẩu mặc định 123456
                   </span>
                   <h1 className="text-lg sm:text-2xl font-bold">
                     Quản lý Tài khoản Đăng nhập & Phân quyền ({stats.total} tài khoản)
@@ -367,7 +367,7 @@ export default function AdminUsersPage() {
                 <div className="mt-3 rounded-xl bg-white/15 px-3.5 py-2 text-xs text-sky-50 flex items-center gap-2">
                   <Shield className="h-4 w-4 shrink-0 text-amber-200" />
                   <span>
-                    <strong>Chế độ Xem Lãnh đạo (High-level):</strong> Phó Bí thư Thường trực Đảng ủy xem toàn bộ danh sách 66 tài khoản & trạng thái hoạt động; thao tác tạo mới/reset mật khẩu do Bí thư, Phó Bí thư Đoàn phường & BTV trực tiếp thực hiện.
+                    <strong>Chế độ Lãnh đạo:</strong> Phó Bí thư Thường trực Đảng ủy xem toàn bộ danh sách 66 tài khoản & trạng thái hoạt động; thao tác tạo mới/reset mật khẩu do Bí thư, Phó Bí thư Đoàn phường & BTV trực tiếp thực hiện.
                   </span>
                 </div>
               )}
@@ -874,10 +874,10 @@ export default function AdminUsersPage() {
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                        Đồng bộ Google Drive & Kho Ảnh 2026 (.webp)
+                        Kho Ảnh Hoạt động 2026
                       </h3>
                       <p className="text-slate-500 mt-0.5">
-                        Tài khoản liên kết: <strong>doanphuongtanthoihiep@gmail.com</strong> • Đã chuyển đổi <strong>{driveInfo?.curatedWebpCount || 19}</strong> bộ ảnh 2026 sang `.webp`.
+                        Thư viện ảnh tư liệu <strong>{driveInfo?.curatedWebpCount || 34}</strong> hoạt động năm 2026 đã được chuẩn hóa trên hệ thống.
                       </p>
                     </div>
                     {isDirectAdmin && (
@@ -899,7 +899,7 @@ export default function AdminUsersPage() {
                               setDriveInfo(r);
                               void hydrateM5(true);
                               showToast(
-                                `Đã đồng bộ ${r.curatedWebpCount} bộ ảnh 2026 & ghi nhật ký lên Nhost!`,
+                                `Đã cập nhật ${r.curatedWebpCount} bộ ảnh 2026 lên hệ thống!`,
                                 'success'
                               );
                             }
@@ -928,7 +928,7 @@ export default function AdminUsersPage() {
                           <p className="font-bold text-slate-900">{f.name}</p>
                           {f.syncedWebpCount && (
                             <p className="text-[11px] text-emerald-700 font-semibold">
-                              ✓ Đã nạp {f.syncedWebpCount} album ảnh .webp vào thư viện hệ thống
+                              ✓ Đã nạp {f.syncedWebpCount} album ảnh vào thư viện hệ thống
                             </p>
                           )}
                         </div>

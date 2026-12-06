@@ -255,7 +255,7 @@ export default function OnboardingGateModal({
       });
 
       showToast(
-        `Đã hoàn tất Onboarding đơn vị ${unitName} theo Điều lệ XIII & đồng bộ lên Nhost Postgres`,
+        `Đã hoàn tất hồ sơ đơn vị ${unitName} theo Điều lệ XIII`,
         'success'
       );
       onCloseManual?.();
@@ -594,10 +594,10 @@ export default function OnboardingGateModal({
               >
                 <CheckCircle2 className="w-4 h-4" />
                 {saving
-                  ? 'Đang đồng bộ Nhost...'
+                  ? 'Đang lưu...'
                   : isAlreadyOnboarded
                     ? 'Lưu cập nhật hồ sơ'
-                    : 'Lưu hồ sơ Onboarding'}
+                    : 'Lưu hồ sơ đơn vị'}
               </button>
             </div>
           </div>

@@ -151,6 +151,35 @@ export function canExportOrCopyZalo(role?: RoleCode | null): boolean {
   return role === 'TT' || role === 'BTV' || role === 'BCH' || role === 'UBKT';
 }
 
+/**
+ * Thi đua & Chuyên đề Đội (/emulation): chỉ hiển thị cho Admin/Lãnh đạo (TT, BTV, BCH, UBKT)
+ * và các Chi đoàn Trường Tiểu học, Trung học & 7 Liên đội.
+ * Khối Khu phố, Mầm non, HCSN/LLVT/DN và Khách không sử dụng phân hệ này.
+ */
+export function canAccessTeamEmulation(
+  user?: { role?: RoleCode | null; code?: string | null } | null
+): boolean {
+  if (!user || !user.role) return false;
+  if (
+    user.role === 'TT' ||
+    user.role === 'BTV' ||
+    user.role === 'BCH' ||
+    user.role === 'UBKT' ||
+    user.role === 'LD'
+  ) {
+    return true;
+  }
+  if (user.role === 'CD') {
+    const code = (user.code || '').toUpperCase();
+    return (
+      code.startsWith('TTH.CD.TH') ||
+      code.startsWith('TTH.CD.GVTHPT') ||
+      code.startsWith('TTH.DT.THPT')
+    );
+  }
+  return false;
+}
+
 const GPS_TAG_REGEX = /\s*\[GPS:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(\d+)\]\s*$/i;
 
 export function parseLocationGpsTag(rawLocation?: string | null): {

@@ -24,6 +24,8 @@ import { useM4Store } from '@/store/m4Store';
 import { useToastStore } from '@/store/toastStore';
 import type { SocialPostCategory, SocialPostM4 } from '@/types/m4';
 
+const COMMENT_EMOTIONS = ['👍', '❤️', '👏', '🔥', '🎉', '😍', '💪', '🙌', '😊', '✨'];
+
 const CATEGORIES: Array<'Tất cả' | SocialPostCategory> = [
   'Tất cả',
   'Hoạt động Chi đoàn',
@@ -111,7 +113,7 @@ export default function FeedPage() {
     try {
       const webp = await compressImageFileToWebp(file, 1080, 0.82);
       setPostImage(webp);
-      showToast('Đã nén ảnh sang .webp sẵn sàng đăng bài', 'success');
+      showToast('Đã chọn ảnh sẵn sàng đăng bài', 'success');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Không thể đọc ảnh', 'warning');
     }
@@ -324,7 +326,7 @@ export default function FeedPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-dashed border-sky-300 bg-sky-50/70 px-3.5 text-xs font-semibold text-[#0056A3] hover:bg-sky-50">
                     <Camera className="h-4 w-4" />
-                    <span>{postImage ? 'Đổi ảnh (.webp)' : 'Chụp / Chọn ảnh hoạt động'}</span>
+                    <span>{postImage ? 'Đổi hình ảnh' : 'Chụp / Chọn ảnh hoạt động'}</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -621,7 +623,30 @@ export default function FeedPage() {
                       </div>
                     )}
 
-                    {/* Comment Input */}
+                    {/* Quick Comment Emotions + Input */}
+                    {canInteract && (
+                      <div className="flex flex-wrap items-center gap-1">
+                        <span className="text-[10px] font-semibold text-slate-400 mr-1">
+                          Cảm xúc nhanh:
+                        </span>
+                        {COMMENT_EMOTIONS.map((emo) => (
+                          <button
+                            key={emo}
+                            type="button"
+                            onClick={() =>
+                              setCommentDrafts((prev) => ({
+                                ...prev,
+                                [post.id]: `${prev[post.id] || ''}${emo} `,
+                              }))
+                            }
+                            className="h-7 w-7 rounded-full border border-slate-200 bg-white text-sm hover:scale-110 hover:border-sky-300 hover:bg-sky-50 transition-transform"
+                            title={`Chèn cảm xúc ${emo}`}
+                          >
+                            {emo}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     <form
                       onSubmit={(e) => handleSubmitComment(e, post.id)}
                       className="flex items-center gap-2"

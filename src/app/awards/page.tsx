@@ -153,7 +153,7 @@ export default function AwardsPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-semibold mb-1.5">
                 <Award className="h-3.5 w-3.5" />
-                Milestone 5.3 • 12 Tập thể & 8 Cá nhân Bằng khen Thành Đoàn • NGTTB & 51 Gương 30-QĐ/ĐTN
+                12 Tập thể &amp; 8 Cá nhân Bằng khen Thành Đoàn • NGTTB &amp; 51 Gương 30-QĐ/ĐTN
               </span>
               <h1 className="text-lg sm:text-2xl font-bold">
                 Cổng Khen thưởng, Nhà giáo trẻ & Thanh niên Tiên tiến 2026
@@ -190,7 +190,7 @@ export default function AwardsPage() {
             <div className="mt-3 rounded-xl bg-white/15 px-3.5 py-2 text-xs text-sky-50 flex items-center gap-2">
               <Shield className="h-4 w-4 text-amber-200 shrink-0" />
               <span>
-                <strong>Chế độ Xem Lãnh đạo (High-level):</strong> Phó Bí thư Thường trực Đảng ủy xem tổng hợp đề cử & kết quả khen thưởng toàn phường.
+                <strong>Chế độ Lãnh đạo:</strong> Phó Bí thư Thường trực Đảng ủy xem tổng hợp đề cử &amp; kết quả khen thưởng toàn phường.
               </span>
             </div>
           )}

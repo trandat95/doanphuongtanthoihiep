@@ -88,7 +88,7 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
         targetMs: ms,
         dateLabel: dateStr,
         location: ev.location,
-        scopeLabel: ev.is_public ? 'Công khai toàn phường' : 'Nội bộ Chi đoàn',
+        scopeLabel: ev.is_public ? 'Công khai' : 'Nội bộ Chi đoàn',
         attendeeHint: ev.expected_attendees
           ? `Dự kiến ${ev.expected_attendees} ĐVTN`
           : ev.assigned_units
@@ -137,7 +137,7 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
                 year: 'numeric',
               }),
           location: stripLocationGpsTag(m5.location),
-          scopeLabel: m5.scope === 'Công khai' ? 'Công khai toàn phường' : 'Nội bộ Chi đoàn',
+          scopeLabel: m5.scope === 'Công khai' ? 'Công khai' : 'Nội bộ Chi đoàn',
           attendeeHint: `${regCount} đăng ký • ${attCount} điểm danh`,
         });
       }
@@ -159,7 +159,7 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
   return (
     <section
       id="events-countdown"
-      aria-label="Đếm ngược sự kiện sắp diễn ra"
+      aria-label="Đếm ngược hoạt động sắp diễn ra"
       className="rounded-2xl border border-[#0056A3]/20 bg-gradient-to-br from-[#004480] via-[#0056A3] to-[#0077CC] p-4 sm:p-6 text-white shadow-md"
     >
       <div className="flex flex-col lg:flex-row lg:items-stretch justify-between gap-5">
@@ -169,10 +169,7 @@ export default function EventCountdownBanner({ isGuest }: { isGuest?: boolean })
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200 border border-amber-300/30">
                 <CalendarClock className="h-3.5 w-3.5 animate-pulse" />
-                {isOngoing ? 'Sự kiện đang diễn ra' : 'Đếm ngược sự kiện sắp tới'}
-              </span>
-              <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-100">
-                {primary.scopeLabel}
+                {isOngoing ? 'Hoạt động đang diễn ra' : 'Đếm ngược hoạt động sắp tới'}
               </span>
             </div>
 

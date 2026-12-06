@@ -16,7 +16,9 @@ import {
   QrCode,
 } from 'lucide-react';
 import { db } from '@/lib/database';
+import { canAccessTeamEmulation } from '@/lib/geofence';
 import { normalizeVi } from '@/lib/textUtils';
+import { useAuthStore } from '@/store/authStore';
 import { useUnitsStore } from '@/store/unitsStore';
 import { useM3Store } from '@/store/m3Store';
 import { useM4Store } from '@/store/m4Store';
@@ -105,9 +107,9 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
       {
         id: 'shortcut-events-qr',
         category: 'Lối tắt',
-        title: 'Sự kiện, Đăng ký Lực lượng & Quét QR Hội trường',
-        subtitle: 'Đăng ký Lễ hội Mùa đông, Lớp Cảm tình Đoàn (GUEST) & Quét mã QR',
-        searchKeywords: 'su kien qr diem danh hoi truong dang ky guest cam tinh doan',
+        title: 'Hoạt động, Đăng ký Lực lượng & Quét QR',
+        subtitle: 'Đăng ký Lễ hội Mùa đông, Lớp Cảm tình Đoàn & Quét mã QR điểm danh',
+        searchKeywords: 'hoat dong su kien qr diem danh hoi truong dang ky guest cam tinh doan',
         href: '/events',
       },
       {
@@ -165,7 +167,7 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
       {
         id: 'shortcut-gallery',
         category: 'Lối tắt',
-        title: 'Thư viện Hình ảnh Hoạt động & Thiện nguyện (.webp)',
+        title: 'Thư viện Hình ảnh Hoạt động & Thiện nguyện',
         subtitle: 'Xem và đăng ảnh suất ăn 0 đồng, công trình thanh niên',
         searchKeywords: 'anh thien nguyen hoat dong webp suat an 0 dong',
         href: '/tasks?tab=gallery',
@@ -330,7 +332,7 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
         id: `custom-loc-${loc.id}`,
         category: 'Địa điểm',
         title: loc.name,
-        subtitle: `${loc.category} (GPS Nhost) • ${loc.address}`,
+        subtitle: `${loc.category} • ${loc.address}`,
         href: `/map?loc=${encodeURIComponent(loc.id)}`,
       });
     });
@@ -338,12 +340,20 @@ export default function CommandPalette({ isOpen, onClose, role }: CommandPalette
     return entries;
   }, [role, unitOverrides, customDocs, customLocations]);
 
+  const currentUser = useAuthStore((s) => s.user);
+
   const results = useMemo(() => {
     const visible = allEntries.filter((e) => {
       if (role === 'GUEST' && e.restrictedForGuest) return false;
       if (
         (role === 'CD' || role === 'LD' || role === 'GUEST') &&
         e.id === 'shortcut-governance'
+      ) {
+        return false;
+      }
+      if (
+        e.id === 'shortcut-emulation' &&
+        !canAccessTeamEmulation({ role, code: currentUser?.code })
       ) {
         return false;
       }

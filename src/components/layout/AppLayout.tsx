@@ -45,6 +45,7 @@ import { useM4Store } from '@/store/m4Store';
 import { useM5Store } from '@/store/m5Store';
 import { useToastStore } from '@/store/toastStore';
 import { db } from '@/lib/database';
+import { canAccessTeamEmulation } from '@/lib/geofence';
 import type { RoleCode } from '@/types/database';
 
 interface NavItem {
@@ -67,7 +68,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'events',
-    label: 'Sự kiện & Đếm ngược QR',
+    label: 'Hoạt động & Đếm ngược QR',
     href: '/events',
     icon: QrCode,
     roles: ['GUEST', 'CD', 'LD', 'UBKT', 'BCH', 'BTV', 'TT'],
@@ -149,7 +150,7 @@ const NAV_ITEMS: NavItem[] = [
 
 const MOBILE_QUICK_TABS = [
   { id: 'top', label: 'Tổng quan', href: '/dashboard', icon: LayoutDashboard },
-  { id: 'events', label: 'Sự kiện QR', href: '/events', icon: QrCode },
+  { id: 'events', label: 'Hoạt động QR', href: '/events', icon: QrCode },
   { id: 'feed', label: 'Mạng XH', href: '/feed', icon: MessageCircleHeart },
   { id: 'map', label: 'Bản đồ', href: '/map', icon: MapPin },
   { id: 'documents', label: 'Văn bản', href: '/documents', icon: FileText },
@@ -275,8 +276,13 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
   };
 
   const visibleNavItems = useMemo(
-    () => NAV_ITEMS.filter((item) => item.roles.includes(currentRole)),
-    [currentRole]
+    () =>
+      NAV_ITEMS.filter((item) => {
+        if (!item.roles.includes(currentRole)) return false;
+        if (item.id === 'emulation' && !canAccessTeamEmulation(user)) return false;
+        return true;
+      }),
+    [currentRole, user]
   );
 
   const initials = useMemo(() => {
@@ -449,13 +455,10 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
               }`}
             />
             {dbSyncing
-              ? 'Đang đồng bộ DB...'
+              ? 'Đang cập nhật...'
               : dbSource === 'nhost'
-                ? 'Nhost Postgres'
-                : 'Bộ nhớ cục bộ'}
-          </span>
-          <span className="font-mono text-[10px] text-sky-200/80">
-            {dbSource === 'nhost' ? dbRegion : 'local'}
+                ? 'Hệ thống Trực tuyến'
+                : 'Chế độ ngoại tuyến'}
           </span>
         </div>
         <button
@@ -658,7 +661,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                       </p>
                       <p className="text-[11px] font-semibold text-[#0056A3]">
                         {user?.username === 'pbttt' || user?.code === 'TTH.PBT.DU'
-                          ? `Lãnh đạo (Xem High-level) • ${user?.code}`
+                          ? `Thường trực Đảng ủy • ${user?.code}`
                           : currentRole === 'TT' || currentRole === 'BTV'
                             ? `Trực tiếp Điều hành • ${user?.code}`
                             : `${user?.roleName ?? 'Khách xem công khai'} (${user?.code ?? 'GUEST'})`}
@@ -945,7 +948,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                 }`}
               >
                 <QrCode className="h-5 w-5" />
-                <span>Sự kiện QR</span>
+                <span>Hoạt động QR</span>
               </Link>
               <Link
                 href="/tasks?tab=tracking"
@@ -1035,7 +1038,7 @@ export default function AppLayout({ children, pageTitle = 'Bảng điều khiể
                 }
                 clearMustChangePassword();
                 setChangePassOpen(false);
-                showToast('Đã đổi mật khẩu thành công trên Nhost Postgres!', 'success');
+                showToast('Đã đổi mật khẩu thành công!', 'success');
               } finally {
                 setCpSubmitting(false);
               }

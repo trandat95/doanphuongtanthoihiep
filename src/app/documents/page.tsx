@@ -335,7 +335,7 @@ function DocumentsPageInner() {
     }
     setSelectedDoc({ ...doc, driveUrl: cleanUrl });
     setEditingDriveLink(false);
-    showToast(`Đã gắn link Google Drive cho ${doc.doc_number} lên Nhost`, 'success');
+    showToast(`Đã gắn link tài liệu cho ${doc.doc_number}`, 'success');
   };
 
   const handleExportExcel = () => {
@@ -352,9 +352,9 @@ function DocumentsPageInner() {
       'Phạm vi': doc.scope,
       Nguồn:
         doc.source === 'nhost_custom'
-          ? 'Soạn NĐ 30 (Nhost)'
+          ? 'Soạn theo NĐ 30/2020'
           : doc.driveUrl
-            ? 'Google Drive'
+            ? 'Lưu trữ trực tuyến'
             : 'Kho hệ thống',
       'Link Google Drive': doc.driveUrl || '',
     }));
@@ -428,7 +428,7 @@ function DocumentsPageInner() {
                   Tổng quan
                 </Link>
                 <span className="rounded-full bg-emerald-400/20 border border-emerald-300/30 px-2.5 py-1 text-[11px] font-semibold text-emerald-100">
-                  Sổ Công văn số • Google Drive Preview & Nhost
+                  Sổ Công văn &amp; Tài liệu Điều hành
                 </span>
               </div>
               <h2 className="text-lg sm:text-2xl font-bold tracking-tight">
@@ -487,7 +487,7 @@ function DocumentsPageInner() {
               <p className="mt-0.5 text-xl font-bold">{stats.driveLinked}</p>
             </div>
             <div className="rounded-xl bg-white/10 p-3 ring-1 ring-white/15">
-              <p className="text-[11px] text-sky-100">Soạn NĐ 30 trên Nhost</p>
+              <p className="text-[11px] text-sky-100">Văn bản soạn NĐ 30</p>
               <p className="mt-0.5 text-xl font-bold">{stats.customDrafted}</p>
             </div>
             <div className="rounded-xl bg-white/10 p-3 ring-1 ring-white/15">
@@ -954,9 +954,9 @@ function DocumentsPageInner() {
                       <p className="text-[11px] text-gray-500">Nguồn lưu trữ</p>
                       <p className="font-semibold text-gray-900">
                         {selectedDoc.source === 'nhost_custom'
-                          ? 'Nhost Postgres (Soạn NĐ 30)'
+                          ? 'Soạn theo NĐ 30/2020'
                           : selectedDoc.driveUrl
-                            ? 'Google Drive Phường Tân Thới Hiệp'
+                            ? 'Lưu trữ trực tuyến Phường Tân Thới Hiệp'
                             : 'Hệ thống số Đoàn phường'}
                       </p>
                     </div>
@@ -1012,7 +1012,7 @@ function DocumentsPageInner() {
                               onClick={() => handleSaveDriveLinkOverride(selectedDoc)}
                               className="min-h-[36px] rounded-lg bg-[#0056A3] px-3 text-xs font-semibold text-white hover:bg-[#004482]"
                             >
-                              Lưu Nhost
+                              Lưu liên kết
                             </button>
                             <button
                               type="button"
@@ -1163,7 +1163,7 @@ function DocumentsPageInner() {
                               onClick={() => {
                                 deleteDocument(selectedDoc.id);
                                 setSelectedDoc(null);
-                                showToast('Đã xóa văn bản khỏi Nhost Postgres', 'info');
+                                showToast('Đã xóa văn bản khỏi hệ thống', 'info');
                               }}
                               className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
                             >

@@ -139,7 +139,7 @@ export default function EventsPage() {
     const clean = rawToken.trim().toUpperCase();
     const matched = events.find((e) => e.qr_token.toUpperCase() === clean);
     if (!matched) {
-      showToast(`Không tìm thấy sự kiện khớp mã QR "${clean}"`, 'warning');
+      showToast(`Không tìm thấy hoạt động khớp mã QR "${clean}"`, 'warning');
       return false;
     }
 
@@ -150,7 +150,7 @@ export default function EventsPage() {
       (a) => a.unitCode === actorCode && a.fullName === actorName
     );
     if (duplicate) {
-      showToast(`${actorUnit} đã điểm danh sự kiện "${matched.title}" rồi!`, 'info');
+      showToast(`${actorUnit} đã điểm danh hoạt động "${matched.title}" rồi!`, 'info');
       return true;
     }
 
@@ -302,7 +302,7 @@ export default function EventsPage() {
   };
 
   return (
-    <AppLayout pageTitle="Sự kiện, Đăng ký & Quét QR">
+    <AppLayout pageTitle="Hoạt động, Đăng ký & Quét QR">
       <div className="max-w-7xl mx-auto space-y-5">
         {/* Hero */}
         <section className="rounded-2xl bg-gradient-to-r from-[#0056A3] to-[#0284C7] p-5 text-white shadow-sm">
@@ -310,13 +310,13 @@ export default function EventsPage() {
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-semibold mb-1.5">
                 <QrCode className="h-3.5 w-3.5" />
-                Milestone 5.1 & 5.4 • Quét QR Hội trường & Cổng Đăng ký Công khai
+                Quét QR Điểm danh &amp; Đăng ký Tham gia
               </div>
               <h1 className="text-lg sm:text-2xl font-bold">
-                Sự kiện Trọng điểm, Đăng ký Đội hình & Điểm danh QR Động
+                Hoạt động Trọng điểm, Đăng ký Đội hình &amp; Điểm danh QR
               </h1>
               <p className="text-xs sm:text-sm text-sky-100 mt-1">
-                Thay thế Google Forms rời rạc: Chi đoàn & Thanh niên đăng ký tham gia chương trình, Lớp Cảm tình Đoàn và mở camera quét QR hội trường lưu về Nhost Postgres.
+                Chi đoàn &amp; Thanh niên đăng ký tham gia chương trình, Lớp Cảm tình Đoàn và mở camera quét QR điểm danh kèm xác thực GPS.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -337,7 +337,7 @@ export default function EventsPage() {
                   className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-white px-4 text-xs sm:text-sm font-bold text-[#0056A3] hover:bg-sky-50 shadow-sm"
                 >
                   <Plus className="h-4 w-4" />
-                  Tạo Sự kiện QR mới
+                  Tạo Hoạt động QR / GPS
                 </button>
               )}
             </div>
@@ -346,7 +346,7 @@ export default function EventsPage() {
             <div className="mt-3 rounded-xl bg-white/15 px-3.5 py-2 text-xs text-sky-50 flex items-center gap-2">
               <Shield className="h-4 w-4 text-amber-200 shrink-0" />
               <span>
-                <strong>Chế độ Xem Lãnh đạo (High-level):</strong> Phó Bí thư Thường trực Đảng ủy theo dõi số liệu đăng ký & quân số điểm danh QR toàn phường.
+                <strong>Chế độ Lãnh đạo:</strong> Phó Bí thư Thường trực Đảng ủy theo dõi số liệu đăng ký &amp; quân số điểm danh toàn phường.
               </span>
             </div>
           )}
@@ -453,7 +453,7 @@ export default function EventsPage() {
               <div>
                 <h3 className="text-base font-bold text-slate-900">{selectedEvent.title}</h3>
                 <p className="text-xs text-slate-500">
-                  Mã QR sự kiện: <code className="font-mono font-bold text-[#0056A3]">{selectedEvent.qr_token}</code> • {stripLocationGpsTag(selectedEvent.location)}
+                  Mã QR hoạt động: <code className="font-mono font-bold text-[#0056A3]">{selectedEvent.qr_token}</code> • {stripLocationGpsTag(selectedEvent.location)}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -626,7 +626,7 @@ export default function EventsPage() {
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <ScanLine className="h-4 w-4 text-emerald-600" />
-                Quét QR Điểm danh Sự kiện
+                Quét QR Điểm danh Hoạt động
               </h3>
               <button type="button" onClick={() => setScanOpen(false)}>
                 <X className="h-5 w-5 text-slate-400" />

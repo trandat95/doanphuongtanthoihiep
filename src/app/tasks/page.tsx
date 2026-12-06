@@ -806,18 +806,15 @@ function TasksPageInner() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-emerald-400/20 border border-emerald-300/30 px-2.5 py-1 text-[11px] font-semibold text-emerald-100">
-                  Đồng bộ thời gian thực Nhost Postgres • Nén ảnh .webp
-                </span>
                 <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-sky-100">
-                  55 đơn vị trực thuộc & Thành Đoàn TP.HCM
+                  55 đơn vị trực thuộc &amp; Thành Đoàn TP.HCM
                 </span>
               </div>
               <h2 className="text-lg sm:text-2xl font-bold tracking-tight">
-                Điều hành Hoạt động, Điểm danh Đơn vị & Thư viện Thiện nguyện
+                Điều hành Hoạt động, Điểm danh Đơn vị &amp; Thư viện Thiện nguyện
               </h2>
               <p className="max-w-2xl text-xs sm:text-sm text-sky-100/90">
-                Tiếp nhận & triển khai văn bản chỉ đạo từ Thành Đoàn, điểm danh quân số 55 đơn vị, duyệt minh chứng ảnh `.webp` và lan tỏa hình ảnh hoạt động – thiện nguyện phường Tân Thới Hiệp.
+                Tiếp nhận &amp; triển khai văn bản chỉ đạo, điểm danh quân số 55 đơn vị, duyệt minh chứng kèm GPS và lan tỏa hình ảnh hoạt động – thiện nguyện phường Tân Thới Hiệp.
               </p>
             </div>
 
@@ -1947,11 +1944,11 @@ function TasksPageInner() {
 
               <div>
                 <label className="mb-1 block font-semibold text-gray-700">
-                  Ảnh chụp điểm danh tại hiện trường * (tự động nén .webp)
+                  Ảnh chụp điểm danh tại hiện trường *
                 </label>
                 <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/50 px-4 py-3 text-xs font-semibold text-[#0056A3] hover:bg-sky-50">
                   <Camera className="h-4 w-4" />
-                  <span>{subPhoto ? 'Chụp lại / Đổi ảnh (.webp)' : 'Chụp ảnh trực tiếp hoặc chọn ảnh (.webp)'}</span>
+                  <span>{subPhoto ? 'Chụp lại / Đổi hình ảnh' : 'Chụp ảnh trực tiếp hoặc chọn ảnh'}</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -2253,7 +2250,7 @@ function TasksPageInner() {
           >
             <div className="flex items-center justify-between bg-emerald-600 px-5 py-3.5 text-white">
               <h3 className="text-sm font-bold">
-                Đăng hình Hoạt động & Thiện nguyện (.webp)
+                Đăng hình Hoạt động &amp; Thiện nguyện
               </h3>
               <button type="button" onClick={() => setGalleryModalOpen(false)}>
                 <X className="h-5 w-5" />
@@ -2314,7 +2311,7 @@ function TasksPageInner() {
               </div>
               <div>
                 <label className="mb-1 block font-semibold text-gray-700">
-                  Chọn ảnh (tự nén .webp) *
+                  Chọn hình ảnh hoạt động *
                 </label>
                 <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 px-4 py-3 font-semibold text-emerald-700">
                   <Upload className="h-4 w-4" />
@@ -2401,7 +2398,7 @@ function TasksPageInner() {
                     onClick={() => {
                       deleteGalleryItem(lightboxItem.id);
                       setLightboxItem(null);
-                      showToast('Đã xóa ảnh khỏi Thư viện Nhost', 'info');
+                      showToast('Đã xóa ảnh khỏi thư viện', 'info');
                     }}
                     className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700"
                   >

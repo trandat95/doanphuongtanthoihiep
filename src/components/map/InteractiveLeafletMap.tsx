@@ -279,7 +279,7 @@ export default function InteractiveLeafletMap({
                     </span>
                     {point.isCustom && (
                       <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
-                        Chấm GPS Nhost
+                        Điểm GPS mới
                       </span>
                     )}
                     {point.distanceMeters !== undefined && (

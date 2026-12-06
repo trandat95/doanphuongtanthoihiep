@@ -260,7 +260,7 @@ export default function DocxComposerModal({
     }
     const rec = buildRecord();
     upsertDocument(rec);
-    showToast(`Đã lưu ${rec.doc_number} lên Nhost Postgres`, 'success');
+    showToast(`Đã lưu ${rec.doc_number} vào hệ thống`, 'success');
     onClose();
   };
 
@@ -287,7 +287,7 @@ export default function DocxComposerModal({
         includeQr,
         qrUrl: rec.drive_url,
       });
-      showToast(`Đã lưu Nhost Postgres & tải xuống ${fileName}`, 'success');
+      showToast(`Đã lưu & tải xuống ${fileName}`, 'success');
       onClose();
     } catch (err) {
       showToast(
@@ -800,7 +800,7 @@ export default function DocxComposerModal({
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#0056A3]/30 bg-sky-50 px-4 text-xs font-semibold text-[#0056A3] hover:bg-sky-100"
             >
               <Save className="h-4 w-4" />
-              Lưu lên Nhost
+              Lưu văn bản
             </button>
             <button
               type="button"
@@ -809,7 +809,7 @@ export default function DocxComposerModal({
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0056A3] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#004482] disabled:opacity-60"
             >
               <FileDown className="h-4 w-4" />
-              {exporting ? 'Đang tạo .docx...' : 'Lưu Nhost & Xuất Word (.docx)'}
+              {exporting ? 'Đang tạo .docx...' : 'Lưu & Xuất Word (.docx)'}
             </button>
           </div>
         </div>

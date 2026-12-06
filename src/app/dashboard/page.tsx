@@ -29,7 +29,11 @@ import AttendanceTracker2026 from '@/components/dashboard/AttendanceTracker2026'
 import AwardsModal from '@/components/dashboard/AwardsModal';
 import AdminActivityCreatorModal from '@/components/events/AdminActivityCreatorModal';
 import { db } from '@/lib/database';
-import { isDirectOperator, isHighLevelLeader } from '@/lib/geofence';
+import {
+  canAccessTeamEmulation,
+  isDirectOperator,
+  isHighLevelLeader,
+} from '@/lib/geofence';
 import { useAuthStore } from '@/store/authStore';
 import { useM4Store } from '@/store/m4Store';
 import { useM5Store } from '@/store/m5Store';
@@ -63,6 +67,7 @@ export default function DashboardPage() {
   const isLeaderView = isHighLevelLeader(user);
   const isDirectOps = isDirectOperator(user);
   const isUnitUser = currentRole === 'CD' || currentRole === 'LD';
+  const showTeamEmulation = canAccessTeamEmulation(user);
   const unitCode = user?.code || '';
 
   // Concise role stats
@@ -127,12 +132,12 @@ export default function DashboardPage() {
               {isLeaderView ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-0.5 text-[11px] font-bold text-amber-900">
                   <Eye className="h-3.5 w-3.5" />
-                  Thường trực Đảng ủy • Theo dõi Tổng quan High-Level
+                  Thường trực Đảng ủy • Theo dõi Tổng quan
                 </span>
               ) : isDirectOps ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 border border-sky-300 px-3 py-0.5 text-[11px] font-bold text-[#0056A3]">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  Thường trực / BTV Đoàn phường • Điều hành Trực tiếp
+                  Ban Thường vụ Đoàn phường
                 </span>
               ) : isUnitUser ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 border border-emerald-300 px-3 py-0.5 text-[11px] font-bold text-emerald-800">
@@ -231,7 +236,7 @@ export default function DashboardPage() {
                 className="group rounded-2xl border border-gray-200/90 bg-white p-4 shadow-xs transition-all hover:border-[#0056A3]/40 hover:shadow-md"
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
-                  <span>Điểm danh QR Sự kiện</span>
+                  <span>Điểm danh QR Hoạt động</span>
                   <QrCode className="h-4 w-4 text-emerald-600" />
                 </div>
                 <p className="mt-2 text-2xl font-extrabold text-emerald-700 tabular-nums">
@@ -242,21 +247,39 @@ export default function DashboardPage() {
                 </p>
               </Link>
 
-              <Link
-                href="/emulation"
-                className="group rounded-2xl border border-gray-200/90 bg-white p-4 shadow-xs transition-all hover:border-[#0056A3]/40 hover:shadow-md"
-              >
-                <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
-                  <span>Điểm Thi đua 2026</span>
-                  <Trophy className="h-4 w-4 text-amber-500" />
-                </div>
-                <p className="mt-2 text-2xl font-extrabold text-amber-600 tabular-nums">
-                  {roleStats.myEmulationScore || 'Chưa chấm'}
-                </p>
-                <p className="mt-1 text-[11px] font-medium text-gray-600 group-hover:underline">
-                  Tự chấm điểm & Chuyên đề Đội →
-                </p>
-              </Link>
+              {showTeamEmulation ? (
+                <Link
+                  href="/emulation"
+                  className="group rounded-2xl border border-gray-200/90 bg-white p-4 shadow-xs transition-all hover:border-[#0056A3]/40 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
+                    <span>Thi đua &amp; Chuyên đề Đội</span>
+                    <Trophy className="h-4 w-4 text-amber-500" />
+                  </div>
+                  <p className="mt-2 text-2xl font-extrabold text-amber-600 tabular-nums">
+                    {roleStats.myEmulationScore || 'Chưa chấm'}
+                  </p>
+                  <p className="mt-1 text-[11px] font-medium text-gray-600 group-hover:underline">
+                    Tự chấm điểm &amp; Chuyên đề Đội →
+                  </p>
+                </Link>
+              ) : (
+                <Link
+                  href="/tasks?tab=gallery"
+                  className="group rounded-2xl border border-gray-200/90 bg-white p-4 shadow-xs transition-all hover:border-[#0056A3]/40 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
+                    <span>Kho Ảnh Hoạt động 2026</span>
+                    <Images className="h-4 w-4 text-amber-500" />
+                  </div>
+                  <p className="mt-2 text-2xl font-extrabold text-amber-600 tabular-nums">
+                    {gallery.length} ảnh
+                  </p>
+                  <p className="mt-1 text-[11px] font-medium text-gray-600 group-hover:underline">
+                    Xem thư viện hình ảnh 2026 →
+                  </p>
+                </Link>
+              )}
 
               <Link
                 href="/feed"
@@ -318,11 +341,11 @@ export default function DashboardPage() {
                 className="group rounded-2xl border border-gray-200/90 bg-white p-4 shadow-xs transition-all hover:border-[#0056A3]/40 hover:shadow-md"
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
-                  <span>Sự kiện & QR Check-in</span>
+                  <span>Hoạt động &amp; QR Check-in</span>
                   <QrCode className="h-4 w-4 text-[#0056A3]" />
                 </div>
                 <p className="mt-2 text-2xl font-extrabold text-[#0056A3] tabular-nums">
-                  {m5Events.length || db.events_schedule.length} sự kiện
+                  {m5Events.length || db.events_schedule.length} hoạt động
                 </p>
                 <p className="mt-1 text-[11px] text-gray-600 group-hover:text-[#0056A3]">
                   {roleStats.totalQrCheckins} lượt QR trực tuyến • Quản lý QR →
@@ -413,7 +436,7 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-gray-100">
                 <h2 className="text-sm sm:text-base font-bold text-gray-900 flex items-center gap-2">
                   <Images className="h-4 w-4 text-[#0056A3]" />
-                  Kho Ảnh Hoạt động 2026 ({gallery.length} ảnh WebP từ Drive)
+                  Kho Ảnh Hoạt động 2026 ({gallery.length} hình ảnh)
                 </h2>
                 <Link
                   href="/tasks?tab=gallery"
@@ -462,13 +485,23 @@ export default function DashboardPage() {
                 <FileText className="h-4 w-4 text-[#0056A3] shrink-0" />
                 <span className="truncate">Văn bản NĐ 30</span>
               </Link>
-              <Link
-                href="/emulation"
-                className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs font-bold text-gray-800 hover:bg-sky-50 hover:border-sky-200"
-              >
-                <ClipboardCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span className="truncate">Bảng Thi đua</span>
-              </Link>
+              {showTeamEmulation ? (
+                <Link
+                  href="/emulation"
+                  className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs font-bold text-gray-800 hover:bg-sky-50 hover:border-sky-200"
+                >
+                  <ClipboardCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span className="truncate">Chuyên đề Đội</span>
+                </Link>
+              ) : (
+                <Link
+                  href="/units"
+                  className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs font-bold text-gray-800 hover:bg-sky-50 hover:border-sky-200"
+                >
+                  <Users className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span className="truncate">55 Đơn vị</span>
+                </Link>
+              )}
               {!isUnitUser && !isGuest ? (
                 <Link
                   href="/governance"
@@ -483,7 +516,7 @@ export default function DashboardPage() {
                   className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 text-xs font-bold text-gray-800 hover:bg-sky-50 hover:border-sky-200"
                 >
                   <QrCode className="h-4 w-4 text-[#0056A3] shrink-0" />
-                  <span className="truncate">Sự kiện & QR</span>
+                  <span className="truncate">Hoạt động & QR</span>
                 </Link>
               )}
             </div>

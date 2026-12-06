@@ -31,6 +31,8 @@ interface UnitProfileFeedProps {
   compact?: boolean;
 }
 
+const COMMENT_EMOTIONS = ['👍', '❤️', '👏', '🔥', '🎉', '😍', '💪', '🙌', '😊', '✨'];
+
 const POST_CATEGORIES: SocialPostCategory[] = [
   'Hoạt động Chi đoàn',
   'Thiện nguyện - An sinh',
@@ -149,7 +151,7 @@ export default function UnitProfileFeed({
     try {
       const webp = await compressImageFileToWebp(file, 1080, 0.82);
       setPostImage(webp);
-      showToast('Đã nén ảnh sang .webp sẵn sàng đăng lên tường Chi đoàn', 'success');
+      showToast('Đã chọn ảnh sẵn sàng đăng lên tường Chi đoàn', 'success');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Không thể đọc ảnh', 'warning');
     }
@@ -344,7 +346,7 @@ export default function UnitProfileFeed({
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 px-3 py-1.5 font-semibold text-gray-700 hover:bg-gray-100">
                       <Camera className="h-3.5 w-3.5 text-[#0056A3]" />
-                      <span>{postImage ? 'Đổi ảnh (.webp)' : 'Thêm ảnh (.webp)'}</span>
+                      <span>{postImage ? 'Đổi hình ảnh' : 'Thêm hình ảnh'}</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -533,6 +535,26 @@ export default function UnitProfileFeed({
                       </div>
                     ))}
 
+                    {canInteract && (
+                      <div className="flex flex-wrap items-center gap-1">
+                        {COMMENT_EMOTIONS.map((emo) => (
+                          <button
+                            key={emo}
+                            type="button"
+                            onClick={() =>
+                              setCommentDrafts((prev) => ({
+                                ...prev,
+                                [post.id]: `${prev[post.id] || ''}${emo} `,
+                              }))
+                            }
+                            className="h-6 w-6 rounded-full border border-gray-200 bg-white text-xs hover:scale-110 hover:border-sky-300 hover:bg-sky-50 transition-transform"
+                            title={`Chèn ${emo}`}
+                          >
+                            {emo}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     <form
                       onSubmit={(e) => handleComment(e, post.id)}
                       className="flex items-center gap-2"
